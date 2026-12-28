@@ -106,7 +106,7 @@ class ConsoleCommand extends AbstractCommand
             $consoleManager = $application->search(ConsoleContextInterface::IDENTIFIER);
             $consoleManager->execute($this->connection, $command);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log the exception
             $this->getSystemLogger()->error($e->__toString());
             // write the error message to the output

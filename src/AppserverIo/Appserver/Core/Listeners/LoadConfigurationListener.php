@@ -99,7 +99,7 @@ class LoadConfigurationListener extends AbstractSystemListener
             // set the system configuration in the application server instance
             $applicationServer->setSystemConfiguration($systemConfiguration);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // render the validation errors and exit immediately
             echo $e . PHP_EOL;
             exit(0);

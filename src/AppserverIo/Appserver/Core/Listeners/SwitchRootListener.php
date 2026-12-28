@@ -70,7 +70,7 @@ class SwitchRootListener extends AbstractSystemListener
 
             // @TODO Switch group also!!!!
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

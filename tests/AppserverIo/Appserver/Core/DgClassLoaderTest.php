@@ -41,7 +41,7 @@ class DgClassLoaderTest extends AbstractTest
     {
 
         // create a mocked configuratio instance
-        $mockConfig = $this->getMock('AppserverIo\Doppelgaenger\Config');
+        $mockConfig = $this->getMockBuilder('AppserverIo\Doppelgaenger\Config')->getMock();
 
         // create the
         $this->getMockBuilder('AppserverIo\Appserver\Core\DgClassLoader')
@@ -61,7 +61,7 @@ class DgClassLoaderTest extends AbstractTest
         $this->markTestSkipped('DgClassLoader needs to be refactored.');
 
         // mock the configuration
-        $mockConfig = $this->getMock('AppserverIo\Doppelgaenger\Config', array('hasValue', 'getValue'));
+        $mockConfig = $this->getMockBuilder('AppserverIo\Doppelgaenger\Config')->onlyMethods(array('hasValue', 'getValue'))->getMock();
         $mockConfig->expects($this->once())
             ->method('hasValue')
             ->will($this->returnValue(false));
@@ -78,13 +78,13 @@ class DgClassLoaderTest extends AbstractTest
             );
 
         // mock the structure map
-        $mockStructureMap = $this->getMock('AppserverIo\Doppelgaenger\StructureMap', array('fill'), array(), '', false);
+        $mockStructureMap = $this->getMockBuilder('AppserverIo\Doppelgaenger\StructureMap')->onlyMethods(array('fill'))->disableOriginalConstructor()->getMock();
         $mockStructureMap->expects($this->once())
             ->method('fill')
             ->will($this->returnValue(true));
 
         // mock the class loader
-        $mockClassLoader = $this->getMock('AppserverIo\Appserver\Core\DgClassLoader', array('getConfig', 'getStructureMap'), array($mockConfig));
+        $mockClassLoader = $this->getMockBuilder('AppserverIo\Appserver\Core\DgClassLoader')->onlyMethods(array('getConfig', 'getStructureMap'))->setConstructorArgs(array($mockConfig))->getMock();
         $mockClassLoader->expects($this->once())
             ->method('getConfig')
             ->will($this->returnValue($mockConfig));

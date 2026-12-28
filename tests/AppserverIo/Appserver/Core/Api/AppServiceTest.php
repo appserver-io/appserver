@@ -39,7 +39,7 @@ class AppServiceTest extends AbstractServicesTest
     /**
      * The app service instance to test.
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\AppService
+     * @var \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\AppService
      */
     protected $appService;
 
@@ -48,7 +48,7 @@ class AppServiceTest extends AbstractServicesTest
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $this->appService = new AppService($this->getMockInitialContext());
@@ -105,7 +105,7 @@ class AppServiceTest extends AbstractServicesTest
     public function testNewFromApplication()
     {
         // create a basic mock for our abstract service class
-        $mockApp = $this->getMock('\AppserverIo\Psr\Application\ApplicationInterface');
+        $mockApp = $this->getMockBuilder('\AppserverIo\Psr\Application\ApplicationInterface')->getMock();
         $mockApp->expects($this->once())
             ->method('getName')
             ->will($this->returnValue(__METHOD__));
@@ -169,8 +169,8 @@ class AppServiceTest extends AbstractServicesTest
     {
         $this->assertInstanceOf('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface', $this->appService->getExtractor());
 
-        $this->appService->injectExtractor($this->getMock('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface'));
-        $this->assertInstanceOf('\PHPUnit_Framework_MockObject_MockObject', $this->appService->getExtractor());
+        $this->appService->injectExtractor($this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface')->getMock());
+        $this->assertInstanceOf('\PHPUnit\Framework\MockObject\MockObject', $this->appService->getExtractor());
     }
 
     /**
@@ -181,7 +181,7 @@ class AppServiceTest extends AbstractServicesTest
     public function testGetExtractorWithoutDefaultConfiguration()
     {
         // Lets create a mocked configuration which does not know about extractors
-        $mockConfig = $this->getMock('\AppserverIo\Appserver\Core\Api\Node\AppserverNode');
+        $mockConfig = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\Node\AppserverNode')->getMock();
 
         $this->appService->setSystemConfiguration($mockConfig);
         $this->assertNull($this->appService->getExtractor());
@@ -194,8 +194,8 @@ class AppServiceTest extends AbstractServicesTest
      */
     public function testInjectExtractor()
     {
-        $this->appService->injectExtractor($this->getMock('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface'));
-        $this->assertInstanceOf('\PHPUnit_Framework_MockObject_MockObject', $this->appService->getExtractor());
+        $this->appService->injectExtractor($this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface')->getMock());
+        $this->assertInstanceOf('\PHPUnit\Framework\MockObject\MockObject', $this->appService->getExtractor());
     }
 
     /**
@@ -206,9 +206,9 @@ class AppServiceTest extends AbstractServicesTest
     public function testSoak()
     {
 
-        $mockContainer = $this->getMock('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface');
+        $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')->getMock();
 
-        $mockExtractor = $this->getMock('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface');
+        $mockExtractor = $this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface')->getMock();
         $mockExtractor->expects($this->once())
             ->method('soakArchive');
 
@@ -225,20 +225,20 @@ class AppServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->once())
             ->method('getDeployBase')
             ->willReturn('webapps');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->once())
             ->method('getHost')
             ->willReturn($mockHost);
 
-        $mockExtractor = $this->getMock('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface');
+        $mockExtractor = $this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface')->getMock();
         $mockExtractor->expects($this->once())
             ->method('flagArchive');
         $this->appService->injectExtractor($mockExtractor);
@@ -255,20 +255,20 @@ class AppServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->once())
             ->method('getDeployBase')
             ->willReturn('webapps');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->once())
             ->method('getHost')
             ->willReturn($mockHost);
 
-        $mockExtractor = $this->getMock('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface');
+        $mockExtractor = $this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface')->getMock();
         $mockExtractor->expects($this->once())
             ->method('unflagArchive');
         $this->appService->injectExtractor($mockExtractor);
@@ -287,9 +287,9 @@ class AppServiceTest extends AbstractServicesTest
     public function testUndeployInvalidUuid()
     {
 
-        $mockContainer = $this->getMock('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface');
+        $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')->getMock();
 
-        $mockExtractor = $this->getMock('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface');
+        $mockExtractor = $this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ExtractorInterface')->getMock();
         $mockExtractor->expects($this->never())
             ->method('unflagArchive');
         $this->appService->injectExtractor($mockExtractor);
@@ -308,7 +308,7 @@ class AppServiceTest extends AbstractServicesTest
     {
         // temporarily switch off initUmask() and setUserRights() as they would make problems
         $service = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\AppService')
-            ->setMethods(array_merge(array('findAll', 'load', 'initUmask', 'setUserRights')))
+            ->onlyMethods(array_merge(array('findAll', 'load', 'initUmask', 'setUserRights')))
             ->setConstructorArgs(array($this->getMockInitialContext()))
             ->getMockForAbstractClass();
         $service->expects($this->any())
@@ -328,8 +328,10 @@ class AppServiceTest extends AbstractServicesTest
         $cacheDir = $tmp . 'cache';
         $sessionDir = $tmp . 'session';
 
+        $interfaceMethods = get_class_methods('\AppserverIo\Psr\Application\ApplicationInterface');
         $mockApplication = $this->getMockBuilder('\AppserverIo\Psr\Application\ApplicationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Appserver\Application\Application'))
+            ->onlyMethods($interfaceMethods)
+            ->addMethods(array_diff(get_class_methods('\AppserverIo\Appserver\Application\Application'), $interfaceMethods, array('__construct')))
             ->getMock();
         $mockApplication->expects($this->once())
             ->method('getTmpDir')
@@ -366,8 +368,10 @@ class AppServiceTest extends AbstractServicesTest
         }
         touch($cacheDir . DIRECTORY_SEPARATOR . md5(__METHOD__));
 
+        $interfaceMethods = get_class_methods('\AppserverIo\Psr\Application\ApplicationInterface');
         $mockApplication = $this->getMockBuilder('\AppserverIo\Psr\Application\ApplicationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Appserver\Application\Application'))
+            ->onlyMethods($interfaceMethods)
+            ->addMethods(array_diff(get_class_methods('\AppserverIo\Appserver\Application\Application'), $interfaceMethods, array('__construct')))
             ->getMock();
         $mockApplication->expects($this->once())
             ->method('getCacheDir')

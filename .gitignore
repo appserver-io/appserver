@@ -46,3 +46,4 @@
 .CHANGELOG.md.html
 node_modules
 yarn.lock
+vendor/

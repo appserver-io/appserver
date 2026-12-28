@@ -66,7 +66,7 @@ class HandlerNode extends AbstractNode
      * @param \AppserverIo\Appserver\Core\Api\Node\FormatterNode $formatter The formatter node
      * @param array                                              $params    The handler params
      */
-    public function __construct($type = '', FormatterNode $formatter = null, array $params = array())
+    public function __construct($type = '', ?FormatterNode $formatter = null, array $params = array())
     {
 
         // initialize the UUID

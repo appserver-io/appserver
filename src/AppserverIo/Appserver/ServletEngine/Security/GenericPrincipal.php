@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Psr\Security\PrincipalInterface;
 
@@ -40,14 +40,14 @@ class GenericPrincipal extends SimplePrincipal
     /**
      * The principal's username.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $username;
 
     /**
      * The principal's password.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $password;
 
@@ -68,16 +68,16 @@ class GenericPrincipal extends SimplePrincipal
     /**
      * Initializes the principal with the data from the passed objects.
      *
-     * @param \AppserverIo\Lang\String                     $username      The principal's username
-     * @param \AppserverIo\Lang\String                     $password      The principal's password
+     * @param \AppserverIo\Lang\Strng                     $username      The principal's username
+     * @param \AppserverIo\Lang\Strng                     $password      The principal's password
      * @param \AppserverIo\Collections\ArrayList           $roles         The principal's roles
      * @param \AppserverIo\Psr\Security\PrincipalInterface $userPrincipal The user principal instance that will be returned from the request
      */
     public function __construct(
-        String $username = null,
-        String $password = null,
-        ArrayList $roles = null,
-        PrincipalInterface $userPrincipal = null
+        ?Strng $username = null,
+        ?Strng $password = null,
+        ?ArrayList $roles = null,
+        ?PrincipalInterface $userPrincipal = null
     ) {
 
         // set the passed instances
@@ -96,7 +96,7 @@ class GenericPrincipal extends SimplePrincipal
     /**
      * Return's the principal's username.
      *
-     * @return \AppserverIo\Lang\String The username
+     * @return \AppserverIo\Lang\Strng The username
      */
     public function getUsername()
     {
@@ -106,7 +106,7 @@ class GenericPrincipal extends SimplePrincipal
     /**
      * Return's the principal's password.
      *
-     * @return \AppserverIo\Lang\String The password
+     * @return \AppserverIo\Lang\Strng The password
      */
     public function getPassword()
     {

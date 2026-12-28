@@ -51,7 +51,7 @@ interface JobNodeInterface extends NodeInterface
     /**
      * Returns the node containing executable information.
      *
-     * @return \AppserverIo\Appserver\Core\Api\Node\ExecuteNode The node containing executable information
+     * @return \AppserverIo\Provisioning\Api\Node\ExecuteNode The node containing executable information
      */
     public function getExecute();
 }

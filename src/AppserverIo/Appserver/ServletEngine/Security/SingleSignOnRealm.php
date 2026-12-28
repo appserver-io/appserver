@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Appserver\ServletEngine\Security\Auth\Callback\SingleSignOnAssociationHandler;
 
 /**
@@ -38,13 +38,13 @@ class SingleSignOnRealm extends Realm
     /**
      * Finally tries to authenticate the user with the passed name.
      *
-     * @param \AppserverIo\Lang\String $username          The name of the user to authenticate
-     * @param \AppserverIo\Lang\String $password          The password used for authentication
-     * @param \AppserverIo\Lang\String $authorizationCode The authorization code for the login attempt
+     * @param \AppserverIo\Lang\Strng $username          The name of the user to authenticate
+     * @param \AppserverIo\Lang\Strng $password          The password used for authentication
+     * @param \AppserverIo\Lang\Strng $authorizationCode The authorization code for the login attempt
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface|null The authenticated user principal
      */
-    public function authenticate(String $username, String $password, String $authorizationCode = null)
+    public function authenticate(Strng $username, Strng $password, ?Strng $authorizationCode = null)
     {
 
         // prepare the callback handler

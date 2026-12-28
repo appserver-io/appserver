@@ -449,7 +449,7 @@ class StandardSessionManager implements SessionManagerInterface
                         break;
                     }
 
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     // log the exception if a system logger is available
                     if ($logger = $this->getLogger(LoggerUtils::SYSTEM)) {
                         // log the error message
@@ -486,7 +486,7 @@ class StandardSessionManager implements SessionManagerInterface
             foreach ($this->getSessionHandlers() as $sessionHandler) {
                 try {
                     $sessionHandler->save($session);
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     // log the exception if a system logger is available
                     if ($logger = $this->getLogger(LoggerUtils::SYSTEM)) {
                         $logger->error($e->__toString());

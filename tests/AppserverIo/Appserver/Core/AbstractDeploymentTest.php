@@ -43,7 +43,7 @@ class AbstractDeploymentTest extends AbstractTest
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->deployment = $this->getMockForAbstractClass('AppserverIo\Appserver\Core\AbstractDeployment');
     }
@@ -61,7 +61,7 @@ class AbstractDeploymentTest extends AbstractTest
 
         // mock the initial context
         $mockInitialContext = $this->getMockBuilder('AppserverIo\Psr\ApplicationServer\ContextInterface')
-                                   ->setMethods(get_class_methods('AppserverIo\Psr\ApplicationServer\ContextInterface'))
+                                   ->onlyMethods(get_class_methods('AppserverIo\Psr\ApplicationServer\ContextInterface'))
                                    ->getMock();
         $mockInitialContext->expects($this->once())
                            ->method('newInstance')
@@ -70,7 +70,7 @@ class AbstractDeploymentTest extends AbstractTest
 
         // mock the container
         $mockContainer = $this->getMockBuilder('AppserverIo\Psr\ApplicationServer\ContainerInterface')
-                              ->setMethods(get_class_methods('AppserverIo\Psr\ApplicationServer\ContainerInterface'))
+                              ->onlyMethods(get_class_methods('AppserverIo\Psr\ApplicationServer\ContainerInterface'))
                               ->getMock();
         $mockContainer->expects($this->once())
                       ->method('getInitialContext')

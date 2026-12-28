@@ -192,7 +192,7 @@ class GenericDeployment extends AbstractDeployment
                     }
 
                 // log a message and continue with the next datasource node
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     // load the logger and log the XML validation errors
                     $systemLogger = $this->getInitialContext()->getSystemLogger();
                     $systemLogger->error($e->__toString());

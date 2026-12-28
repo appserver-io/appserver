@@ -67,7 +67,7 @@ class InitialContextNode extends AbstractNode implements InitialContextConfigura
      * @param \AppserverIo\Appserver\Core\Api\Node\DescriptionNode $description A short description
      * @param \AppserverIo\Appserver\Core\Api\Node\StorageNode     $storage     The default storage configuration
      */
-    public function __construct($type = '', DescriptionNode $description = null, StorageNode $storage = null)
+    public function __construct($type = '', ?DescriptionNode $description = null, ?StorageNode $storage = null)
     {
 
         // initialize the UUID

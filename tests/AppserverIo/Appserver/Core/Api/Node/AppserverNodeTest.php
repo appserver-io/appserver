@@ -46,7 +46,7 @@ class AppserverNodeTest extends AbstractTest
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->appserverNode = $this->getAppserverNode();
     }

@@ -92,7 +92,7 @@ class SwitchUserListener extends AbstractSystemListener
             // print a message with the new UID/EUID
             $applicationServer->getSystemLogger()->info("Running as user " . posix_getuid() . "/" . posix_geteuid());
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

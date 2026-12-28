@@ -1,0 +1,19 @@
+        <upstreams>
+            <upstream name="smokeBackend" type="\AppserverIo\WebServer\Upstreams\DefaultUpstream">
+                <servers xmlns="">
+                    <server name="local" type="\AppserverIo\WebServer\Upstreams\Servers\DefaultServer">
+                        <params xmlns="http://www.appserver.io/appserver">
+                            <param name="address" type="string">127.0.0.1</param>
+                            <param name="port" type="integer">9088</param>
+                            <param name="weight" type="integer">1</param>
+                            <param name="maxFails" type="integer">10</param>
+                            <param name="failTimeout" type="integer">30</param>
+                            <param name="maxConns" type="integer">64</param>
+                            <param name="backup" type="boolean">false</param>
+                            <param name="down" type="boolean">false</param>
+                            <param name="resolve" type="boolean">false</param>
+                        </params>
+                    </server>
+                </servers>
+            </upstream>
+        </upstreams>

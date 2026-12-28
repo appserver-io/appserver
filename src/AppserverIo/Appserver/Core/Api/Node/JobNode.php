@@ -54,8 +54,8 @@ class JobNode extends AbstractNode implements JobNodeInterface
     /**
      * The node containing the information to execute something like a script.
      *
-     * @var \AppserverIo\Appserver\Core\Api\Node\ExecuteNode
-     * @DI\Mapping(nodeName="execute", nodeType="AppserverIo\Appserver\Core\Api\Node\ExecuteNode")
+     * @var \AppserverIo\Provisioning\Api\Node\ExecuteNode
+     * @DI\Mapping(nodeName="execute", nodeType="AppserverIo\Provisioning\Api\Node\ExecuteNode")
      */
     protected $execute;
 
@@ -82,7 +82,7 @@ class JobNode extends AbstractNode implements JobNodeInterface
     /**
      * Returns the node containing executable information.
      *
-     * @return \AppserverIo\Appserver\Core\Api\Node\ExecuteNode The node containing executable information
+     * @return \AppserverIo\Provisioning\Api\Node\ExecuteNode The node containing executable information
      */
     public function getExecute()
     {

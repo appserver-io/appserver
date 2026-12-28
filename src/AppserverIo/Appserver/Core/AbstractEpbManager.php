@@ -150,7 +150,7 @@ abstract class AbstractEpbManager extends AbstractManager
             }
 
         // catch all other exceptions
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $application->getInitialContext()->getSystemLogger()->critical($e->__toString());
         }
     }
@@ -213,7 +213,7 @@ abstract class AbstractEpbManager extends AbstractManager
             }
 
         // catch all other exceptions
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $application->getInitialContext()->getSystemLogger()->critical($e->__toString());
         }
     }
@@ -272,7 +272,7 @@ abstract class AbstractEpbManager extends AbstractManager
             }
 
         // catch all other exceptions
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $application->getInitialContext()->getSystemLogger()->critical($e->__toString());
         }
     }
@@ -333,7 +333,7 @@ abstract class AbstractEpbManager extends AbstractManager
             }
 
         // catch all other exceptions
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $application->getInitialContext()->getSystemLogger()->critical($e->__toString());
         }
     }

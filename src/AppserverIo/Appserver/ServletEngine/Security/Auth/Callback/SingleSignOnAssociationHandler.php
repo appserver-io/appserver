@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Callback;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\CollectionInterface;
 use AppserverIo\Psr\Security\PrincipalInterface;
 use AppserverIo\Psr\Security\Auth\Callback\NameCallback;
@@ -44,17 +44,17 @@ class SingleSignOnAssociationHandler extends SecurityAssociationHandler
     /**
      * The authorization code for the login attempt.
      *
-     * @var AppserverIo\Lang\String
+     * @var AppserverIo\Lang\Strng
      */
     protected $authorizationCode;
 
     /**
      *
      * @param \AppserverIo\Psr\Security\PrincipalInterface $principal         The principal instance
-     * @param \AppserverIo\Lang\String                     $credential        The principal's credential
-     * @param \AppserverIo\Lang\String                     $authorizationCode The principal's credential
+     * @param \AppserverIo\Lang\Strng                     $credential        The principal's credential
+     * @param \AppserverIo\Lang\Strng                     $authorizationCode The principal's credential
      */
-    public function __construct(PrincipalInterface $principal, String $credential, String $authorizationCode)
+    public function __construct(PrincipalInterface $principal, Strng $credential, Strng $authorizationCode)
     {
 
         // set the passe austhorization code

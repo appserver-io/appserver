@@ -33,7 +33,7 @@ namespace AppserverIo\Appserver\ServletEngine\Http;
  * @license    http://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  * @link       http://www.appserver.io
  */
-class RequestTest extends \PHPUnit_Framework_TestCase
+class RequestTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -48,7 +48,7 @@ class RequestTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->request = new Request();
     }
@@ -62,7 +62,7 @@ class RequestTest extends \PHPUnit_Framework_TestCase
     {
 
         // initialize the mock HTTP request
-        $mockRequest = $this->getMock('AppserverIo\Http\HttpRequest');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Http\HttpRequest')->getMock();
         $mockRequest->expects($this->any())
             ->method('hasParam')
             ->will($this->returnValue(false));

@@ -181,7 +181,7 @@ abstract class AbstractDaemonThread extends \Thread
             while ($this->keepRunning()) {
                 try {
                     $this->iterate($this->getDefaultTimeout());
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     $this->log(LogLevel::ERROR, $e->__toString());
                 }
             }
@@ -194,7 +194,7 @@ abstract class AbstractDaemonThread extends \Thread
                 $self->state = EnumState::get(EnumState::SHUTDOWN);
             }, $this);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->log(LogLevel::ERROR, $e->__toString());
         }
     }

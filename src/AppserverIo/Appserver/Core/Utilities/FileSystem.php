@@ -246,7 +246,7 @@ class FileSystem
 
         // query whether the new umask has been set or not
         if (umask() != $umask) {
-            throw new \Exception(sprintf('Can\'t set umask \'%s\' found \'%\' instead', $umask, umask()));
+            throw new \Exception(sprintf('Can\'t set umask \'%s\' found \'%s\' instead', $umask, umask()));
         }
     }
 

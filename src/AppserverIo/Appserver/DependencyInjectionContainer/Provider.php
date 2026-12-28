@@ -290,7 +290,8 @@ class Provider extends GenericStackable implements ProviderInterface
         }
 
         // return the array with the loaded dependencies
-        return $this->dependencies[$name] = $dependencies;
+        // (they can't be cached, as writing to an array inside of a threaded object has no effect)
+        return $dependencies;
     }
 
     /**
@@ -413,7 +414,7 @@ class Provider extends GenericStackable implements ProviderInterface
             // query whether or not constructor parameters are available
             if (isset($dependencies['method'][$methodName])) {
                 // create a new instance and pass the constructor args
-                return $reflectionClass->newInstanceArgs($dependencies['method'][$methodName]);
+                return $reflectionClass->newInstanceArgs(array_values($dependencies['method'][$methodName]));
             }
         }
 
@@ -450,7 +451,7 @@ class Provider extends GenericStackable implements ProviderInterface
             // query whether or not the method exists
             if ($reflectionClass->hasMethod($methodName)) {
                 // inject the target by invoking the method
-                call_user_func_array(array($instance, $methodName), $toInject);
+                call_user_func_array(array($instance, $methodName), array_values($toInject));
             }
         }
 
@@ -463,7 +464,6 @@ class Provider extends GenericStackable implements ProviderInterface
 
                 // load the PHP ReflectionProperty instance to inject the bean instance
                 $phpReflectionProperty = $reflectionProperty->toPhpReflectionProperty();
-                $phpReflectionProperty->setAccessible(true);
                 $phpReflectionProperty->setValue($instance, $toInject);
             }
         }
@@ -488,7 +488,7 @@ class Provider extends GenericStackable implements ProviderInterface
             $reflectionClass->getMethod($methodName)->getParameters() &&
             sizeof($args) > 0
         ) {
-            return $reflectionClass->newInstanceArgs($args);
+            return $reflectionClass->newInstanceArgs(array_values($args));
         }
 
         // return the instance without calling the constructor
@@ -505,7 +505,7 @@ class Provider extends GenericStackable implements ProviderInterface
      *
      * @return mixed Entry.
      */
-    public function get($id)
+    public function get(string $id)
     {
 
         // query whether or not the instance can be created
@@ -551,7 +551,7 @@ class Provider extends GenericStackable implements ProviderInterface
                             // invoke the method with the configured arguments
                             call_user_func_array(
                                 array($instance, $methodInvocation->getMethodName()),
-                                $this->loadDependenciesByMethodInvocation($methodInvocation)
+                                array_values($this->loadDependenciesByMethodInvocation($methodInvocation))
                             );
                         }
                     }
@@ -585,7 +585,7 @@ class Provider extends GenericStackable implements ProviderInterface
                 // finally return the instance
                 return $instance;
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 throw new NotFoundException(sprintf('DI error when try to inject dependencies for identifier "%s"', $id), null, $e);
             }
         }
@@ -605,7 +605,7 @@ class Provider extends GenericStackable implements ProviderInterface
      *
      * @return boolean TRUE if an entry for the given identifier exists, else FALSE
      */
-    public function has($id)
+    public function has(string $id): bool
     {
 
         // load the object manager instance

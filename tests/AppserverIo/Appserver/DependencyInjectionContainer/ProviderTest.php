@@ -29,7 +29,7 @@ namespace AppserverIo\Appserver\DependencyInjectionContainer;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-class ProviderTest extends \PHPUnit_Framework_TestCase
+class ProviderTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class ProviderTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->provider = new Provider();
     }

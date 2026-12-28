@@ -46,9 +46,9 @@ class LocationNodeTest extends AbstractTest
      * Initializes a location node class we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->location = new LocationNode();
     }

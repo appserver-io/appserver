@@ -40,7 +40,7 @@ class AbstractServiceTest extends AbstractServicesTest
     /**
      * The abstract service instance to test.
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\AbstractService $service
+     * @var \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\AbstractService $service
      */
     protected $service;
 
@@ -49,13 +49,13 @@ class AbstractServiceTest extends AbstractServicesTest
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 
         // create a basic mock for our abstract service class
         $service = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\AbstractService')
-            ->setMethods(array('findAll', 'load'))
+            ->onlyMethods(array('findAll', 'load'))
             ->setConstructorArgs(array(new MockInitialContext($this->getAppserverNode())))
             ->getMockForAbstractClass();
         $service->expects($this->any())
@@ -179,14 +179,14 @@ class AbstractServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->exactly(2))
             ->method('getTmpBase')
             ->willReturn('var/tmp');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->exactly(2))
             ->method('getHost')
@@ -207,14 +207,14 @@ class AbstractServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->once())
             ->method('getTmpBase')
             ->willReturn('var/tmp');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->once())
             ->method('getHost')
@@ -235,14 +235,14 @@ class AbstractServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->exactly(2))
             ->method('getDeployBase')
             ->willReturn('deploy');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->exactly(2))
             ->method('getHost')
@@ -263,14 +263,14 @@ class AbstractServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->once())
             ->method('getDeployBase')
             ->willReturn('deploy');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->once())
             ->method('getHost')
@@ -292,14 +292,14 @@ class AbstractServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->exactly(2))
             ->method('getAppBase')
             ->willReturn('webapps');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->exactly(2))
             ->method('getHost')
@@ -320,14 +320,14 @@ class AbstractServiceTest extends AbstractServicesTest
     {
 
         $mockHost = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\HostConfigurationInterface'))
             ->getMock();
         $mockHost->expects($this->once())
             ->method('getAppBase')
             ->willReturn('webapps');
 
         $mockContainer = $this->getMockBuilder('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface')
-            ->setMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
+            ->onlyMethods(get_class_methods('\AppserverIo\Psr\ApplicationServer\Configuration\ContainerConfigurationInterface'))
             ->getMock();
         $mockContainer->expects($this->once())
             ->method('getHost')
@@ -464,10 +464,10 @@ class AbstractServiceTest extends AbstractServicesTest
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Lang\NotImplementedException
      */
     public function testPersist()
     {
+        $this->expectException(\AppserverIo\Lang\NotImplementedException::class);
         $this->service->persist($this->service->getSystemConfiguration());
     }
 
@@ -508,12 +508,12 @@ class AbstractServiceTest extends AbstractServicesTest
      * @param array $methodsToMock The methods we want to mock besides 'findAll' and 'load'
      *
      * @param array $methodsToMock
-     * @return \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\AbstractService
+     * @return \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\AbstractService
      */
     protected function getPartialServiceMock(array $methodsToMock)
     {
         $service = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\AbstractService')
-            ->setMethods(array_merge(array('findAll', 'load'), $methodsToMock))
+            ->onlyMethods(array_merge(array('findAll', 'load'), $methodsToMock))
             ->setConstructorArgs(array($this->getMockInitialContext()))
             ->getMockForAbstractClass();
         $service->expects($this->any())

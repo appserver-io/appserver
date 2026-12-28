@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Utils;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Psr\Servlet\ServletException;
 use AppserverIo\Psr\Servlet\ServletContextInterface;
@@ -45,14 +45,16 @@ class ErrorUtil extends \AppserverIo\Appserver\Core\Utilities\ErrorUtil
     /**
      * Create's a new error instance from the passed exception.
      *
-     * @param \Exception $e The exception to create the error instance from
+     * @param \Throwable $e The exception to create the error instance from
      *
      * @return \AppserverIo\Appserver\Core\Utilities\ErrorInterface The error instance
      */
-    public function fromException(\Exception $e)
+    public function fromException(\Throwable $e)
     {
         $this->flattenExceptionBacktrace($e);
-        return new Error(E_EXCEPTION, $e->__toString(), $e->getFile(), $e->getLine(), $e->getCode() ? $e->getCode() : 500, $e);
+        // other codes, e. g. those of a database, are no HTTP status codes
+        $statusCode = in_array($e->getCode(), range(100, 599), true) ? $e->getCode() : 500;
+        return new Error(E_EXCEPTION, $e->__toString(), $e->getFile(), $e->getLine(), $statusCode, $e);
     }
 
     /**
@@ -99,12 +101,12 @@ class ErrorUtil extends \AppserverIo\Appserver\Core\Utilities\ErrorUtil
             $message = $this->prepareMessage($error);
 
             // query whether or not we have to log the error
-            if (Boolean::valueOf(new String(ini_get('log_errors')))->booleanValue()) {
+            if (Boolean::valueOf(new Strng(ini_get('log_errors')))->booleanValue()) {
                 LoggerUtils::log(ErrorUtil::mapLogLevel($error), $message);
             }
 
             // we prepend the errors to the body stream if display_errors is on
-            if (Boolean::valueOf(new String(ini_get('display_errors')))->booleanValue()) {
+            if (Boolean::valueOf(new Strng(ini_get('display_errors')))->booleanValue()) {
                 $bodyContent = $servletResponse->getBodyContent();
                 $servletResponse->resetBodyStream();
                 $servletResponse->appendBodyStream(sprintf('%s<br/>%s', $message, $bodyContent));
@@ -164,14 +166,13 @@ class ErrorUtil extends \AppserverIo\Appserver\Core\Utilities\ErrorUtil
                         return $message->getStatusCode() > 399;
                     })
                 );
-                // load the servlet path and session-ID
+                // load the servlet path
                 $servletPath = $servletRequest->getServletPath();
-                $sessionId = $servletRequest->getProposedSessionId();
                 // load and process the servlet
-                $servlet = $servletManager->lookup($servletPath, $sessionId);
+                $servlet = $servletManager->lookup($servletPath);
                 $servlet->service($servletRequest, $servletResponse);
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // finally log the exception
                 $application->getInitialContext()->getSystemLogger()->critical($e->__toString());
                 // append the exception message to the body stream
@@ -183,23 +184,25 @@ class ErrorUtil extends \AppserverIo\Appserver\Core\Utilities\ErrorUtil
     /**
      * Flattens an exception in order to enable serialization.
      *
-     * @param \Exception $exception The exception to flatten
+     * @param \Throwable $exception The exception to flatten
      *
      * @return void
      * @throws \ReflectionException
      */
-    public function flattenExceptionBacktrace(\Exception $exception)
+    public function flattenExceptionBacktrace(\Throwable $exception)
     {
-        $traceProperty = (new \ReflectionClass('Exception'))->getProperty('trace');
-        $traceProperty->setAccessible(true);
         do {
+            // errors and exceptions have a private member each
+            $traceProperty = new \ReflectionProperty($exception instanceof \Error ? \Error::class : \Exception::class, 'trace');
             $trace = $traceProperty->getValue($exception);
-            foreach ($trace as &$call) {
-                array_walk_recursive($call['args'], array($this, 'flatten'));
+            foreach ($trace as $i => $call) {
+                if (isset($call['args'])) {
+                    array_walk_recursive($call['args'], array($this, 'flatten'));
+                    $trace[$i]['args'] = $call['args'];
+                }
             }
             $traceProperty->setValue($exception, $trace);
         } while ($exception = $exception->getPrevious());
-        $traceProperty->setAccessible(false);
     }
 
     /**

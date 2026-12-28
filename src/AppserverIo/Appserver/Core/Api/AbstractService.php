@@ -457,7 +457,7 @@ abstract class AbstractService implements ServiceInterface
      *
      * @return \AppserverIo\Properties\Properties The system properties
      */
-    public function getSystemProperties(ContainerConfigurationInterface $containerNode = null, ApplicationInterface $application = null)
+    public function getSystemProperties(?ContainerConfigurationInterface $containerNode = null, ?ApplicationInterface $application = null)
     {
 
         // initialize the properties

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\Naming;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 use AppserverIo\Storage\GenericStackable;
 use AppserverIo\Psr\Naming\NamingException;
 use AppserverIo\Psr\Naming\NamingDirectoryInterface;
@@ -55,7 +55,7 @@ class NamingDirectory extends GenericStackable implements NamingDirectoryInterfa
      * @param string                                           $name   The directory name
      * @param \AppserverIo\Psr\Naming\NamingDirectoryInterface $parent The parent directory
      */
-    public function __construct($name = null, NamingDirectoryInterface $parent = null)
+    public function __construct($name = null, ?NamingDirectoryInterface $parent = null)
     {
 
         // initialize the members
@@ -149,7 +149,7 @@ class NamingDirectory extends GenericStackable implements NamingDirectoryInterfa
             // throw an exeception if the name has already been bound
             throw new \Exception(sprintf('A value with name %s has already been bound to naming directory %s', $name, $this->getIdentifier()));
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             throw new NamingException(sprintf('Cant\'t bind %s to naming directory %s', $name, $this->getIdentifier()), null, $e);
         }
     }
@@ -198,7 +198,7 @@ class NamingDirectory extends GenericStackable implements NamingDirectoryInterfa
             $key = $this->stripSchema($name);
             $this->removeAttribute($key);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             throw new NamingException(sprintf('Cant\'t unbind %s from naming directory %s', $name, $this->getIdentifier()), null, $e);
         }
     }
@@ -241,13 +241,13 @@ class NamingDirectory extends GenericStackable implements NamingDirectoryInterfa
                 }
 
                 // invoke the callback
-                return call_user_func_array($value, $bindArgs);
+                return call_user_func_array($value, array_values($bindArgs));
             }
 
             // simply return the value
             return $value;
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             throw new NamingException(sprintf('Cant\'t resolve %s in naming directory %s', $name, $this->getIdentifier()), null, $e);
         }
     }
@@ -342,7 +342,7 @@ class NamingDirectory extends GenericStackable implements NamingDirectoryInterfa
             // return the instance itself
             return $this;
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             throw new NamingException(sprintf('Can\'t create subdirectory %s', $name), null, $e);
         }
     }

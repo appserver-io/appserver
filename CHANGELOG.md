@@ -1,3 +1,17 @@
+# Version 2.0.0
+
+## Bugfixes
+
+* Error codes of exceptions, that are no HTTP status codes, result in a response with status 500
+* Remove undefined constants and wrong types in console, persistence container and security classes
+
+## Features
+
+* Switch to PHP 8 and the extension fhreads, replaces the extensions pthreads and appserver
+* Update to Doctrine ORM 2.20, DBAL 3, Symfony 6.4/7, React and Laminas Diactoros
+* Add tools to build PHP and to run the server from the sources, and smoke tests for the running server
+* Switch unit tests to PHPUnit 10.5
+
 # Version 1.1.32
 
 ## Bugfixes

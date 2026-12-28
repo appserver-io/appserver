@@ -29,7 +29,7 @@ namespace AppserverIo\Appserver\Naming;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-class NamingDirectoryTest extends \PHPUnit_Framework_TestCase
+class NamingDirectoryTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class NamingDirectoryTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->namingDirectory = new NamingDirectory();
         $this->namingDirectory->setScheme('php');

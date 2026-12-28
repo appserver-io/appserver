@@ -76,6 +76,7 @@ class Timer extends GenericStackable implements TimerInterface
         $this->intervalDuration = $builder->getRepeatInterval();
 
         // if we found a initial date, set it
+        $this->initialExpiration = null;
         if ($initialDate = $builder->getInitialDate()) {
             $this->initialExpiration = $initialDate;
         }

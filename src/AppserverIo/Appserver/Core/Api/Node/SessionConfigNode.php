@@ -231,7 +231,7 @@ class SessionConfigNode extends AbstractNode implements SessionConfigNodeInterfa
      */
     public function getSessionCookieHttpOnly()
     {
-        return $this->sessionHttpOnly;
+        return $this->sessionCookieHttpOnly;
     }
 
     /**

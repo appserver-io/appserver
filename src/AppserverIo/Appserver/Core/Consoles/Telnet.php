@@ -161,8 +161,8 @@ class Telnet extends \Thread implements ConsoleInterface
         $applicationServer = $this->applicationServer;
 
         // initialize the event loop and the socket server
-        $loop = \React\EventLoop\Factory::create();
-        $socket = new \React\Socket\Server($loop);
+        $loop = new \React\EventLoop\StreamSelectLoop();
+        $socket = new \React\Socket\SocketServer(sprintf('%s:%d', $this->getAddress(), $this->getPort()), array(), $loop);
 
         // wait for connections
         $socket->on('connection', function ($conn) use ($applicationServer) {
@@ -182,14 +182,11 @@ class Telnet extends \Thread implements ConsoleInterface
                         $conn->write(sprintf("Unknown command %sERROR\n", $commandName));
                     }
 
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     $conn->write("{$e->__toString()}ERROR\n");
                 }
             });
         });
-
-        // listen to the management socket
-        $socket->listen($this->getPort(), $this->getAddress());
 
         // start the event loop and the socket server, but disable warnings as some React warnings cannot (or won't) be dealt with.
         // Specifically the warning if a client disconnects unexpectedly or does not even connect to begin with ("Interrupted system call") is unevitable

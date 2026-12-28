@@ -102,14 +102,14 @@ abstract class AbstractExecutorThread extends \Thread
             // invoke the execute method
             try {
                 $this->execute();
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $this->log(LogLevel::ERROR, $e->__toString());
             }
 
             // clean up the instances and free memory
             $this->cleanUp();
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->log(LogLevel::ERROR, $e->__toString());
         }
     }

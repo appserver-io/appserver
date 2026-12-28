@@ -40,8 +40,8 @@ if (!file_exists($autoloaderFile = SERVER_BASEDIR . 'vendor' . DIRECTORY_SEPARAT
     throw new \Exception(sprintf('Can\' find default autoloader %s', $autoloaderFile));
 }
 
-// define the autoloader file
-define('SERVER_AUTOLOADER', $autoloaderFile);
+// define the autoloader file, that registers the composer autoloader in each thread
+define('SERVER_AUTOLOADER', __DIR__ . DIRECTORY_SEPARATOR . 'autoloader.php');
 
 // initialize the composer autoloader
-require $autoloaderFile;
+require SERVER_AUTOLOADER;

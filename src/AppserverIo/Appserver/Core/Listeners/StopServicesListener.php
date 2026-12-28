@@ -46,7 +46,7 @@ class StopServicesListener extends AbstractSystemListener
     {
         try {
             $this->getApplicationServer()->getSystemLogger()->info($event->getName());
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
              $this->getApplicationServer()->getSystemLogger()->error($e->__toString());
         }
     }

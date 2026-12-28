@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Http;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Http\HttpProtocol;
 use AppserverIo\Server\Dictionaries\ServerVars;
 use AppserverIo\Psr\Context\ContextInterface;
@@ -1325,7 +1325,7 @@ class Request implements HttpServletRequestInterface, ContextInterface
      *
      * @return void
      */
-    public function setUserPrincipal(PrincipalInterface $userPrincipal = null)
+    public function setUserPrincipal(?PrincipalInterface $userPrincipal = null)
     {
         $this->userPrincipal = $userPrincipal;
     }
@@ -1345,7 +1345,7 @@ class Request implements HttpServletRequestInterface, ContextInterface
      * user has not been authenticated. Whether the user name is sent with each subsequent request depends on
      * the browser and type of authentication. Same as the value of the CGI variable REMOTE_USER.
      *
-     * @return \AppserverIo\Lang\String|null A string specifying the login of the user making this request, or null if the user login is not known
+     * @return \AppserverIo\Lang\Strng|null A string specifying the login of the user making this request, or null if the user login is not known
      */
     public function getRemoteUser()
     {
@@ -1357,11 +1357,11 @@ class Request implements HttpServletRequestInterface, ContextInterface
     /**
      * Return_s a boolean indicating whether the authenticated user is included in the specified logical "role".
      *
-     * @param \AppserverIo\Lang\String $role The role we want to test for
+     * @param \AppserverIo\Lang\Strng $role The role we want to test for
      *
      * @return boolean TRUE if the user has the passed role, else FALSE
      */
-    public function isUserInRole(String $role)
+    public function isUserInRole(Strng $role)
     {
 
         // query whether or not we've an user principal
@@ -1398,13 +1398,13 @@ class Request implements HttpServletRequestInterface, ContextInterface
      * Validate the provided username and password in the password validation realm used by the web
      * container login mechanism configured for the ServletContext.
      *
-     * @param \AppserverIo\Lang\String $username The username to login
-     * @param \AppserverIo\Lang\String $password The password used to authenticate the user
+     * @param \AppserverIo\Lang\Strng $username The username to login
+     * @param \AppserverIo\Lang\Strng $password The password used to authenticate the user
      *
      * @return void
      * @throws \AppserverIo\Psr\Servlet\ServletException Is thrown if no default authenticator can be found
      */
-    public function login(String $username, String $password)
+    public function login(Strng $username, Strng $password)
     {
 
         // query whether or not we're already authenticated or not

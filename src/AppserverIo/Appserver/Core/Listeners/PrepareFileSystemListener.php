@@ -58,7 +58,7 @@ class PrepareFileSystemListener extends AbstractSystemListener
             $service = $applicationServer->newService('AppserverIo\Appserver\Core\Api\ContainerService');
             $service->prepareFileSystem();
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

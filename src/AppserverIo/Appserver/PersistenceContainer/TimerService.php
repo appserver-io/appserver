@@ -170,7 +170,7 @@ class TimerService extends GenericStackable implements TimerServiceInterface, Se
      * @return \AppserverIo\Psr\EnterpriseBeans\TimerInterface The newly created Timer
      * @throws \AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException If this method could not complete due to a system-level failure
      **/
-    public function createIntervalTimer($initialExpiration, $intervalDuration, \Serializable $info = null, $persistent = true)
+    public function createIntervalTimer($initialExpiration, $intervalDuration, ?\Serializable $info = null, $persistent = true)
     {
 
         // create the actual date and add the initial expiration
@@ -191,7 +191,7 @@ class TimerService extends GenericStackable implements TimerServiceInterface, Se
      * @return \AppserverIo\Psr\EnterpriseBeans\TimerInterface The newly created Timer.
      * @throws \AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException If this method could not complete due to a system-level failure.
      **/
-    public function createSingleActionTimer($duration, \Serializable $info = null, $persistent = true)
+    public function createSingleActionTimer($duration, ?\Serializable $info = null, $persistent = true)
     {
 
         // create the actual date and add the initial expiration
@@ -216,7 +216,7 @@ class TimerService extends GenericStackable implements TimerServiceInterface, Se
      * @return \AppserverIo\Psr\EnterpriseBeans\TimerInterface The newly created Timer.
      * @throws \AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException If this method could not complete due to a system-level failure.
      */
-    public function createCalendarTimer(ScheduleExpression $schedule, \Serializable $info = null, $persistent = true, MethodInterface $timeoutMethod = null)
+    public function createCalendarTimer(ScheduleExpression $schedule, ?\Serializable $info = null, $persistent = true, ?MethodInterface $timeoutMethod = null)
     {
 
         // create the calendar timer
@@ -261,7 +261,7 @@ class TimerService extends GenericStackable implements TimerServiceInterface, Se
      *
      * @return \AppserverIo\Psr\EnterpriseBeans\TimerInterface Returns the newly created timer
      */
-    public function createTimer(\DateTime $initialExpiration, $intervalDuration = 0, \Serializable $info = null, $persistent = true)
+    public function createTimer(\DateTime $initialExpiration, $intervalDuration = 0, ?\Serializable $info = null, $persistent = true)
     {
 
         // create the timer
@@ -438,7 +438,7 @@ class TimerService extends GenericStackable implements TimerServiceInterface, Se
      */
     public function isScheduled($id)
     {
-        return array_key_exists($id, $this->timers);
+        return isset($this->timers[$id]);
     }
 
     /**

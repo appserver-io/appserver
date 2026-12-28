@@ -65,7 +65,7 @@ class CreateSslCertificateListener extends AbstractSystemListener
             $service = $applicationServer->newService('AppserverIo\Appserver\Core\Api\ContainerService');
             $service->createSslCertificate(new \SplFileInfo($service->getConfDir(CreateSslCertificateListener::DEFAULT_CERTIFICATE_NAME)));
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

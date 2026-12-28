@@ -237,7 +237,7 @@ class TimerServiceRegistry extends ServiceRegistry implements TimerServiceContex
                 }
 
             // if class can not be reflected continue with next class
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // log an error message
                 $application->getInitialContext()->getSystemLogger()->error($e->__toString());
 

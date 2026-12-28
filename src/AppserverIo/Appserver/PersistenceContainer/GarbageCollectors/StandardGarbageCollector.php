@@ -160,7 +160,7 @@ class StandardGarbageCollector extends AbstractDaemonThread
 
         // profile the size of the sessions
         /** @var \Psr\Log\LoggerInterface $this->profileLogger */
-        if ($this->profileLogger) {
+        if (isset($this->profileLogger)) {
             $this->profileLogger->debug(
                 sprintf('Processed standard garbage collector, handling %d SFSBs', sizeof($statefulSessionBeans))
             );

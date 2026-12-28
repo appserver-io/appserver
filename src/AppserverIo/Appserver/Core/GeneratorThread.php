@@ -87,7 +87,7 @@ class GeneratorThread extends \Thread
                 $this->generator->create($structure);
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->log(LogLevel::ERROR, $e->__toString());
         }
     }

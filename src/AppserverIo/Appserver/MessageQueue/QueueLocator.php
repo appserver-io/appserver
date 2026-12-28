@@ -78,7 +78,7 @@ class QueueLocator implements ResourceLocatorInterface
         $queues = $queueManager->getQueues();
 
         // return the requested message queue for the passed priority key, if available
-        if (array_key_exists($queueName = $queue->getName(), $queues)) {
+        if (isset($queues[$queueName = $queue->getName()])) {
             return $queues[$queueName];
         }
     }

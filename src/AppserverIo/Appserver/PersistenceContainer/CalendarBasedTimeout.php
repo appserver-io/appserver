@@ -49,7 +49,7 @@ class CalendarBasedTimeout extends CronExpression
      * @param \AppserverIo\Psr\EnterpriseBeans\ScheduleExpression $scheduleExpression The schedule expression with the data to create the instance with
      * @param \AppserverIo\Microcron\FieldFactory                 $fieldFactory       Factory to create cron fields
      */
-    public function __construct($expression, ScheduleExpression $scheduleExpression, FieldFactory $fieldFactory = null)
+    public function __construct($expression, ScheduleExpression $scheduleExpression, ?FieldFactory $fieldFactory = null)
     {
         // call parent constructor
         parent::__construct($expression, $fieldFactory);

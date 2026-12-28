@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Uses every module of the web server, see ../../modules.php -->
+<containers xmlns="http://www.appserver.io/appserver">
+    <container name="${container.name}">
+        <servers>
+            <server name="http*">
+                <virtualHosts>
+                    <virtualHost name="modules.test www.modules.test">
+                        <params>
+                            <param name="admin" type="string">info@appserver.io</param>
+                            <param name="documentRoot" type="string">${host.appBase.dir}/${webapp.name}/vhost</param>
+                        </params>
+                        <headers>
+                            <header type="response" name="X-Virtual-Host" value="modules.test"/>
+                        </headers>
+                        <rewrites>
+                            <rewrite condition="^\/old\/(.*)$" target="/$1" flag="R,L" />
+                            <rewrite condition="^\/alias\/([a-z]+)$" target="/$1.txt" flag="L" />
+                        </rewrites>
+                        <authentications>
+                            <authentication uri="^\/basic\/.*">
+                                <params>
+                                    <param name="type" type="string">\AppserverIo\Http\Authentication\BasicAuthentication</param>
+                                    <param name="realm" type="string">Basic Smoke</param>
+                                    <param name="file" type="string">${host.appBase.dir}/${webapp.name}/META-INF/htpasswd</param>
+                                </params>
+                            </authentication>
+                            <authentication uri="^\/digest\/.*">
+                                <params>
+                                    <param name="type" type="string">\AppserverIo\Http\Authentication\DigestAuthentication</param>
+                                    <param name="realm" type="string">Digest Smoke</param>
+                                    <param name="adapter-type" type="string">htdigest</param>
+                                    <param name="file" type="string">${host.appBase.dir}/${webapp.name}/META-INF/htdigest</param>
+                                </params>
+                            </authentication>
+                        </authentications>
+                        <accesses>
+                            <access type="allow">
+                                <params>
+                                    <param name="X_REQUEST_URI" type="string">^.*</param>
+                                </params>
+                            </access>
+                            <access type="deny">
+                                <params>
+                                    <param name="X_REQUEST_URI" type="string">^\/denied\.txt.*</param>
+                                </params>
+                            </access>
+                        </accesses>
+                        <environmentVariables>
+                            <environmentVariable condition="" definition="SMOKE_VARIABLE=from-vhost" />
+                        </environmentVariables>
+                    </virtualHost>
+                </virtualHosts>
+                <locations>
+                    <location condition="^\/${webapp.name}\/docs\/list\/.*">
+                        <headers>
+                            <header type="response" name="X-Location" value="list"/>
+                        </headers>
+                        <params>
+                            <param name="autoIndex" type="boolean">true</param>
+                        </params>
+                    </location>
+                    <location condition="^\/proxied\/.*">
+                        <fileHandlers>
+                            <fileHandler name="proxy" extension=".*">
+                                <params>
+                                    <param name="transport" type="string">tcp</param>
+                                    <param name="upstream" type="string">smokeBackend</param>
+                                </params>
+                            </fileHandler>
+                        </fileHandlers>
+                    </location>
+                </locations>
+            </server>
+        </servers>
+    </container>
+</containers>

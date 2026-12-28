@@ -298,7 +298,7 @@ class BeanManager extends AbstractEpbManager implements BeanContextInterface, Ma
             // generate the remote proxy and register it in the naming directory
             $this->getRemoteProxyGenerator()->generate($descriptor);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log the exception
             $this->getApplication()->getInitialContext()->getSystemLogger()->critical($e->__toString());
         }
@@ -547,7 +547,7 @@ class BeanManager extends AbstractEpbManager implements BeanContextInterface, Ma
         $instance = $this->lookup($className);
 
         // invoke the remote method call on the local instance
-        $response = call_user_func_array(array($instance, $methodName), $parameters);
+        $response = call_user_func_array(array($instance, $methodName), array_values($parameters));
 
         // load the object manager
         $objectManager = $application->search(ObjectManagerInterface::IDENTIFIER);

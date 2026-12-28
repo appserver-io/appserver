@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\PersistenceContainer;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 use AppserverIo\Logger\LoggerUtils;
 use AppserverIo\Psr\Application\ApplicationInterface;
 use AppserverIo\Psr\EnterpriseBeans\TimerServiceInterface;
@@ -94,7 +94,7 @@ class TimerFactory extends AbstractDaemonThread implements TimerFactoryInterface
      *
      * @throws \Exception
      */
-    public function createTimer(TimerServiceInterface $timerService, \DateTime $initialExpiration, $intervalDuration = 0, \Serializable $info = null, $persistent = true)
+    public function createTimer(TimerServiceInterface $timerService, \DateTime $initialExpiration, $intervalDuration = 0, ?\Serializable $info = null, $persistent = true)
     {
 
         // lock the method
@@ -187,7 +187,7 @@ class TimerFactory extends AbstractDaemonThread implements TimerFactoryInterface
         }, $this);
 
         // profile the size of the sessions
-        if ($this->profileLogger) {
+        if (isset($this->profileLogger)) {
             $this->profileLogger->debug(
                 sprintf('Size of session pool is: %d', sizeof($this->sessionPool))
             );

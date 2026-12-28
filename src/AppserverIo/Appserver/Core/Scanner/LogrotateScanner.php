@@ -135,7 +135,7 @@ class LogrotateScanner extends AbstractScanner
         // initialize the members
         $this->interval = $interval;
         $this->directory = $directory;
-        $this->maxFiles = (integer) $maxFiles;
+        $this->maxFiles = (int) $maxFiles;
 
         // set the maximum size of log files
         $this->maxSize = (int) $maxSize;
@@ -397,7 +397,7 @@ class LogrotateScanner extends AbstractScanner
             // check the counter
             if (preg_match($regex, $basename, $counter)) {
                 // load and raise the counter by one
-                $raised = ((integer) end($counter)) + 1;
+                $raised = ((int) end($counter)) + 1;
 
                 // prepare the new filename
                 $newFilename = sprintf('%s/%s.%d.%s', $dirname, $filename, $raised, $extension);

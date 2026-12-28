@@ -119,17 +119,10 @@ class RemoteProxyGenerator implements ProxyGeneratorInterface
 
         // iterate over the reflection method's parameters
         foreach ($reflectionMethod->getParameters() as $reflectionParameter) {
-            // initialize the param
+            // initialize the param with the type hint, if specified
             $param = '';
-
-            // add the type hint, if specified
-            if ($typeHint = $reflectionParameter->getClass()) {
-                $param .= sprintf('\%s ', $typeHint->getName());
-            }
-
-            // add the array type hint, if specified
-            if ($reflectionParameter->isArray()) {
-                $param .= 'array ';
+            if ($reflectionParameter->hasType()) {
+                $param .= sprintf('%s ', $this->generateType($reflectionParameter->getType(), $reflectionMethod));
             }
 
             // add the by reference symbol, if necessary
@@ -137,39 +130,19 @@ class RemoteProxyGenerator implements ProxyGeneratorInterface
                 $param .= '&';
             }
 
+            // add the symbol for a variable number of arguments, if necessary
+            if ($reflectionParameter->isVariadic()) {
+                $param .= '...';
+            }
+
             // prepare the parameter name
             $param .= sprintf('$%s', $reflectionParameter->getName());
 
             // query whether or not the parameter has a default value
             if ($reflectionParameter->isDefaultValueAvailable()) {
-                // if yes, try to load the type
-                $type = gettype($defaultValue = $reflectionParameter->getDefaultValue());
-
-                // qoute it, if it's a string
-                switch ($type) {
-                    case 'string':
-                        $param .= sprintf(' = "%s"', $defaultValue);
-                        break;
-                    case 'array':
-                        $param .= ' = array(';
-                        foreach ($defaultValue as $value) {
-                            $param .= $value . ', ';
-                        }
-                        $param .= ')';
-                        break;
-                    case 'boolean':
-                        $param .= sprintf(' = %s', $defaultValue ? 'true' : 'false');
-                        break;
-                    case 'integer':
-                        $param .= sprintf(' = %s', $defaultValue);
-                        break;
-                    case 'double':
-                        $param .= sprintf(' = %s', $defaultValue);
-                        break;
-                    default:
-                        $param .= sprintf(' = null');
-
-                }
+                $param .= sprintf(' = %s', $this->generateDefaultValue($reflectionParameter));
+            } elseif ($reflectionParameter->isOptional() && !$reflectionParameter->isVariadic()) {
+                $param .= ' = null';
             }
 
             // append the parameter to the array
@@ -178,6 +151,103 @@ class RemoteProxyGenerator implements ProxyGeneratorInterface
 
         // implode the paramters and return them as string
         return implode(', ', $params);
+    }
+
+    /**
+     * Generates the source code of the passed parameter's default value.
+     *
+     * @param \ReflectionParameter $reflectionParameter The parameter to generate the default value for
+     *
+     * @return string The default value as string
+     */
+    protected function generateDefaultValue(\ReflectionParameter $reflectionParameter)
+    {
+
+        // the constants of the class itself can be used, as they've been resolved already
+        $defaultValue = $reflectionParameter->getDefaultValue();
+
+        // objects (new in initializers) can not be exported, enum cases can
+        if (is_object($defaultValue) && !$defaultValue instanceof \UnitEnum) {
+            return 'null';
+        }
+
+        // return the exported value
+        return var_export($defaultValue, true);
+    }
+
+    /**
+     * Generates the source code of the passed type, without loading the classes it consists of.
+     *
+     * @param \ReflectionType   $reflectionType   The type to generate the source code for
+     * @param \ReflectionMethod $reflectionMethod The method the type belongs to
+     *
+     * @return string The type as string
+     */
+    protected function generateType(\ReflectionType $reflectionType, \ReflectionMethod $reflectionMethod)
+    {
+
+        // combined types consist of other types
+        if ($reflectionType instanceof \ReflectionUnionType) {
+            return implode('|', array_map(function ($type) use ($reflectionMethod) {
+                $source = $this->generateType($type, $reflectionMethod);
+                return $type instanceof \ReflectionIntersectionType ? sprintf('(%s)', $source) : $source;
+            }, $reflectionType->getTypes()));
+        }
+        if ($reflectionType instanceof \ReflectionIntersectionType) {
+            return implode('&', array_map(function ($type) use ($reflectionMethod) {
+                return $this->generateType($type, $reflectionMethod);
+            }, $reflectionType->getTypes()));
+        }
+
+        // load the name, self and parent have another meaning in the proxy
+        $name = $reflectionType->getName();
+        if ($name === 'self') {
+            $name = sprintf('\\%s', $reflectionMethod->getDeclaringClass()->getName());
+        } elseif ($name === 'parent') {
+            $name = sprintf('\\%s', $reflectionMethod->getDeclaringClass()->getParentClass()->getName());
+        } elseif ($reflectionType->isBuiltin() === false && $name !== 'static') {
+            $name = sprintf('\\%s', $name);
+        }
+
+        // prepend the question mark for types, that allow NULL
+        if ($reflectionType->allowsNull() && $name !== 'mixed' && $name !== 'null') {
+            $name = sprintf('?%s', $name);
+        }
+        return $name;
+    }
+
+    /**
+     * Generates the return type of the passed method, which has to be compatible with the interfaces of the proxy.
+     *
+     * @param \ReflectionMethod $reflectionMethod The method to generate the return type for
+     *
+     * @return string The return type as string
+     */
+    protected function generateReturnType(\ReflectionMethod $reflectionMethod)
+    {
+
+        // the methods of PHP's own interfaces have a tentative return type only
+        $reflectionType = $reflectionMethod->getReturnType();
+        if ($reflectionType === null) {
+            return '';
+        }
+
+        // the proxy returns itself for methods with a fluent interface, which are no instance of the original class
+        return sprintf(': %s', $this->generateType($reflectionType, $reflectionMethod));
+    }
+
+    /**
+     * Generates the statement, that has to be executed after the remote method call.
+     *
+     * @param \ReflectionMethod $reflectionMethod The method to generate the statement for
+     *
+     * @return string Either return, or an empty string for methods without a return value
+     */
+    protected function generateReturn(\ReflectionMethod $reflectionMethod)
+    {
+        $reflectionType = $reflectionMethod->getReturnType();
+        $noValue = $reflectionType instanceof \ReflectionNamedType && in_array($reflectionType->getName(), array('void', 'never'));
+        return $noValue ? '' : 'return ';
     }
 
     /**
@@ -195,7 +265,7 @@ class RemoteProxyGenerator implements ProxyGeneratorInterface
 
         // assembler the parameters
         foreach ($reflectionMethod->getParameters() as $reflectionParameter) {
-            $params[] = sprintf('$%s', $reflectionParameter->getName());
+            $params[] = sprintf('%s$%s', $reflectionParameter->isVariadic() ? '...' : '', $reflectionParameter->getName());
         }
 
         // implode and return them

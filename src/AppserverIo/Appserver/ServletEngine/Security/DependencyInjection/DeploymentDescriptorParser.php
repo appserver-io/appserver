@@ -26,7 +26,7 @@ use AppserverIo\Appserver\Core\Api\Node\WebAppNode;
 use AppserverIo\Appserver\ServletEngine\Security\Mapping;
 use AppserverIo\Psr\Auth\AuthenticationManagerInterface;
 use AppserverIo\Http\Authentication\AuthenticationException;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Configuration\Interfaces\NodeValueInterface;
 
 /**

@@ -86,8 +86,8 @@ class WebResourceCollectionNode extends AbstractNode implements WebResourceColle
      * @param array                                                    $httpMethodOmissions The array with the HTTP method omission information
      */
     public function __construct(
-        NodeValueInterface $webResourceName = null,
-        NodeValueInterface $description = null,
+        ?NodeValueInterface $webResourceName = null,
+        ?NodeValueInterface $description = null,
         array $urlPatterns = array(),
         array $httpMethods = array(),
         array $httpMethodOmissions = array()

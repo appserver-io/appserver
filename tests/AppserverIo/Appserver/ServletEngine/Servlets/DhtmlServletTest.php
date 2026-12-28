@@ -31,7 +31,7 @@ use AppserverIo\Http\HttpProtocol;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-class DhtmlServletTest extends \PHPUnit_Framework_TestCase
+class DhtmlServletTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
 
         // create a servlet context mock instance
         $mockServletContext = $this->getMockBuilder($servletContextInterface = 'AppserverIo\Appserver\ServletEngine\Servlets\Mock\MockServletContextInterface')
-            ->setMethods(get_class_methods($servletContextInterface))
+            ->onlyMethods(get_class_methods($servletContextInterface))
             ->getMock();
 
         // mock the necessary method
@@ -57,7 +57,7 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
 
         // create a servlet config mock instance
         $mockServletConfig = $this->getMockBuilder($servletConfigInterface = 'AppserverIo\Psr\Servlet\ServletConfigInterface')
-            ->setMethods(get_class_methods($servletConfigInterface))
+            ->onlyMethods(get_class_methods($servletConfigInterface))
             ->getMock();
 
         // mock the necessary method
@@ -87,7 +87,7 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
 
         // initialize the controller with mocked methods
         $mockServlet = $this->getMockBuilder('AppserverIo\Appserver\ServletEngine\Servlets\DhtmlServlet')
-            ->setMethods(array('getWebappPath', 'getPoweredBy'))
+            ->onlyMethods(array('getWebappPath', 'getPoweredBy'))
             ->getMock();
 
         // mock the necessary methods
@@ -100,7 +100,7 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock servlet request instance
         $mockServletRequest = $this->getMockBuilder('AppserverIo\Appserver\ServletEngine\Http\Request')
-            ->setMethods(array('getServletPath'))
+            ->onlyMethods(array('getServletPath'))
             ->getMock();
 
         // mock the necessary methods
@@ -110,7 +110,7 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock servlet response instance
         $mockServletResponse = $this->getMockBuilder('AppserverIo\Appserver\ServletEngine\Http\Response')
-            ->setMethods(array('hasHeader', 'getHeader', 'addHeader', 'appendBodyStream'))
+            ->onlyMethods(array('hasHeader', 'getHeader', 'addHeader', 'appendBodyStream'))
             ->getMock();
 
         // mock the necessary methods
@@ -138,15 +138,14 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException AppserverIo\Psr\Servlet\ServletException
-     * @expectedExceptionMessage Can't load requested template '/_files/not_existing_template.dhtml'
      */
     public function testServiceWithMissingPhtmlFile()
     {
-
+        $this->expectException(\AppserverIo\Psr\Servlet\ServletException::class);
+        $this->expectExceptionMessage('Can\'t load requested template \'/_files/not_existing_template.dhtml\'');
         // initialize the controller with mocked methods
         $mockServlet = $this->getMockBuilder('AppserverIo\Appserver\ServletEngine\Servlets\DhtmlServlet')
-            ->setMethods(array('getWebappPath', 'getPoweredBy'))
+            ->onlyMethods(array('getWebappPath', 'getPoweredBy'))
             ->getMock();
 
         // mock the necessary methods
@@ -159,7 +158,7 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock servlet request instance
         $mockServletRequest = $this->getMockBuilder('AppserverIo\Appserver\ServletEngine\Http\Request')
-            ->setMethods(array('getServletPath', 'hasHeader'))
+            ->onlyMethods(array('getServletPath', 'hasHeader'))
             ->getMock();
 
         // mock the necessary methods
@@ -169,7 +168,7 @@ class DhtmlServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock servlet response instance
         $mockServletResponse = $this->getMockBuilder('AppserverIo\Appserver\ServletEngine\Http\Response')
-            ->setMethods(array('hasHeader', 'addHeader'))
+            ->onlyMethods(array('hasHeader', 'addHeader'))
             ->getMock();
 
         // mock the necessary methods

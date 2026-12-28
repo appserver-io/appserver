@@ -73,12 +73,20 @@ class ComposerClassLoader extends ClassLoader implements ClassLoaderInterface
         // register the class loader instance
         parent::register($prepend);
 
+        // load the files, that the application server's own class loader has required already
+        $reflectionClass = new \ReflectionClass(ClassLoader::class);
+        $loadedFiles = dirname($reflectionClass->getFileName()) . '/autoload_files.php';
+        $loadedFiles = file_exists($loadedFiles) ? require $loadedFiles : array();
+
         // require the files registered with composer (e. g. Swift Mailer)
         foreach ($this->directories as $directory) {
             if (file_exists($directory . '/composer/autoload_files.php')) {
                 $includeFiles = require $directory . '/composer/autoload_files.php';
-                foreach ($includeFiles as $file) {
-                    require_once $file;
+                foreach ($includeFiles as $hash => $file) {
+                    // the hash identifies package and file, functions can't be declared twice
+                    if (isset($loadedFiles[$hash]) === false) {
+                        require_once $file;
+                    }
                 }
             }
         }

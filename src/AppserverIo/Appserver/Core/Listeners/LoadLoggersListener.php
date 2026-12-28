@@ -69,7 +69,7 @@ class LoadLoggersListener extends AbstractSystemListener
             // set the initialized loggers finally
             $applicationServer->setLoggers($loggers);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

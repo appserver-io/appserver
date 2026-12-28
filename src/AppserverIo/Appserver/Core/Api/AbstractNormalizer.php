@@ -37,6 +37,13 @@ abstract class AbstractNormalizer implements NormalizerInterface
 {
 
     /**
+     * The service.
+     *
+     * @var mixed
+     */
+    protected $service;
+
+    /**
      * The initial context instance.
      *
      * @var \AppserverIo\Appserver\Core\InitialContext;

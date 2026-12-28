@@ -73,7 +73,7 @@ class ApcSessionHandler extends AbstractSessionHandler
      */
     public function delete($id)
     {
-        if (apc_delete($id) === false) {
+        if (apcu_delete($id) === false) {
             throw new SessionCanNotBeDeletedException(
                 sprintf('Session with ID %s can not be deleted', $id)
             );
@@ -97,9 +97,9 @@ class ApcSessionHandler extends AbstractSessionHandler
         }
 
         // update the checksum and the file that stores the session data
-        if (apc_store($session->getId(), $this->marshall($session)) === false) {
+        if (apcu_store($session->getId(), $this->marshall($session)) === false) {
             throw new SessionCanNotBeSavedException(
-                sprintf('Session with ID %s can\'t be saved')
+                sprintf('Session with ID %s can\'t be saved', $session->getId())
             );
         }
     }
@@ -116,7 +116,7 @@ class ApcSessionHandler extends AbstractSessionHandler
         $sessionRemovalCount = 0;
 
         // iterate over the found session items
-        foreach (new \ApcIterator(ApcSessionHandler::APCU_CACHE_TYPE_USER) as $item) {
+        foreach (new \APCUIterator() as $item) {
             // initialize the key
             $key = null;
             // explode the APC item
@@ -148,12 +148,12 @@ class ApcSessionHandler extends AbstractSessionHandler
     {
 
         // the requested session file is not a valid file
-        if (apc_exists($id) === false) {
+        if (apcu_exists($id) === false) {
             return;
         }
 
         // decode the session from the filesystem
-        if (($marshalled = apc_fetch($id)) === false) {
+        if (($marshalled = apcu_fetch($id)) === false) {
             throw new SessionDataNotReadableException(sprintf('Can\'t load session with ID %s', $id));
         }
 

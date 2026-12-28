@@ -44,6 +44,41 @@ class SplClassLoader implements ClassLoaderInterface
 {
 
     /**
+     * The class map.
+     *
+     * @var mixed
+     */
+    protected $classMap;
+
+    /**
+     * The namespace.
+     *
+     * @var mixed
+     */
+    protected $namespace;
+
+    /**
+     * The include path.
+     *
+     * @var mixed
+     */
+    protected $includePath;
+
+    /**
+     * The file extension.
+     *
+     * @var mixed
+     */
+    protected $fileExtension;
+
+    /**
+     * The namespace separator.
+     *
+     * @var mixed
+     */
+    protected $namespaceSeparator;
+
+    /**
      * The unique class loader identifier.
      *
      * @var string
@@ -58,7 +93,7 @@ class SplClassLoader implements ClassLoaderInterface
      *
      * @return void
      */
-    public static function visit(ApplicationInterface $application, ClassLoaderNodeInterface $configuration = null)
+    public static function visit(ApplicationInterface $application, ?ClassLoaderNodeInterface $configuration = null)
     {
         $application->addClassLoader(SplClassLoader::factory());
     }

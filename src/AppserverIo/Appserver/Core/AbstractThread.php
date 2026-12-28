@@ -44,7 +44,7 @@ abstract class AbstractThread extends \Thread
         // get all params
         $functionArgs = func_get_args();
         // send call init function and pass all args
-        call_user_func_array(array("static", "init"), $functionArgs);
+        $this->init(...$functionArgs);
     }
 
     /**

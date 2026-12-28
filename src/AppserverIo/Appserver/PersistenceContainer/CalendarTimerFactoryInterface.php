@@ -48,5 +48,5 @@ interface CalendarTimerFactoryInterface
      * @return \AppserverIo\Psr\EnterpriseBeans\TimerInterface The newly created Timer.
      * @throws \AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException If this method could not complete due to a system-level failure.
      */
-    public function createTimer(TimerServiceInterface $timerService, ScheduleExpression $schedule, \Serializable $info = null, $persistent = true, MethodInterface $timeoutMethod = null);
+    public function createTimer(TimerServiceInterface $timerService, ScheduleExpression $schedule, ?\Serializable $info = null, $persistent = true, ?MethodInterface $timeoutMethod = null);
 }

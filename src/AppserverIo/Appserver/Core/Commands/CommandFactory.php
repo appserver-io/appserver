@@ -43,6 +43,6 @@ class CommandFactory implements CommandFactoryInterface
     public static function factory($name, array $constructorArgs = array())
     {
         $reflectionClass = new \ReflectionClass(sprintf('AppserverIo\Appserver\Core\Commands\%sCommand', ucfirst($name)));
-        return $reflectionClass->newInstanceArgs($constructorArgs);
+        return $reflectionClass->newInstanceArgs(array_values($constructorArgs));
     }
 }

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Callback;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\CollectionInterface;
 use AppserverIo\Psr\Security\PrincipalInterface;
 use AppserverIo\Psr\Security\Auth\Callback\NameCallback;
@@ -50,16 +50,16 @@ class SecurityAssociationHandler implements CallbackHandlerInterface
     /**
      * The principal's credential.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $credential;
 
     /**
      *
      * @param \AppserverIo\Psr\Security\PrincipalInterface $principal  The principal instance
-     * @param \AppserverIo\Lang\String                     $credential The principal's credential
+     * @param \AppserverIo\Lang\Strng                     $credential The principal's credential
      */
-    public function __construct(PrincipalInterface $principal, String $credential)
+    public function __construct(PrincipalInterface $principal, Strng $credential)
     {
         $this->principal = $principal;
         $this->credential = $credential;

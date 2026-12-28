@@ -63,7 +63,7 @@ class SessionFilter extends \FilterIterator
      *
      * @return boolean TRUE if we want to load the session, else FALSE
      */
-    public function accept()
+    public function accept(): bool
     {
 
         // load the current file

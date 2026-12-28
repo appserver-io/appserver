@@ -73,7 +73,7 @@ class EntityManagerFactory
         ApplicationInterface $application,
         PersistenceUnitConfigurationInterface $persistenceUnitNode
     ) {
-        $this->application = application;
+        $this->application = $application;
         $this->persistenceUnitNode = $persistenceUnitNode;
     }
 

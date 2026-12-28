@@ -191,7 +191,7 @@ class PersistenceManager extends AbstractManager implements PersistenceContextIn
                     $systemLogger->critical(sprintf('Persistence configuration file %s is invalid, needed entity managers might be missing.', $file));
                 }
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // try to load the system logger instance
                 /** @var \Psr\Log\LoggerInterface $systemLogger */
                 if ($systemLogger = $this->getApplication()->getInitialContext()->getSystemLogger()) {
@@ -312,7 +312,7 @@ class PersistenceManager extends AbstractManager implements PersistenceContextIn
         $instance = $this->lookup($className);
 
         // invoke the remote method call on the local instance
-        return call_user_func_array(array($instance, $methodName), $parameters);
+        return call_user_func_array(array($instance, $methodName), array_values($parameters));
     }
 
     /**

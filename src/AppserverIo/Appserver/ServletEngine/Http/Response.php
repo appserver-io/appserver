@@ -49,6 +49,69 @@ class Response implements HttpServletResponseInterface
 {
 
     /**
+     * The body stream.
+     *
+     * @var mixed
+     */
+    protected $bodyStream;
+
+    /**
+     * The exception.
+     *
+     * @var mixed
+     */
+    protected $exception;
+
+    /**
+     * The status code.
+     *
+     * @var mixed
+     */
+    protected $statusCode;
+
+    /**
+     * The version.
+     *
+     * @var mixed
+     */
+    protected $version;
+
+    /**
+     * The status reason phrase.
+     *
+     * @var mixed
+     */
+    protected $statusReasonPhrase;
+
+    /**
+     * The mime type.
+     *
+     * @var mixed
+     */
+    protected $mimeType;
+
+    /**
+     * The state.
+     *
+     * @var mixed
+     */
+    protected $state;
+
+    /**
+     * The cookies.
+     *
+     * @var mixed
+     */
+    protected $cookies;
+
+    /**
+     * The headers.
+     *
+     * @var mixed
+     */
+    protected $headers;
+
+    /**
      * Initialises the response object to default properties.
      *
      * @return void
@@ -489,11 +552,11 @@ class Response implements HttpServletResponseInterface
     /**
      * Binds the exception to the response.
      *
-     * @param \Exception $exception The exception to bind.
+     * @param \Throwable $exception The exception to bind.
      *
      * @return void
      */
-    public function setException(\Exception $exception)
+    public function setException(\Throwable $exception)
     {
         $this->exception = $exception;
     }

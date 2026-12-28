@@ -31,7 +31,7 @@ use AppserverIo\Http\HttpProtocol;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-class ResponseTest extends \PHPUnit_Framework_TestCase
+class ResponseTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class ResponseTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->response = new Response();
     }

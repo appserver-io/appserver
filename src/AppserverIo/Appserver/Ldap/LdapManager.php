@@ -149,7 +149,7 @@ class LdapManager extends AbstractManager implements LdapManagerInterface, Manag
             $this->setAttribute($descriptor->getName(), $descriptor->getRepository());
             $this->setAttribute($descriptor->getRepository(), $descriptor->getName());
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log the exception
             $this->getApplication()->getInitialContext()->getSystemLogger()->critical($e->__toString());
         }

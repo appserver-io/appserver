@@ -43,7 +43,7 @@ class DatasourceServiceTest extends AbstractServicesTest
     /**
      * The abstract service instance to test.
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\DatasourceService
+     * @var \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\DatasourceService
      */
     protected $service;
 
@@ -52,7 +52,7 @@ class DatasourceServiceTest extends AbstractServicesTest
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 

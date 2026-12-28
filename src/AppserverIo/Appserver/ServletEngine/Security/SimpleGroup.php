@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Psr\Security\Acl\GroupInterface;
 use AppserverIo\Psr\Security\PrincipalInterface;
@@ -48,9 +48,9 @@ class SimpleGroup extends SimplePrincipal implements GroupInterface
     /**
      * Initialize the principal with the passed name.
      *
-     * @param \AppserverIo\Lang\String $name The principal's name
+     * @param \AppserverIo\Lang\Strng $name The principal's name
      */
-    public function __construct(String $name)
+    public function __construct(Strng $name)
     {
 
         // invoke the parent constructor

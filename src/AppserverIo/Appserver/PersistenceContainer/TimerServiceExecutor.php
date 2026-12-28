@@ -256,7 +256,7 @@ class TimerServiceExecutor extends AbstractDaemonThread implements ServiceExecut
         $this->collectGarbage();
 
         // profile the size of the timer tasks to be executed
-        if ($this->profileLogger) {
+        if (isset($this->profileLogger)) {
             $this->profileLogger->debug(
                 sprintf('Processed timer service executor, executing %d timer tasks', sizeof($this->tasksToExecute))
             );

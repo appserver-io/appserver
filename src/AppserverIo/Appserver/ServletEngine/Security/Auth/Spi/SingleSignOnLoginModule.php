@@ -21,7 +21,7 @@
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Spi;
 
 use GuzzleHttp\Client;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Collections\MapInterface;
@@ -276,7 +276,7 @@ class SingleSignOnLoginModule extends UsernamePasswordLoginModule
                 // initialize the user principal
                 $this->identity = $this->createIdentity($name);
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 throw new LoginException(sprintf('Failed to create principal: %s', $e->getMessage()));
             }
         }
@@ -296,7 +296,7 @@ class SingleSignOnLoginModule extends UsernamePasswordLoginModule
     /**
      * Returns the password for the user from the sharedMap data.
      *
-     * @return \AppserverIo\Lang\String The user's password
+     * @return \AppserverIo\Lang\Strng The user's password
      * @throws \AppserverIo\Psr\Security\Auth\Login\LoginException Is thrown if password can't be loaded
      */
     protected function getUsersPassword()
@@ -309,12 +309,12 @@ class SingleSignOnLoginModule extends UsernamePasswordLoginModule
      * specified. If principalClassName was not specified, a SimplePrincipal
      * is created.
      *
-     * @param \AppserverIo\Lang\String $name The name of the principal
+     * @param \AppserverIo\Lang\Strng $name The name of the principal
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface The principal instance
      * @throws \Exception Is thrown if the custom principal type cannot be created
      */
-    public function createIdentity(String $name)
+    public function createIdentity(Strng $name)
     {
 
         // initialize the user principal
@@ -389,7 +389,7 @@ class SingleSignOnLoginModule extends UsernamePasswordLoginModule
 
         // query whether or not, the group already exists
         if ($this->setsMap->exists($groupName) === false) {
-            $group = new SimpleGroup(new String($groupName));
+            $group = new SimpleGroup(new Strng($groupName));
             $this->setsMap->add($groupName, $group);
         } else {
             $group = $this->setsMap->get($groupName);
@@ -397,8 +397,8 @@ class SingleSignOnLoginModule extends UsernamePasswordLoginModule
 
         try {
             // finally add the identity to the group
-            $group->addMember(parent::createIdentity(new String($name)));
-        } catch (\Exception $e) {
+            $group->addMember(parent::createIdentity(new Strng($name)));
+        } catch (\Throwable $e) {
             \error($e);
         }
     }

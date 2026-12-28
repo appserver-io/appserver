@@ -78,10 +78,10 @@ class SecurityConstraintNode extends AbstractNode implements SecurityConstraintN
      * @param \AppserverIo\Configuration\Interfaces\NodeValueInterface         $realmName              The realm name the security constraint is bound to
      */
     public function __construct(
-        NodeValueInterface $displayName = null,
+        ?NodeValueInterface $displayName = null,
         array $webResourceCollections = array(),
-        AuthConstraintNodeInterface $authConstraint = null,
-        NodeValueInterface $realmName = null
+        ?AuthConstraintNodeInterface $authConstraint = null,
+        ?NodeValueInterface $realmName = null
     ) {
         $this->displayName = $displayName;
         $this->authConstraint = $authConstraint;

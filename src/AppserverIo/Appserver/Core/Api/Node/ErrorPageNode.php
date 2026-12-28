@@ -59,8 +59,8 @@ class ErrorPageNode extends AbstractNode implements ErrorPageNodeInterface
      * @param \AppserverIo\Configuration\Interfaces\NodeValueInterface $errorLocation    The error location
      */
     public function __construct(
-        NodeValueInterface $errorCodePattern = null,
-        NodeValueInterface $errorLocation = null
+        ?NodeValueInterface $errorCodePattern = null,
+        ?NodeValueInterface $errorLocation = null
     ) {
         $this->errorCodePattern = $errorCodePattern;
         $this->errorLocation = $errorLocation;

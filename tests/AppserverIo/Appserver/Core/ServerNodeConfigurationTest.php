@@ -49,7 +49,7 @@ class ServerNodeConfigurationTest extends AbstractTest
     {
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array($methodName));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array($methodName))->getMock();
         $mockMethod = $mockNode->expects($this->once())->method($methodName)->will($this->returnValue($value));
 
         // check if we've a param
@@ -386,7 +386,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $analytics = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareAnalytics.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getAnalyticsAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getAnalyticsAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getAnalyticsAsArray')
             ->will($this->returnValue($analytics));
@@ -411,7 +411,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $locations = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareLocations.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getLocationsAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getLocationsAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getLocationsAsArray')
             ->will($this->returnValue($locations));
@@ -436,7 +436,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $rewriteMaps = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareRewriteMaps.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getRewriteMapsAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getRewriteMapsAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getRewriteMapsAsArray')
             ->will($this->returnValue($rewriteMaps));
@@ -461,7 +461,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $accesses = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareAccesses.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getAccessesAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getAccessesAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getAccessesAsArray')
             ->will($this->returnValue($accesses));
@@ -486,7 +486,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $authentications = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareAuthentications.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getAuthenticationsAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getAuthenticationsAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getAuthenticationsAsArray')
             ->will($this->returnValue($authentications));
@@ -511,7 +511,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $connectionHandlers = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareConnectionHandlers.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getConnectionHandlersAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getConnectionHandlersAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getConnectionHandlersAsArray')
             ->will($this->returnValue($connectionHandlers));
@@ -536,7 +536,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $environmentVariables = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareEnvironmentVariables.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getEnvironmentVariablesAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getEnvironmentVariablesAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getEnvironmentVariablesAsArray')
             ->will($this->returnValue($environmentVariables));
@@ -561,7 +561,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $handlers = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareAnalytics.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getFileHandlersAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getFileHandlersAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getFileHandlersAsArray')
             ->will($this->returnValue($handlers));
@@ -586,7 +586,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $modules = array(new ModuleNode());
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getModules'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getModules'))->getMock();
         $mockNode->expects($this->once())
             ->method('getModules')
             ->will($this->returnValue($modules));
@@ -611,7 +611,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $rewrites = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareRewrites.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getRewritesAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getRewritesAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getRewritesAsArray')
             ->will($this->returnValue($rewrites));
@@ -636,7 +636,7 @@ class ServerNodeConfigurationTest extends AbstractTest
         $virtualHosts = json_decode(file_get_contents(__DIR__ . '/Api/Node/_files/prepareVirtualHosts.json'));
 
         // create a mock configuration instance
-        $mockNode = $this->getMock('AppserverIo\Appserver\Core\Api\Node\ServerNode', array('getVirtualHostsAsArray'));
+        $mockNode = $this->getMockBuilder('AppserverIo\Appserver\Core\Api\Node\ServerNode')->onlyMethods(array('getVirtualHostsAsArray'))->getMock();
         $mockNode->expects($this->once())
             ->method('getVirtualHostsAsArray')
             ->will($this->returnValue($virtualHosts));

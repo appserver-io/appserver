@@ -258,7 +258,7 @@ abstract class AbstractExtractor implements ExtractorInterface
                 );
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log error
             $this->getInitialContext()->getSystemLogger()->error($e->__toString());
 

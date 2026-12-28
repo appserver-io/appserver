@@ -48,5 +48,5 @@ interface TimerFactoryInterface
      *
      * @return \AppserverIo\Psr\EnterpriseBeans\TimerInterface Returns the newly created timer
      */
-    public function createTimer(TimerServiceInterface $timerService, \DateTime $initialExpiration, $intervalDuration = 0, \Serializable $info = null, $persistent = true);
+    public function createTimer(TimerServiceInterface $timerService, \DateTime $initialExpiration, $intervalDuration = 0, ?\Serializable $info = null, $persistent = true);
 }

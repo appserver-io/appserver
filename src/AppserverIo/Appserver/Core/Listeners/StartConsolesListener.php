@@ -68,7 +68,7 @@ class StartConsolesListener extends AbstractSystemListener
                 $applicationServer->bindService(ApplicationServerInterface::ADMINISTRATION, $console);
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

@@ -148,7 +148,7 @@ class Job extends \Thread implements JobInterface
                 $message->setState(StateProcessed::get());
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log the exception
             \error($e->__toString());
             // set the message state to failed

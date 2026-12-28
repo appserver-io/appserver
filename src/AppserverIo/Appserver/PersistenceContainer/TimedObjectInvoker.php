@@ -184,7 +184,7 @@ class TimedObjectInvoker extends GenericStackable implements TimedObjectInvokerI
      *
      * @return void
      */
-    public function callTimeout(TimerInterface $timer, MethodInterface $timeoutMethod = null)
+    public function callTimeout(TimerInterface $timer, ?MethodInterface $timeoutMethod = null)
     {
 
         try {
@@ -228,7 +228,7 @@ class TimedObjectInvoker extends GenericStackable implements TimedObjectInvokerI
                 return;
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             error_log($e->__toString());
         }
     }
