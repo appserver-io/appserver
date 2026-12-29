@@ -94,6 +94,25 @@ $r = request("$app/index.do/logout", [], $jar);
 $r = request("$app/index.do/user", [], $jar);
 check('protected page after the logout', !str_contains($r['body'], 'appserver@appserver.io'), short($r));
 
+echo "== the application of the README\n";
+$numbers = [];
+for ($i = 0; $i < 3; $i++) {
+    $r = request("$http/hello/hello.do");
+    $numbers[] = sscanf($r['body'], 'Hello, visitor number %d')[0] ?? null;
+}
+check('singleton bean counts in memory', $numbers === [1, 2, 3], short($r));
+
+echo "== configuration of the application\n";
+$codes = [];
+foreach (['META-INF/appserver-ds.xml', 'WEB-INF/web.xml', '%4dETA-INF/appserver-ds.xml', '/META-INF//appserver-ds.xml', 'static/../META-INF/appserver-ds.xml?a=b', 'meta-inf/appserver-ds.xml', 'WEB-INF/'] as $path) {
+    $codes[$path] = request("$app/$path", [CURLOPT_PATH_AS_IS => true])['status'];
+}
+check('is not served', array_unique(array_values($codes)) === [403], $codes);
+$r = request("$https/example/META-INF/appserver-ds.xml");
+check('is not served over https', $r['status'] === 403, short($r));
+$r = request("$app/helloWorld.do?a=/WEB-INF/web.xml");
+check('may be mentioned in the query string', $r['status'] === 200, short($r));
+
 echo "== uploads and message queue\n";
 $file = tempnam(sys_get_temp_dir(), 'csv');
 $name = 'import-' . bin2hex(random_bytes(4));

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Entry point of the container. Runs the server and next to it
+#  - php-cgi for the scripts that its web server passes on to FastCGI,
+#  - the watcher, a second process of the server for cron jobs, the rotation of logs and new archives in the directory deploy.
+#    It asks for a restart of the server to deploy them (see systemctl next to this file).
+set -u
+cd /opt/appserver || exit 1
+mkdir -p var/log var/run var/tmp tmp deploy webapps
+rm -f var/run/restart
+
+PHP_FCGI_CHILDREN=${PHP_FCGI_CHILDREN:-4} PHP_FCGI_MAX_REQUESTS=${PHP_FCGI_MAX_REQUESTS:-500} \
+	php-cgi -d display_errors=0 -d memory_limit=256M -b 127.0.0.1:9010 &
+cgi=$!
+php server.php -w > /dev/null &
+watcher=$!
+stopped=
+trap 'stopped=1; kill -TERM "$server" 2>/dev/null' TERM INT
+
+while :; do
+	php server.php "$@" &
+	server=$!
+	echo $server > var/run/server.pid
+	# a signal interrupts wait, the server needs a moment to stop its threads
+	while kill -0 $server 2>/dev/null; do wait $server; status=$?; done
+	[ -z "$stopped" ] && [ -f var/run/restart ] || break
+	rm -f var/run/restart
+done
+kill $cgi $watcher 2>/dev/null
+[ -n "$stopped" ] && exit 0
+exit $status

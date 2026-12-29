@@ -1,0 +1,4 @@
+#!/bin/sh
+# What the deployment scanner of the server calls to restart it. There is no systemd in the container.
+[ "$*" = "restart appserver" ] || { echo "only 'restart appserver' is possible in the container" >&2; exit 1; }
+cd /opt/appserver && touch var/run/restart && kill -TERM "$(cat var/run/server.pid)"

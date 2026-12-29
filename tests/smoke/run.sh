@@ -11,6 +11,7 @@ dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT
 rsync -a --exclude /.git --exclude /webapps --exclude /deploy --exclude /tmp --exclude /var/log --exclude /var/run --exclude /var/tmp "$root/" "$dir/"
 "$dir/tools/setup.sh" > /dev/null || exit 1
 rsync -a "$here/webapp/" "$dir/webapps/modules/"
+rsync -a "$here/hello/" "$dir/webapps/hello/"
 "$PHP" -n "$here/configure.php" "$dir/etc/appserver/appserver.xml" || exit 1
 "$dir/tools/server.sh" start || { tail -20 "$dir/var/log/server.out"; "$dir/tools/server.sh" stop || kill -9 "$(cat "$dir/var/run/server.pid")"; exit 1; }
 failed=0

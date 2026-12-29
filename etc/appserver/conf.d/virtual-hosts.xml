@@ -21,6 +21,12 @@
                     </param>
                 </params>
             </access>
+            <!-- but the configuration of the applications, it contains credentials for example -->
+            <access type="deny">
+                <params>
+                    <param name="X_REQUEST_URI" type="string">^[^?]*\/(?i:(META|WEB)-INF(\/|\?|$)|[^\/?]+-ds\.xml)</param>
+                </params>
+            </access>
         </accesses>
         
         <!-- An example how to modify response headers -->

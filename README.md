@@ -1,35 +1,164 @@
 # appserver.io, a PHP application server
 
-[![Gitter chat](https://badges.gitter.im/appserver-io/appserver.png)](https://gitter.im/appserver-io/appserver)
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fappserver-io%2Fappserver.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fappserver-io%2Fappserver?ref=badge_shield)
- [![Build Status](https://img.shields.io/travis/appserver-io/appserver/master.svg?style=flat-square)](http://travis-ci.org/appserver-io/appserver)
- [![Scrutinizer Code Quality](https://img.shields.io/scrutinizer/g/appserver-io/appserver/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/appserver/?branch=master)
- [![Code Coverage](https://img.shields.io/scrutinizer/coverage/g/appserver-io/appserver/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/appserver/?branch=master)
+[![tests](https://github.com/appserver-io/appserver/actions/workflows/tests.yml/badge.svg)](https://github.com/appserver-io/appserver/actions/workflows/tests.yml)
+![PHP 8.6 ZTS](https://img.shields.io/badge/PHP-8.6_ZTS-777BB4?logo=php&logoColor=white)
+![Linux amd64 and arm64](https://img.shields.io/badge/Linux-amd64_and_arm64-444)
+[![OSL 3.0](https://img.shields.io/badge/license-OSL_3.0-257de0)](LICENSE.txt)
 
-This is the main repository for the [appserver.io](http://www.appserver.io/) project.
+A multithreaded application server for PHP, written in PHP. Yes, pure PHP!
 
-## What is appserver.io
+PHP usually forgets everything after each request. Here one process keeps running: it brings its own web server, loads your application once
+and answers requests in threads. Objects can stay in memory between requests, work can go to a queue or run on a timer, and none of that
+needs another service.
 
-appserver.io is a multithreaded application server for PHP, written in PHP. Yes, pure PHP! If you know anything about PHP, you're probably thinking we might be crazy. Well, we aren't. We are dead serious (but we most certainly still love having fun!).
+**Version 2 runs on PHP 8.** The threads come from the extension [fhreads](https://github.com/appserver-io-php/fhreads), that needs no patch
+of the PHP engine.
 
-appserver.io overcomes some of the biggest overhead issues most PHP (CGI) programs have in common, through a blazingly fast and rock solid infrastructure and with concepts new to PHP. At the same time, appserver.io offers PHP developers the fundamental core features found in most popular frameworks today, yet not intending to be a framework at all. It is a suprizingly fun infrastructure for PHP development, allowing you to build powerful applications without needing the bulk of a PHP framework.
+## Try it
 
-appserver.io includes great features like...
+```sh
+docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 ghcr.io/appserver-io/appserver
+```
 
- - Its own performant Web Server and HTTP foundation.
- - A powerful Servlet Engine, with true multi-threading
- - A Dependency Injection Container, for building modern, modular and testable code
- - Multiple Persistence Containers, for sessions and other stateful components
- - A Message Queue System, for contolling the execution of long running tasks
- - A Timer Service, for running scheduled tasks
+Open <http://127.0.0.1:9080/example/> and log in as `appserver` with the password `appserver.i0`. The
+[example application](https://github.com/appserver-io-apps/example) shows most of what the server can do. Ctrl+C stops the server.
 
-and much more.
+The image is there for amd64 and arm64. The passwords and the TLS certificate in it are known to everybody, so change them before you open the
+ports to others.
 
-appserver.io also supports [Aspect Oriented Programming](http://en.wikipedia.org/wiki/Aspect-oriented_programming) (AOP), which is a programming paradigm also found in the most popular frameworks today, like Laravel. AOP allows the separation of cross-cutting concerns within a program, allowing developers to create even more modular systems.
+## What is in it
 
-With appserver.io, it is our goal to establish a solution as the next standard for enterprise applications written in PHP. With your help, we can reach this goal.
+```mermaid
+flowchart LR
+    B([Browser]) -->|"HTTP 9080, HTTPS 9443"| W
+    subgraph P["one PHP process, many threads"]
+        W[Web server] --> S["Servlet engine<br>sessions, security"]
+        S --> C["Persistence container<br>stateless, stateful and singleton beans"]
+        S --> Q[Message queue]
+        T[Timer service] --> C
+        Q --> C
+    end
+    C --> D[(Database)]
+    W -->|other PHP scripts| F[FastCGI]
+```
 
-Give it a try!
+* **Web server** with virtual hosts, rewrites, authentication, TLS and FastCGI for ordinary PHP scripts
+* **Servlet engine** with sessions, form, basic, digest and bearer authentication
+* **Persistence container** for beans, that live as long as a request, a session or the server, with Doctrine ORM and transactions
+* **Message queue** for work that should not keep the user waiting
+* **Timer service** and cron for work that has to be done regularly
+* **Dependency injection**, **aspect-oriented programming** and **design by contract**, controlled by annotations
+
+## Your first application
+
+Two classes in the directory `hello`. A servlet answers the request, `hello/WEB-INF/classes/Hello/HelloServlet.php`:
+
+```php
+<?php
+
+namespace Hello;
+
+use AppserverIo\Psr\EnterpriseBeans\Annotations as EPB;
+use AppserverIo\Psr\Servlet\Annotations as SRV;
+use AppserverIo\Psr\Servlet\Http\HttpServlet;
+use AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface;
+use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
+
+/**
+ * @SRV\Route(name="hello", urlPattern={"/hello.do"})
+ */
+class HelloServlet extends HttpServlet
+{
+    /**
+     * @EPB\EnterpriseBean(name="Counter")
+     */
+    protected $counter;
+
+    public function doGet(HttpServletRequestInterface $request, HttpServletResponseInterface $response)
+    {
+        $response->appendBodyStream(sprintf("Hello, visitor number %d\n", $this->counter->next()));
+    }
+}
+```
+
+And a bean counts the visitors, `hello/META-INF/classes/Hello/Counter.php`. There is only one instance of a singleton, for all requests.
+`synchronized()` lets one thread after the other count:
+
+```php
+<?php
+
+namespace Hello;
+
+use AppserverIo\Psr\EnterpriseBeans\Annotations as EPB;
+
+/**
+ * @EPB\Singleton
+ */
+class Counter extends \Stackable
+{
+    protected $visitors = 0;
+
+    public function next()
+    {
+        return $this->synchronized(fn () => ++$this->visitors);
+    }
+}
+```
+
+Start the server with it:
+
+```sh
+docker run --rm -it --init -p 127.0.0.1:9080:9080 -v "$PWD/hello:/opt/appserver/webapps/hello" ghcr.io/appserver-io/appserver
+```
+
+```console
+$ curl http://127.0.0.1:9080/hello/hello.do
+Hello, visitor number 1
+$ curl http://127.0.0.1:9080/hello/hello.do
+Hello, visitor number 2
+```
+
+No database, no cache, no file: the number is a property of an object. It is gone when the server stops.
+
+The server reads the classes when it starts, so restart it after a change. A running server takes new applications as PHAR archive: copy
+`hello.phar` into the directory `deploy`, create an empty file `hello.phar.dodeploy` next to it, and the server deploys the archive and
+restarts itself. [More about that](deploy/README.md).
+
+Applications with dependencies bring them in their directory `vendor`.
+
+## Configuration
+
+| In the container | |
+|---|---|
+| `/opt/appserver/webapps` | the applications, one directory for each |
+| `/opt/appserver/deploy` | archives to deploy |
+| `/opt/appserver/etc/appserver/appserver.xml` | the server: ports, threads, users, loggers, data sources |
+| `/opt/appserver/etc/appserver/conf.d` | virtual hosts, cron jobs and the defaults for applications |
+| `/opt/appserver/var/log` | logs of the applications, the logs of the server are the output of the container |
+
+The [documentation](https://github.com/appserver-io/docs/tree/master/pages/02.documentation) describes version 1.1. It still applies, except
+for the installation and what the [upgrade notes](UPGRADE-2.0.0.md) mention.
+
+## Run it from the sources
+
+```sh
+git clone https://github.com/appserver-io/appserver.git && git clone https://github.com/appserver-io-apps/example.git
+cd appserver
+tools/build-php.sh      # macOS: builds PHP with fhreads in ../php-appserver
+tools/setup.sh          # dependencies, directories, example application
+tools/server.sh start   # http://127.0.0.1:9080/example/
+```
+
+On Linux, or if you do not want to build PHP: `docker build -t appserver .`
+
+The tests are described in the [upgrade notes](UPGRADE-2.0.0.md#tests). GitHub runs them for each change on amd64 and arm64: unit tests, and
+smoke tests that check a running server from outside, with and without the JIT.
+
+## Coming from version 1.1
+
+Read [UPGRADE-2.0.0.md](UPGRADE-2.0.0.md), above all the part about virtual hosts: up to 1.1.32 the web server delivered configuration files
+of applications to everybody.
 
 ## License
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fappserver-io%2Fappserver.svg?type=large)](https://app.fossa.io/projects/git%2Bgithub.com%2Fappserver-io%2Fappserver?ref=badge_large)
+
+[Open Software License 3.0](LICENSE.txt)

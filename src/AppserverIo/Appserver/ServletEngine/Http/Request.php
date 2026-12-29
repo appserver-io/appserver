@@ -395,8 +395,11 @@ class Request implements HttpServletRequestInterface, ContextInterface
 
         } while ($dirname !== false); // stop until we reached the root of the URI
 
-        // prepare and set the servlet path
-        $this->setServletPath(str_replace($contextPath, '', $this->getServletPath()));
+        // prepare and set the servlet path, strip the context path only at the beginning, because
+        // an application may have the same name as a servlet, e. g. /hello/hello.do
+        if ($contextPath !== '' && strpos($this->getServletPath(), $contextPath . '/') === 0) {
+            $this->setServletPath(substr($this->getServletPath(), strlen($contextPath)));
+        }
 
         // prepare the base modifier which allows our apps to provide a base URL
         $webappsDir = str_replace($this->getContext()->getBaseDirectory(), '', $this->getContext()->getAppBase());
