@@ -1,3 +1,13 @@
+# Version 2.0.1
+
+## Bugfixes
+
+* Reading a parameter without a filter does not write a deprecation message to the log and the page any more
+
+## Features
+
+* The Docker image contains version 3.1.0 of the example application, with a new design and 64 threads to start
+
 # Version 2.0.0
 
 ## Bugfixes
