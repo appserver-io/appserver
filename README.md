@@ -21,8 +21,9 @@ docker build -t appserver https://github.com/appserver-io/appserver.git#2.0.0
 docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 appserver
 ```
 
-Open <http://127.0.0.1:9080/example/> and log in as `appserver` with the password `appserver.i0`. The
-[example application](https://github.com/appserver-io-apps/example) shows most of what the server can do. Ctrl+C stops the server.
+Open <http://127.0.0.1:9080/example/> and log in under "Account" as `appserver` with the password `appserver.i0`. The
+[example application](https://github.com/appserver-io-apps/example) shows most of what the server can do. Ctrl+C stops the server. To keep it in
+the background, replace `--rm -it` by `-d --name appserver`.
 
 The first command builds the image, on amd64 and arm64. Members of this organisation can take the finished `ghcr.io/appserver-io/appserver:2.0.0`
 instead, after `docker login ghcr.io`. The passwords and the TLS certificate in the image are known to everybody, so change them before you open
@@ -136,7 +137,7 @@ Applications with dependencies bring them in their directory `vendor`.
 | `/opt/appserver/deploy` | archives to deploy |
 | `/opt/appserver/etc/appserver/appserver.xml` | the server: ports, threads, users, loggers, data sources |
 | `/opt/appserver/etc/appserver/conf.d` | virtual hosts, cron jobs and the defaults for applications |
-| `/opt/appserver/var/log` | logs of the applications, the logs of the server are the output of the container |
+| `/opt/appserver/var/log` | logs of applications like the example, the logs of the server are the output of the container |
 
 The [documentation](https://github.com/appserver-io/docs/tree/master/pages/02.documentation) describes version 1.1. It still applies, except
 for the installation and what the [upgrade notes](UPGRADE-2.0.0.md) mention.
