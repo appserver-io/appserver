@@ -3,7 +3,7 @@
 #   docker build -t appserver . && docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 appserver
 
 FROM scratch AS example
-ARG EXAMPLE_VERSION=3.0.0
+ARG EXAMPLE_VERSION=3.1.0
 ADD https://github.com/appserver-io-apps/example.git#${EXAMPLE_VERSION} /
 
 FROM scratch AS fhreads
@@ -31,7 +31,7 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 WORKDIR /opt/appserver
 COPY . .
 COPY --from=example / /usr/src/example
-ARG APPSERVER_VERSION=2.0.0
+ARG APPSERVER_VERSION=2.0.1
 RUN cp tools/php.ini /usr/local/etc/php/php.ini \
     && printf '%s' "$APPSERVER_VERSION" > etc/appserver/.release-version \
     && PHP=/usr/local/bin/php EXAMPLE=/usr/src/example COMPOSER_OPTIONS="--no-dev --optimize-autoloader --no-interaction" tools/setup.sh \

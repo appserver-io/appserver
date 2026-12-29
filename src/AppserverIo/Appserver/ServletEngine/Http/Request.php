@@ -774,11 +774,11 @@ class Request implements HttpServletRequestInterface, ContextInterface
      * if the parameter not exists.
      *
      * @param string  $name   The name of the parameter to return
-     * @param integer $filter The filter to use
+     * @param integer $filter The filter to use, by default FILTER_SANITIZE_STRING (513, using the constant is deprecated)
      *
      * @return string|null
      */
-    public function getParameter($name, $filter = FILTER_SANITIZE_STRING)
+    public function getParameter($name, $filter = 513)
     {
         $parameterMap = $this->getParameterMap();
         if (isset($parameterMap[$name])) {
