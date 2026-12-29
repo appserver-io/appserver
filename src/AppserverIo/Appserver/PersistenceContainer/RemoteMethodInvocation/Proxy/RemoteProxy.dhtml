@@ -5,10 +5,11 @@ $reflectionClass = new \ReflectionClass($descriptor->getClassName());
 echo '<?php';
 ?>
 
-namespace <?php echo $reflectionClass->getNamespaceName() ?>;
+<?php echo $reflectionClass->inNamespace() ? sprintf('namespace %s;', $reflectionClass->getNamespaceName()) : '' ?>
 
 class <?php echo $this->generateRemoteProxyClassName($reflectionClass); ?> extends \AppserverIo\RemoteMethodInvocation\RemoteProxy<?php if ($reflectionClass->getInterfaceNames()) { ?> implements <?php echo $this->generateImplements($reflectionClass); } ?> {
-    <?php foreach ($reflectionClass->getMethods(\ReflectionMethod::IS_PUBLIC) as $reflectionMethod) { ?><?php if ($reflectionMethod->isConstructor()) { continue; } ?>public function <?php echo $reflectionMethod->getName() ?>(<?php echo $this->generateMethodSignature($reflectionMethod) ?>) {
-        return $this->__call('<?php echo $reflectionMethod->getName() ?>', array(<?php echo $this->generateMethodParams($reflectionMethod) ?>));
+    <?php foreach ($reflectionClass->getMethods(\ReflectionMethod::IS_PUBLIC) as $reflectionMethod) { ?><?php if ($reflectionMethod->isConstructor() || $reflectionMethod->isDestructor() || $reflectionMethod->isStatic() || in_array($reflectionMethod->getName(), array('__call', '__sleep', '__wakeup', '__serialize', '__unserialize', '__clone'))) { continue; } ?><?php echo $reflectionMethod->hasReturnType() ? '' : '#[\ReturnTypeWillChange] ' ?>public function <?php echo $reflectionMethod->returnsReference() ? '&' : '' ?><?php echo $reflectionMethod->getName() ?>(<?php echo $this->generateMethodSignature($reflectionMethod) ?>)<?php echo $this->generateReturnType($reflectionMethod) ?> {
+        <?php echo $this->generateReturn($reflectionMethod) ?>$this->__call('<?php echo $reflectionMethod->getName() ?>', array(<?php echo $this->generateMethodParams($reflectionMethod) ?>));
     }<?php } ?>
+
 }

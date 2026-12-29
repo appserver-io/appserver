@@ -215,7 +215,7 @@ class ServletManager extends AbstractEpbManager implements ServletContextInterfa
             // register's the servlet's references
             $this->registerReferences($descriptor);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log the exception
             $this->getApplication()->getInitialContext()->getSystemLogger()->critical($e->__toString());
         }

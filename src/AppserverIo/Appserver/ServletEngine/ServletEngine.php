@@ -47,6 +47,13 @@ class ServletEngine extends AbstractServletEngine
 {
 
     /**
+     * The server context.
+     *
+     * @var mixed
+     */
+    protected $serverContext;
+
+    /**
      * The unique module name in the web server context.
      *
      * @var string
@@ -89,7 +96,7 @@ class ServletEngine extends AbstractServletEngine
             $this->initHandlers();
             $this->initApplications();
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             throw new ModuleException($e);
         }
     }

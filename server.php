@@ -30,7 +30,7 @@ use AppserverIo\Appserver\Core\Utilities\DirectoryKeys;
 
 declare (ticks = 1);
 
-error_reporting(~E_NOTICE);
+error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
 set_time_limit(0);
 
 // set the session timeout to unlimited
@@ -43,14 +43,9 @@ if (extension_loaded('sockets') === false) {
     throw new \Exception('Extension sockets has to be loaded');
 }
 
-// query whether the pthreads extension is available or not
-if (extension_loaded('pthreads') === false) {
-    throw new \Exception('Extension pthreads (https://github.com/appserver-io-php/pthreads) > 2.0.10 has to be loaded');
-}
-
-// query whether the appserver extension is available or not
-if (version_compare(PHP_VERSION, '7.0.0', '<') && extension_loaded('appserver') === false) {
-    throw new \Exception('Extension appserver (https://github.com/appserver-io-php/php-ext-appserver) > 1.0.1 has to be loaded');
+// query whether the fhreads extension, which provides the API of pthreads, is available or not
+if (extension_loaded('fhreads') === false) {
+    throw new \Exception('Extension fhreads has to be loaded');
 }
 
 // define a all constants appserver base directory

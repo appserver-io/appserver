@@ -53,6 +53,83 @@ class Session implements ServletSessionInterface
 {
 
     /**
+     * The started.
+     *
+     * @var mixed
+     */
+    protected $started;
+
+    /**
+     * The data.
+     *
+     * @var mixed
+     */
+    public $data;
+
+    /**
+     * The id.
+     *
+     * @var mixed
+     */
+    protected $id;
+
+    /**
+     * The name.
+     *
+     * @var mixed
+     */
+    protected $name;
+
+    /**
+     * The lifetime.
+     *
+     * @var mixed
+     */
+    protected $lifetime;
+
+    /**
+     * The maximum age.
+     *
+     * @var mixed
+     */
+    protected $maximumAge;
+
+    /**
+     * The domain.
+     *
+     * @var mixed
+     */
+    protected $domain;
+
+    /**
+     * The path.
+     *
+     * @var mixed
+     */
+    protected $path;
+
+    /**
+     * The secure.
+     *
+     * @var mixed
+     */
+    protected $secure;
+
+    /**
+     * The http only.
+     *
+     * @var mixed
+     */
+    protected $httpOnly;
+
+    /**
+     * The last activity timestamp.
+     *
+     * @var mixed
+     */
+    protected $lastActivityTimestamp;
+
+    /**
      * Constructor to initialize a newly created session.
      *
      * @param mixed             $id         The session ID

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\PersistenceContainer;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 use AppserverIo\Logger\LoggerUtils;
 use AppserverIo\Lang\Reflection\MethodInterface;
 use AppserverIo\Psr\Application\ApplicationInterface;
@@ -93,7 +93,7 @@ class CalendarTimerFactory extends AbstractDaemonThread implements CalendarTimer
      * @throws \AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException If this method could not complete due to a system-level failure.
      * @throws \Exception
      */
-    public function createTimer(TimerServiceInterface $timerService, ScheduleExpression $schedule, \Serializable $info = null, $persistent = true, MethodInterface $timeoutMethod = null)
+    public function createTimer(TimerServiceInterface $timerService, ScheduleExpression $schedule, ?\Serializable $info = null, $persistent = true, ?MethodInterface $timeoutMethod = null)
     {
 
         // lock the method
@@ -196,7 +196,7 @@ class CalendarTimerFactory extends AbstractDaemonThread implements CalendarTimer
         }, $this);
 
         // profile the size of the sessions
-        if ($this->profileLogger) {
+        if (isset($this->profileLogger)) {
             $this->profileLogger->debug(
                 sprintf('Size of session pool is: %d', sizeof($this->sessionPool))
             );

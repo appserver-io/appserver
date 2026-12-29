@@ -21,8 +21,8 @@
 namespace AppserverIo\Appserver\PersistenceContainer;
 
 use AppserverIo\Storage\GenericStackable;
-use AppserverIo\Lang\String;
-use AppserverIo\Lang\Float;
+use AppserverIo\Lang\Strng;
+use AppserverIo\Lang\Flt;
 use AppserverIo\Lang\Integer;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Lang\NullPointerException;
@@ -73,11 +73,11 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
             throw new NullPointerException('Passed key is null');
         }
         // check if lifetime is of type integer
-        if (is_integer($lifetime) === false) {
+        if (is_int($lifetime) === false) {
             throw new InvalidLifetimeException(sprintf('Passed lifetime must be an integer, but is %s instead', $lifetime));
         }
         // check if a primitive datatype is passed
-        if (is_integer($key) || is_string($key) || is_double($key) || is_bool($key)) {
+        if (is_int($key) || is_string($key) || is_float($key) || is_bool($key)) {
             // add the item and lifetime to the array
             $this->items[$key] = $object;
             // add a lifetime if passed lifetime > 0
@@ -89,9 +89,9 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
         }
         // check if an object is passed
         if (is_object($key)) {
-            if ($key instanceof String) {
+            if ($key instanceof Strng) {
                 $newKey = $key->stringValue();
-            } elseif ($key instanceof Float) {
+            } elseif ($key instanceof Flt) {
                 $newKey = $key->floatValue();
             } elseif ($key instanceof Integer) {
                 $newKey = $key->intValue();
@@ -133,12 +133,12 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
             throw new NullPointerException('Passed key is null');
         }
         // check if a primitive datatype is passed
-        if (is_integer($key) || is_string($key) || is_double($key) || is_bool($key)) {
+        if (is_int($key) || is_string($key) || is_float($key) || is_bool($key)) {
             // return the value for the passed key, if it exists
-            if (array_key_exists($key, $this->items) && !$this->isTimedOut($key)) {
+            if (isset($this->items[$key]) && !$this->isTimedOut($key)) {
                 // item is available and NOT timed out
                 return $this->items[$key];
-            } elseif (array_key_exists($key, $this->items) && $this->isTimedOut($key)) {
+            } elseif (isset($this->items[$key]) && $this->isTimedOut($key)) {
                 // item is available, but timed out
                 return;
             } else {
@@ -148,9 +148,9 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
         }
         // check if an object is passed
         if (is_object($key)) {
-            if ($key instanceof String) {
+            if ($key instanceof Strng) {
                 $newKey = $key->stringValue();
-            } elseif ($key instanceof Float) {
+            } elseif ($key instanceof Flt) {
                 $newKey = $key->floatValue();
             } elseif ($key instanceof Integer) {
                 $newKey = $key->intValue();
@@ -162,10 +162,10 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
                 throw new InvalidKeyException('Passed key has to be a primitive datatype or has to implement the __toString() method');
             }
             // return the value for the passed key, if it exists
-            if (array_key_exists($newKey, $this->items) && !$this->isTimedOut($newKey)) {
+            if (isset($this->items[$newKey]) && !$this->isTimedOut($newKey)) {
                 // item is available and NOT timed out
                 return $this->items[$newKey];
-            } elseif (array_key_exists($newKey, $this->items) && $this->isTimedOut($newKey)) {
+            } elseif (isset($this->items[$newKey]) && $this->isTimedOut($newKey)) {
                 // item is available, but timed out
                 return;
             } else {
@@ -189,15 +189,15 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
      * @throws \AppserverIo\Lang\NullPointerException Is thrown if the passed key is NULL
      * @throws \AppserverIo\Collections\IndexOutOfBoundsException Is thrown if no element with the passed key exists in the Collection
      */
-    public function remove($key, callable $beforeRemove = null)
+    public function remove($key, ?callable $beforeRemove = null)
     {
         // check if a key has been passed
         if (is_null($key)) {
             throw new NullPointerException('Passed key is null');
         }
         // check if a primitive datatype is passed
-        if (is_integer($key) || is_string($key) || is_double($key) || is_bool($key)) {
-            if (array_key_exists($key, $this->items)) {
+        if (is_int($key) || is_string($key) || is_float($key) || is_bool($key)) {
+            if (isset($this->items[$key])) {
                 // invoke the callback before
                 if (is_callable($beforeRemove)) {
                     call_user_func($beforeRemove, $this->items[$key]);
@@ -215,9 +215,9 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
         }
         // check if an object is passed
         if (is_object($key)) {
-            if ($key instanceof String) {
+            if ($key instanceof Strng) {
                 $newKey = $key->stringValue();
-            } elseif ($key instanceof Float) {
+            } elseif ($key instanceof Flt) {
                 $newKey = $key->floatValue();
             } elseif ($key instanceof Integer) {
                 $newKey = $key->intValue();
@@ -228,7 +228,7 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
             } else {
                 throw new InvalidKeyException('Passed key has to be a primitive datatype or ' . 'has to implement the __toString() method');
             }
-            if (array_key_exists($newKey, $this->items)) {
+            if (isset($this->items[$newKey])) {
                 // invoke the callback before
                 if (is_callable($beforeRemove)) {
                     call_user_func($beforeRemove, $this->items[$newKey]);
@@ -258,7 +258,7 @@ class StatefulSessionBeanMap extends GenericStackable implements MapInterface
     public function isTimedOut($key)
     {
         // if the item is available and has timed out, return TRUE
-        if (array_key_exists($key, $this->lifetime) && $this->lifetime[$key] < time()) {
+        if (isset($this->lifetime[$key]) && $this->lifetime[$key] < time()) {
             return true;
         }
         // else return FALSE

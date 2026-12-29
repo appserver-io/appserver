@@ -88,4 +88,17 @@ class DoctrineEntityManagerDecorator extends EntityManagerDecorator
     {
         return $this->wrapped;
     }
+
+    /**
+     * Merges the state of a detached entity into the persistence context. The decorator
+     * of the ORM doesn't pass the method on anymore, the entity manager still provides it.
+     *
+     * @param object $entity The detached entity
+     *
+     * @return object The managed copy of the entity
+     */
+    public function merge($entity)
+    {
+        return $this->getWrapped()->merge($entity);
+    }
 }

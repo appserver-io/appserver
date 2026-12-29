@@ -37,6 +37,13 @@ class ServerNodeConfiguration implements ServerConfigurationInterface
 {
 
     /**
+     * The certificates.
+     *
+     * @var mixed
+     */
+    protected $certificates;
+
+    /**
      * The server node instance.
      *
      * @var \AppserverIo\Appserver\Core\Api\Node\ServerNodeInterface

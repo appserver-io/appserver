@@ -53,6 +53,20 @@ class AspectManager implements AspectManagerInterface, ManagerInterface
 {
 
     /**
+     * The application.
+     *
+     * @var mixed
+     */
+    protected $application;
+
+    /**
+     * The aspect register.
+     *
+     * @var mixed
+     */
+    protected $aspectRegister;
+
+    /**
      * The name of the file which might contain additional pointcuts/advices
      *
      * @var string
@@ -248,7 +262,7 @@ class AspectManager implements AspectManagerInterface, ManagerInterface
                     }
 
                 // if class can not be reflected continue with next class
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     // log an error message
                     $application->getInitialContext()->getSystemLogger()->error($e->__toString());
 

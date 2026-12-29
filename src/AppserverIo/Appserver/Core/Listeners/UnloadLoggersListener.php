@@ -58,7 +58,7 @@ class UnloadLoggersListener extends AbstractSystemListener
             // set the initialized loggers finally
             $applicationServer->setLoggers(array());
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             error_log($e->__toString());
         }
     }

@@ -237,6 +237,12 @@ use AppserverIo\Appserver\Meta\Composer\Script\SetupKeys;
                                 <param name="X_REQUEST_URI" type="string">.*</param>
                             </params>
                         </access>
+                        <!-- but the configuration of the applications, it contains credentials for example -->
+                        <access type="deny">
+                            <params>
+                                <param name="X_REQUEST_URI" type="string">^[^?]*\/(?i:(META|WEB)-INF(\/|\?|$)|[^\/?]+-ds\.xml)</param>
+                            </params>
+                        </access>
                     </accesses>
 
                     <modules>
@@ -370,6 +376,12 @@ use AppserverIo\Appserver\Meta\Composer\Script\SetupKeys;
                                 <param name="X_REQUEST_URI" type="string">.*</param>
                             </params>
                         </access>
+                        <!-- but the configuration of the applications, it contains credentials for example -->
+                        <access type="deny">
+                            <params>
+                                <param name="X_REQUEST_URI" type="string">^[^?]*\/(?i:(META|WEB)-INF(\/|\?|$)|[^\/?]+-ds\.xml)</param>
+                            </params>
+                        </access>
                     </accesses>
 
                     <modules>
@@ -493,6 +505,12 @@ use AppserverIo\Appserver\Meta\Composer\Script\SetupKeys;
                         <access type="allow">
                             <params>
                                 <param name="X_REQUEST_URI" type="string">.*</param>
+                            </params>
+                        </access>
+                        <!-- but the configuration of the applications, it contains credentials for example -->
+                        <access type="deny">
+                            <params>
+                                <param name="X_REQUEST_URI" type="string">^[^?]*\/(?i:(META|WEB)-INF(\/|\?|$)|[^\/?]+-ds\.xml)</param>
                             </params>
                         </access>
                     </accesses>
@@ -639,6 +657,12 @@ use AppserverIo\Appserver\Meta\Composer\Script\SetupKeys;
                         <access type="allow">
                             <params>
                                 <param name="X_REQUEST_URI" type="string">.*</param>
+                            </params>
+                        </access>
+                        <!-- but the configuration of the applications, it contains credentials for example -->
+                        <access type="deny">
+                            <params>
+                                <param name="X_REQUEST_URI" type="string">^[^?]*\/(?i:(META|WEB)-INF(\/|\?|$)|[^\/?]+-ds\.xml)</param>
                             </params>
                         </access>
                     </accesses>

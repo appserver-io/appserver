@@ -36,6 +36,20 @@ class InitCommand implements CommandInterface
 {
 
     /**
+     * The connection.
+     *
+     * @var mixed
+     */
+    protected $connection;
+
+    /**
+     * The application server.
+     *
+     * @var mixed
+     */
+    protected $applicationServer;
+
+    /**
      * The unique command name.
      *
      * @var string

@@ -48,6 +48,9 @@ class FileAnnotationRegistry implements AnnotationRegistryInterface
     {
         if (is_file($filename = $annotationRegistry->getFile())) {
             AnnotationRegistry::registerFile($filename);
+        } elseif (basename($filename) === 'DoctrineAnnotations.php') {
+            // since version 2.15 of the ORM the file is gone and the annotations are found by the class loader
+            AnnotationRegistry::registerLoader('class_exists');
         } else {
             throw new \InvalidArgumentException(sprintf('Annotation Registry can\'t register file "%s" containing Doctrine Annotations', $filename));
         }

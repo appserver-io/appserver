@@ -193,7 +193,7 @@ abstract class AbstractServicesTest extends AbstractTest
     /**
      * Default constructor
      */
-    public function setUp()
+    public function setUp(): void
     {
         if (!is_dir($this->getTmpDir())) {
             \mkdir($this->getTmpDir());
@@ -212,7 +212,7 @@ abstract class AbstractServicesTest extends AbstractTest
      *
      * @return null
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         $this->clearTmpDir();
     }

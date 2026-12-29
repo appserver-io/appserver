@@ -29,7 +29,7 @@ namespace AppserverIo\Appserver\ServletEngine;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-class DefaultSessionSettingsTest extends \PHPUnit_Framework_TestCase
+class DefaultSessionSettingsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class DefaultSessionSettingsTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->settings = new DefaultSessionSettings();
     }

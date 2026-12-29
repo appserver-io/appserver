@@ -28,7 +28,7 @@ namespace AppserverIo\Appserver\PersistenceContainer;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-class ApplicationTest extends \PHPUnit_Framework_TestCase
+class ApplicationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

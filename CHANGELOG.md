@@ -1,3 +1,21 @@
+# Version 2.0.0
+
+## Bugfixes
+
+* Error codes of exceptions, that are no HTTP status codes, result in a response with status 500
+* Remove undefined constants and wrong types in console, persistence container and security classes
+* Deny access to META-INF, WEB-INF and *-ds.xml over HTTP, the files of an application with its credentials have been served
+* Find servlets with the name of their application, e. g. /hello/hello.do
+* Generate valid proxies for beans without a namespace
+
+## Features
+
+* Switch to PHP 8 and the extension fhreads, replaces the extensions pthreads and appserver
+* Update to Doctrine ORM 2.20, DBAL 3, Symfony 6.4/7, React and Laminas Diactoros
+* Add tools to build PHP and to run the server from the sources, and smoke tests for the running server
+* Add a Docker image for amd64 and arm64, ghcr.io/appserver-io/appserver
+* Switch unit tests to PHPUnit 10.5 and run all tests with GitHub Actions, replaces Travis CI and Scrutinizer
+
 # Version 1.1.32
 
 ## Bugfixes

@@ -97,7 +97,7 @@ class MockManager extends \Stackable implements ManagerInterface
      *
      * @return \AppserverIo\Psr\Application\ManagerInterface The configured manager instance
      */
-    public static function visit(ApplicationInterface $application, ManagerNodeInterface $managerConfiguration = null)
+    public static function visit(ApplicationInterface $application, ?ManagerNodeInterface $managerConfiguration = null)
     {
         return new MockManager();
     }

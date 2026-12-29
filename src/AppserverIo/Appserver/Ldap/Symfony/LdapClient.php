@@ -62,9 +62,9 @@ class LdapClient implements LdapClientInterface, LdapInterface
      * @return void
      * @throws \Symfony\Component\Ldap\Exception\ConnectionException if dn / password could not be bound
      */
-    public function bind($dn = null, $password = null)
+    public function bind(?string $dn = null, #[\SensitiveParameter] ?string $password = null): void
     {
-        return $this->ldapClient->bind($dn, $password);
+        $this->ldapClient->bind($dn, $password);
     }
 
     /**
@@ -77,7 +77,7 @@ class LdapClient implements LdapClientInterface, LdapInterface
      * @return \Symfony\Component\Ldap\Adapter\CollectionInterface|\Symfony\Component\Ldap\Entry[] The query result
      * @throws \Symfony\Component\Ldap\Exception\ConnectionException
      */
-    public function query($dn, $query, array $options = array())
+    public function query(string $dn, string $query, array $options = array()): \Symfony\Component\Ldap\Adapter\QueryInterface
     {
         return $this->ldapClient->query($dn, $query, $options);
     }
@@ -85,7 +85,7 @@ class LdapClient implements LdapClientInterface, LdapInterface
     /**
      * @return \Symfony\Component\Ldap\Adapter\EntryManagerInterface
      */
-    public function getEntryManager()
+    public function getEntryManager(): \Symfony\Component\Ldap\Adapter\EntryManagerInterface
     {
         return $this->ldapClient->getEntryManager();
     }
@@ -99,7 +99,7 @@ class LdapClient implements LdapClientInterface, LdapInterface
      *
      * @return string The escaped string
      */
-    public function escape($subject, $ignore = '', $flags = 0)
+    public function escape(string $subject, string $ignore = '', int $flags = 0): string
     {
         return $this->ldapClient->escape($subject, $ignore, $flags);
     }

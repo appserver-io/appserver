@@ -66,7 +66,7 @@ class LoadInitialContextListener extends AbstractSystemListener
             // set the initial context and flush it initially
             $applicationServer->setInitialContext($initialContext);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

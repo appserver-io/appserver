@@ -1,0 +1,59 @@
+# Tests the server on both architectures. For a tag, the tested image is published as ghcr.io/appserver-io/appserver.
+name: tests
+
+on:
+  push:
+    branches: ['2.0']
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+env:
+  IMAGE: ghcr.io/appserver-io/appserver
+
+jobs:
+  test:
+    name: ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+      - name: build
+        run: |
+          docker build --target build -t build .
+          docker build -t $IMAGE .
+      - name: unit tests
+        run: >
+          docker run --rm --init build sh -c
+          'composer install --ignore-platform-req=php --no-progress --quiet && php vendor/bin/phpunit'
+      - name: smoke tests
+        run: |
+          smoke() { docker run --rm --init -u www-data -e HOME=/tmp -e PHP=/usr/local/bin/php -e EXAMPLE=/usr/src/example build tests/smoke/run.sh "$@"; }
+          smoke
+          smoke -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M
+      - name: image
+        run: tests/smoke/image.sh $IMAGE
+      - name: push
+        if: github.ref_type == 'tag'
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker tag $IMAGE $IMAGE:${{ github.ref_name }}-${{ matrix.arch }}
+          docker push $IMAGE:${{ github.ref_name }}-${{ matrix.arch }}
+
+  publish:
+    needs: test
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, packages: write }
+    steps:
+      - run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker buildx imagetools create -t $IMAGE:${{ github.ref_name }} -t $IMAGE:latest \
+            $IMAGE:${{ github.ref_name }}-amd64 $IMAGE:${{ github.ref_name }}-arm64

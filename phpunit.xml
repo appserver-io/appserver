@@ -1,27 +1,30 @@
-<phpunit>
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory="target/phpunit.cache"
+         colors="false"
+         displayDetailsOnTestsThatTriggerErrors="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnSkippedTests="true">
     <testsuites>
-	    <testsuite name="appserver-io/appserver PHPUnit testsuite">
-	        <directory suffix="Test.php">tests</directory>
-	    </testsuite>
-	</testsuites>
-    <filter>
-        <whitelist>
+        <testsuite name="appserver-io/appserver">
+            <directory suffix="Test.php">tests/AppserverIo</directory>
+            <!-- abstract base classes -->
+            <exclude>tests/AppserverIo/Appserver/Core/AbstractTest.php</exclude>
+            <exclude>tests/AppserverIo/Appserver/Core/Api/AbstractServicesTest.php</exclude>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
             <directory suffix=".php">src</directory>
-		    <exclude>
-                <!-- these libraries are in testing status -->
-                <directory>src/AppserverIo/Appserver/Meta</directory>
-                <directory>src/AppserverIo/Appserver/PersistentServletEngine</directory>
-		    </exclude>
-        </whitelist>
-    </filter>
-    <!-- Code coverage report, optional -->
-    <logging>
-        <log type="coverage-html" target="target/reports/unit/coverage"/>
-        <log type="coverage-clover" target="target/reports/unit/clover.xml"/>
-        <log type="junit" target="target/reports/unit/junit.xml" logIncompleteSkipped="false"/>
-    </logging>
+        </include>
+    </source>
     <php>
         <ini name="date.timezone" value="Europe/Berlin"/>
+        <ini name="error_reporting" value="-1"/>
         <const name="SERVER_AUTOLOADER" value="vendor/autoload.php"/>
     </php>
 </phpunit>

@@ -375,15 +375,15 @@ class DefaultSessionSettings extends GenericStackable implements SessionSettings
             }
 
             if (($sessionMaximumAge = $context->getSessionParameter(ServletSessionInterface::SESSION_MAXIMUM_AGE)) !== null) {
-                $this->setSessionMaximumAge((integer) $sessionMaximumAge);
+                $this->setSessionMaximumAge((int) $sessionMaximumAge);
             }
 
             if (($sessionInactivityTimeout = $context->getSessionParameter(ServletSessionInterface::SESSION_INACTIVITY_TIMEOUT)) !== null) {
-                $this->setInactivityTimeout((integer) $sessionInactivityTimeout);
+                $this->setInactivityTimeout((int) $sessionInactivityTimeout);
             }
 
             if (($sessionCookieLifetime = $context->getSessionParameter(ServletSessionInterface::SESSION_COOKIE_LIFETIME)) !== null) {
-                $this->setSessionCookieLifetime((integer) $sessionCookieLifetime);
+                $this->setSessionCookieLifetime((int) $sessionCookieLifetime);
             }
 
             if (($sessionCookieDomain = $context->getSessionParameter(ServletSessionInterface::SESSION_COOKIE_DOMAIN)) !== null) {
@@ -395,11 +395,11 @@ class DefaultSessionSettings extends GenericStackable implements SessionSettings
             }
 
             if (($sessionCookieSecure = $context->getSessionParameter(ServletSessionInterface::SESSION_COOKIE_SECURE)) !== null) {
-                $this->setSessionCookieSecure((boolean) $sessionCookieSecure);
+                $this->setSessionCookieSecure((bool) $sessionCookieSecure);
             }
 
             if (($sessionCookieHttpOnly = $context->getSessionParameter(ServletSessionInterface::SESSION_COOKIE_HTTP_ONLY)) !== null) {
-                $this->setSessionCookieHttpOnly((boolean) $sessionCookieHttpOnly);
+                $this->setSessionCookieHttpOnly((bool) $sessionCookieHttpOnly);
             }
         }
     }

@@ -48,13 +48,13 @@ trait ListenersNodeTrait
     /**
      * Sets the listener configuration for the bootstrap process.
      *
-     * @param array $listener The listener configuration
+     * @param array $listeners The listener configuration
      *
      * @return void
      */
-    public function setListeners($listener)
+    public function setListeners($listeners)
     {
-        $this->listener = $listener;
+        $this->listeners = $listeners;
     }
 
     /**

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Psr\Security\PrincipalInterface;
 
 /**
@@ -39,16 +39,16 @@ class SimplePrincipal implements PrincipalInterface
     /**
      * The principal name.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     private $name;
 
     /**
      * Initialize the principal with the passed name.
      *
-     * @param \AppserverIo\Lang\String $name The principal's name
+     * @param \AppserverIo\Lang\Strng $name The principal's name
      */
-    public function __construct(String $name)
+    public function __construct(Strng $name)
     {
         $this->name = $name;
     }
@@ -94,7 +94,7 @@ class SimplePrincipal implements PrincipalInterface
     /**
      * Return's the principals name as String.
      *
-     * @return \AppserverIo\Lang\String The principal's name
+     * @return \AppserverIo\Lang\Strng The principal's name
      */
     public function getName()
     {

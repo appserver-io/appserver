@@ -170,7 +170,7 @@ class GenericObjectFactory extends AbstractDaemonThread implements ObjectFactory
         $this->synchronized(function ($self) {
 
             // create the instance only if we're NOT dispatched and a class name is available
-            if ($self->dispatched === false && $self->className) {
+            if ($self->dispatched === false && isset($self->className)) {
                 // create the instance
                 $instance = $self->getApplication()->search(ProviderInterface::IDENTIFIER)->get($self->className);
 

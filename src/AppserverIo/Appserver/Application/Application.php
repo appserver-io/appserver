@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\Application;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 use Psr\Log\LogLevel;
 use Psr\Log\LoggerInterface;
 use AppserverIo\Storage\GenericStackable;
@@ -1055,7 +1055,7 @@ class Application extends \Thread implements ApplicationInterface, DirectoryAwar
             // log a message that we has successfully been shutdown now
             \info(sprintf('%s has successfully been shutdown', $this->getName()));
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             LoggerUtils::log(LogLevel::ERROR, $e);
         }
     }

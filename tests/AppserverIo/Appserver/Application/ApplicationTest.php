@@ -37,7 +37,7 @@ namespace AppserverIo\Appserver\Application {;
      * @link      https://github.com/appserver-io/appserver
      * @link      http://www.appserver.io
      */
-    class ApplicationTest extends \PHPUnit_Framework_TestCase
+    class ApplicationTest extends \PHPUnit\Framework\TestCase
     {
 
         /**
@@ -164,7 +164,7 @@ namespace AppserverIo\Appserver\Application {;
          *
          * @return void
          */
-        public function setUp()
+        public function setUp(): void
         {
 
             // initialize the application instance
@@ -245,10 +245,10 @@ namespace AppserverIo\Appserver\Application {;
          */
         public function testGetClassLoader()
         {
-            $mockLoader = $this->getMock('\AppserverIo\Appserver\Core\Interfaces\ClassLoaderInterface');
+            $mockLoader = $this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ClassLoaderInterface')->getMock();
             $reflectionClass = new \ReflectionClass($mockLoader);
 
-            $mockLoaderConfig = $this->getMock('\AppserverIo\Appserver\Core\Api\Node\ClassLoaderNodeInterface');
+            $mockLoaderConfig = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\Node\ClassLoaderNodeInterface')->getMock();
             $mockLoaderConfig->expects($this->any())
                 ->method('getName')
                 ->will($this->returnValue($reflectionClass->getShortName()));
@@ -286,10 +286,10 @@ namespace AppserverIo\Appserver\Application {;
         {
 
             // define the methods to mock
-            $methodsToMock = array('getClassLoader', 'newInstance', 'newService', 'getAttribute', 'getSystemLogger', 'getSystemConfiguration', 'getLogger');
+            $methodsToMock = array('newInstance', 'newService', 'getSystemLogger', 'getSystemConfiguration', 'getLogger', 'getAttribute');
 
             // create a mock instance
-            $mockInitialContext = $this->getMock('AppserverIo\Psr\ApplicationServer\ContextInterface', $methodsToMock);
+            $mockInitialContext = $this->getMockBuilder('AppserverIo\Psr\ApplicationServer\ContextInterface')->onlyMethods($methodsToMock)->addMethods(array('getClassLoader'))->getMock();
 
             // check if the passed instance is equal to the getter one
             $this->application->injectInitialContext($mockInitialContext);
@@ -325,10 +325,10 @@ namespace AppserverIo\Appserver\Application {;
         {
 
             // define the methods to mock
-            $methodsToMock = array('getClassLoader', 'newInstance', 'newService', 'getAttribute', 'getSystemLogger', 'getSystemConfiguration', 'getLogger');
+            $methodsToMock = array('newInstance', 'newService', 'getSystemLogger', 'getSystemConfiguration', 'getLogger', 'getAttribute');
 
             // create a mock instance
-            $mockInitialContext = $this->getMock('AppserverIo\Psr\ApplicationServer\ContextInterface', $methodsToMock);
+            $mockInitialContext = $this->getMockBuilder('AppserverIo\Psr\ApplicationServer\ContextInterface')->onlyMethods($methodsToMock)->addMethods(array('getClassLoader'))->getMock();
             $mockInitialContext->expects($this->any())
                 ->method('newService')
                 ->will($this->returnValue($newService = new \stdClass()));
@@ -382,13 +382,13 @@ namespace AppserverIo\Appserver\Application {;
         {
             // create a mock loader configuration
             $classToMock = 'AppserverIo\Appserver\Core\Api\Node\ClassLoaderNodeInterface';
-            $mockLoaderConfiguration = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockLoaderConfiguration = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockLoaderConfiguration->expects($this->any())
                 ->method('getName')
                 ->will($this->returnValue('MockLoader'));
 
             // create the mock class loader instance
-            $mockLoader = $this->getMock('\AppserverIo\Appserver\Core\Interfaces\ClassLoaderInterface');
+            $mockLoader = $this->getMockBuilder('\AppserverIo\Appserver\Core\Interfaces\ClassLoaderInterface')->getMock();
 
             // add the class loader to the application
             $this->application->addClassLoader($mockLoader, $mockLoaderConfiguration);
@@ -420,7 +420,7 @@ namespace AppserverIo\Appserver\Application {;
 
             // create a mock manager configuration
             $classToMock = 'AppserverIo\Appserver\Core\Api\Node\ManagerNodeInterface';
-            $mockManagerConfiguration = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockManagerConfiguration = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockManagerConfiguration->expects($this->any())
                 ->method('getName')
                 ->will($this->returnValue(MockManager::IDENTIFIER));
@@ -449,13 +449,13 @@ namespace AppserverIo\Appserver\Application {;
         {
             // create a mock manager configuration
             $classToMock = 'AppserverIo\Appserver\Core\Api\Node\ManagerNodeInterface';
-            $mockManagerConfiguration1 = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockManagerConfiguration1 = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockManagerConfiguration1->expects($this->any())
                 ->method('getName')
                 ->will($this->returnValue('MockManager1'));
 
             // create another mock manager configuration
-            $mockManagerConfiguration2 = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockManagerConfiguration2 = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockManagerConfiguration2->expects($this->any())
                 ->method('getName')
                 ->will($this->returnValue('MockManager2'));
@@ -482,11 +482,11 @@ namespace AppserverIo\Appserver\Application {;
         {
 
             // initialize the mock logger
-            $mockLogger = $this->getMock('Psr\Log\LoggerInterface', array('log', 'error', 'warning', 'notice', 'emergency', 'debug', 'info', 'alert', 'critical'));
+            $mockLogger = $this->getMockBuilder('Psr\Log\LoggerInterface')->onlyMethods(array('log', 'error', 'warning', 'notice', 'emergency', 'debug', 'info', 'alert', 'critical'))->getMock();
 
             // create a mock instance
             $classToMock = 'AppserverIo\Psr\ApplicationServer\ContextInterface';
-            $mockInitialContext = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockInitialContext = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockInitialContext->expects($this->any())
                 ->method('getSystemLogger')
                 ->will($this->returnValue($mockLogger));
@@ -496,7 +496,7 @@ namespace AppserverIo\Appserver\Application {;
 
             // create a mock loader configuration
             $classToMock = 'AppserverIo\Appserver\Core\Api\Node\ClassLoaderNodeInterface';
-            $mockLoaderConfiguration = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockLoaderConfiguration = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockLoaderConfiguration->expects($this->any())
                 ->method('getName')
                 ->will($this->returnValue('MockLoader'));
@@ -518,11 +518,11 @@ namespace AppserverIo\Appserver\Application {;
         {
 
             // initialize the mock logger
-            $mockLogger = $this->getMock('Psr\Log\LoggerInterface', array('log', 'error', 'warning', 'notice', 'emergency', 'debug', 'info', 'alert', 'critical'));
+            $mockLogger = $this->getMockBuilder('Psr\Log\LoggerInterface')->onlyMethods(array('log', 'error', 'warning', 'notice', 'emergency', 'debug', 'info', 'alert', 'critical'))->getMock();
 
             // create a mock instance
             $classToMock = 'AppserverIo\Psr\ApplicationServer\ContextInterface';
-            $mockInitialContext = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockInitialContext = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockInitialContext->expects($this->any())
                 ->method('getSystemLogger')
                 ->will($this->returnValue($mockLogger));
@@ -532,7 +532,7 @@ namespace AppserverIo\Appserver\Application {;
 
             // create a mock manager configuration
             $classToMock = 'AppserverIo\Appserver\Core\Api\Node\ManagerNodeInterface';
-            $mockManagerConfiguration = $this->getMock($classToMock, get_class_methods($classToMock));
+            $mockManagerConfiguration = $this->getMockBuilder($classToMock)->onlyMethods(get_class_methods($classToMock))->getMock();
             $mockManagerConfiguration->expects($this->any())
                 ->method('getName')
                 ->will($this->returnValue('MockManager'));

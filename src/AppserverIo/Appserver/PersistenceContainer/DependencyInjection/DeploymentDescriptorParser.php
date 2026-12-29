@@ -114,7 +114,7 @@ class DeploymentDescriptorParser extends AbstractDeploymentDescriptorParser
                 continue;
 
                 // if class can not be reflected continue with next class
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // log an error message
                 $this->getApplication()->getInitialContext()->getSystemLogger()->error($e->__toString());
 

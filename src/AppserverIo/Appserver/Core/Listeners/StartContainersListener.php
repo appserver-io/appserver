@@ -99,7 +99,7 @@ class StartContainersListener extends AbstractSystemListener
                 $applicationServer->bindService($runlevel, $container);
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

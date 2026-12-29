@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Psr\Auth\RealmInterface;
 use AppserverIo\Psr\Auth\AuthenticationManagerInterface;
@@ -147,12 +147,12 @@ class Realm implements RealmInterface
     /**
      * Finally tries to authenticate the user with the passed name.
      *
-     * @param \AppserverIo\Lang\String                                         $username        The name of the user to authenticate
+     * @param \AppserverIo\Lang\Strng                                         $username        The name of the user to authenticate
      * @param \AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface $callbackHandler The callback handler used to load the credentials
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface|null The authenticated user principal
      */
-    public function authenticateByUsernameAndCallbackHandler(String $username, CallbackHandlerInterface $callbackHandler)
+    public function authenticateByUsernameAndCallbackHandler(Strng $username, CallbackHandlerInterface $callbackHandler)
     {
 
         try {
@@ -167,7 +167,7 @@ class Realm implements RealmInterface
             // create and return a new Principal of the authenticated user
             return $this->createPrincipal($username, $subject, $loginContext);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // add the exception to the stack
             $this->getExceptionStack()->add($e);
             // load the system logger and debug log the exception
@@ -181,12 +181,12 @@ class Realm implements RealmInterface
     /**
      * Finally tries to authenticate the user with the passed name.
      *
-     * @param \AppserverIo\Lang\String $username The name of the user to authenticate
-     * @param \AppserverIo\Lang\String $password The password used for authentication
+     * @param \AppserverIo\Lang\Strng $username The name of the user to authenticate
+     * @param \AppserverIo\Lang\Strng $password The password used for authentication
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface|null The authenticated user principal
      */
-    public function authenticate(String $username, String $password)
+    public function authenticate(Strng $username, Strng $password)
     {
 
         // prepare the callback handler
@@ -205,13 +205,13 @@ class Realm implements RealmInterface
      * LoginModules are mapped to roles, but only if their respective classes match one of the
      * "role class" classes. If a user Principal cannot be constructed, return NULL.
      *
-     * @param \AppserverIo\Lang\String                                   $username     The associated user name
+     * @param \AppserverIo\Lang\Strng                                   $username     The associated user name
      * @param \AppserverIo\Psr\Security\Auth\Subject                     $subject      The Subject representing the logged-in user
      * @param \AppserverIo\Psr\Security\Auth\Login\LoginContextInterface $loginContext Associated with the Principal so {@link LoginContext#logout()} can be called later
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface the principal object
      */
-    protected function createPrincipal(String $username, Subject $subject, LoginContextInterface $loginContext)
+    protected function createPrincipal(Strng $username, Subject $subject, LoginContextInterface $loginContext)
     {
 
         // initialize the roles and the user principal
@@ -221,7 +221,7 @@ class Realm implements RealmInterface
         // scan the Principals for this Subject
         foreach ($subject->getPrincipals() as $principal) {
             // query whether or not the principal found is a group principal
-            if ($principal instanceof GroupInterface && $principal->getName()->equals(new String(Util::DEFAULT_GROUP_NAME))) {
+            if ($principal instanceof GroupInterface && $principal->getName()->equals(new Strng(Util::DEFAULT_GROUP_NAME))) {
                 // if yes, add the role name
                 foreach ($principal->getMembers() as $role) {
                     $roles->add($role->getName());

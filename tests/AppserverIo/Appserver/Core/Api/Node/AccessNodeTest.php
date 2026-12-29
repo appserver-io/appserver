@@ -45,9 +45,9 @@ class AccessNodeTest extends AbstractTest
      * Initializes an access node class we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->access = new AccessNode();
     }

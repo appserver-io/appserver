@@ -50,7 +50,7 @@ class CreateDatabaseStep extends AbstractDatabaseStep
             // create a new database instance
             $this->getSchemaTool()->createSchema($classes);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->getApplication()->getInitialContext()->getSystemLogger()->error($e->__toString());
         }
     }

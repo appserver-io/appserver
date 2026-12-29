@@ -50,7 +50,7 @@ class DirectoryNode extends AbstractValueNode implements DirectoryNodeInterface
      * @param \AppserverIo\Configuration\Interfaces\ValueInterface|null $nodeValue The node value
      * @param string                                                    $enforced  The enforcement flag
      */
-    public function __construct(ValueInterface $nodeValue = null, $enforced = false)
+    public function __construct(?ValueInterface $nodeValue = null, $enforced = false)
     {
         $this->nodeValue = $nodeValue;
         $this->enforced = $enforced;

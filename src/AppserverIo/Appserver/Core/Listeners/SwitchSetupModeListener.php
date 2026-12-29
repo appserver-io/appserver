@@ -70,7 +70,7 @@ class SwitchSetupModeListener extends AbstractSystemListener
 
         } catch (NamingException $ne) {
             $applicationServer->getSystemLogger()->error('Please specify a setup mode, e. g. \'./server.php -s prod\'');
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

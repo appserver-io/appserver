@@ -37,7 +37,7 @@ use AppserverIo\Appserver\Naming\NamingDirectory;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-abstract class AbstractTest extends \PHPUnit_Framework_TestCase
+abstract class AbstractTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

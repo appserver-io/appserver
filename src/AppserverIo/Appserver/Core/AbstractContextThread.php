@@ -53,7 +53,7 @@ abstract class AbstractContextThread extends AbstractThread
         // shift first arg to initialContext which should be a stackable implementation.
         $this->initialContext = array_shift($functionArgs);
         // call parent
-        call_user_func_array(array('parent', '__construct'), $functionArgs);
+        parent::__construct(...$functionArgs);
     }
 
     /**

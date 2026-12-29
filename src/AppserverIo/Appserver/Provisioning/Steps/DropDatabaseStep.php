@@ -50,7 +50,7 @@ class DropDatabaseStep extends AbstractDatabaseStep
             // drop the schema if it already exist
             $this->getSchemaTool()->dropSchema($classes);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->getApplication()->getInitialContext()->getSystemLogger()->error($e->__toString());
         }
     }

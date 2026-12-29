@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Psr\Security\PrincipalInterface;
 use phpDocumentor\Reflection\DocBlock\Tags\Return_;
 

@@ -207,7 +207,7 @@ class QueueManager extends AbstractManager implements QueueContextInterface, Man
                     $systemLogger->critical(sprintf('Persistence configuration file %s is invalid, needed queues might be missing.', $file));
                 }
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // try to load the system logger instance
                 /** @var \Psr\Log\LoggerInterface $systemLogger */
                 if ($systemLogger = $this->getApplication()->getInitialContext()->getSystemLogger()) {
@@ -289,7 +289,7 @@ class QueueManager extends AbstractManager implements QueueContextInterface, Man
      */
     public function hasQueue(QueueInterface $queue)
     {
-        return array_key_exists($queue->getName(), $this->getQueues());
+        return isset($this->getQueues()[$queue->getName()]);
     }
 
     /**

@@ -23,6 +23,7 @@ namespace AppserverIo\Appserver\Core;
 use League\Event\Emitter;
 use React\Socket\ConnectionInterface;
 use AppserverIo\Logger\Logger;
+use AppserverIo\Logger\Handlers\ErrorLogHandler;
 use AppserverIo\Storage\GenericStackable;
 use AppserverIo\Psr\Naming\NamingException;
 use AppserverIo\Psr\Naming\NamingDirectoryInterface;
@@ -197,7 +198,7 @@ class ApplicationServer extends \Thread implements ApplicationServerInterface
      */
     public function getInitialContext()
     {
-        return $this->initialContext;
+        return isset($this->initialContext) ? $this->initialContext : null;
     }
 
     /**
@@ -219,7 +220,7 @@ class ApplicationServer extends \Thread implements ApplicationServerInterface
      */
     public function getLoggers()
     {
-        return $this->loggers;
+        return isset($this->loggers) ? $this->loggers : array();
     }
 
     /**
@@ -247,7 +248,7 @@ class ApplicationServer extends \Thread implements ApplicationServerInterface
         try {
             return $this->getNamingDirectory()->search(NamingDirectoryKeys::SYSTEM_LOGGER);
         } catch (NamingException $ne) {
-            return new Logger('System');
+            return new Logger('System', array(new ErrorLogHandler()));
         }
     }
 
@@ -292,7 +293,7 @@ class ApplicationServer extends \Thread implements ApplicationServerInterface
      *
      * @return void
      */
-    public function init(ConnectionInterface $conn = null, $runlevel = ApplicationServerInterface::FULL)
+    public function init(?ConnectionInterface $conn = null, $runlevel = ApplicationServerInterface::FULL)
     {
 
         // switch to the new runlevel
@@ -539,8 +540,8 @@ class ApplicationServer extends \Thread implements ApplicationServerInterface
                         break;
                 }
 
-            } catch (\Exception $e) {
-                $this->getSystemLogger()->error($e->getMessage());
+            } catch (\Throwable $e) {
+                $this->getSystemLogger()->error($e->__toString());
             }
 
         } while ($keepRunning);
@@ -645,7 +646,7 @@ class ApplicationServer extends \Thread implements ApplicationServerInterface
     protected function doStopServices($runlevel)
     {
         // iterate over all services and stop them
-        foreach (array_flip($this->runlevels[$runlevel]) as $name) {
+        foreach (array_keys((array) $this->runlevels[$runlevel]) as $name) {
             $this->unbindService($runlevel, $name);
         }
     }

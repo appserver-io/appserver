@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Spi;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Reflection\ReflectionClass;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Collections\MapInterface;
@@ -101,7 +101,7 @@ abstract class AbstractLoginModule implements LoginModuleInterface
     /**
      * The class name used to create a principal.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $principalClassName;
 
@@ -141,12 +141,12 @@ abstract class AbstractLoginModule implements LoginModuleInterface
 
         // check for a custom principal implementation
         if ($params->exists(ParamKeys::PRINCIPAL_CLASS)) {
-            $this->principalClassName = new String($params->get(ParamKeys::PRINCIPAL_CLASS));
+            $this->principalClassName = new Strng($params->get(ParamKeys::PRINCIPAL_CLASS));
         }
 
         // check for unauthenticatedIdentity option.
         if ($params->exists(ParamKeys::UNAUTHENTICATED_IDENTITY)) {
-            $this->unauthenticatedIdentity = $this->createIdentity(new String($params->get(ParamKeys::UNAUTHENTICATED_IDENTITY)));
+            $this->unauthenticatedIdentity = $this->createIdentity(new Strng($params->get(ParamKeys::UNAUTHENTICATED_IDENTITY)));
         }
     }
 
@@ -299,12 +299,12 @@ abstract class AbstractLoginModule implements LoginModuleInterface
      * specified. If principalClassName was not specified, a SimplePrincipal
      * is created.
      *
-     * @param \AppserverIo\Lang\String $name The name of the principal
+     * @param \AppserverIo\Lang\Strng $name The name of the principal
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface The principal instance
      * @throws \Exception Is thrown if the custom principal type cannot be created
      */
-    public function createIdentity(String $name)
+    public function createIdentity(Strng $name)
     {
 
         //initialize the principal
@@ -326,12 +326,12 @@ abstract class AbstractLoginModule implements LoginModuleInterface
      * Find or create a Group with the given name. Subclasses should use this
      * method to locate the 'Roles' group or create additional types of groups.
      *
-     * @param \AppserverIo\Lang\String                     $name       The name of the group to create
+     * @param \AppserverIo\Lang\Strng                     $name       The name of the group to create
      * @param \AppserverIo\Collections\CollectionInterface $principals The list of principals
      *
      * @return \AppserverIo\Psr\Security\Acl\GroupInterface A named group from the principals set
      */
-    protected function createGroup(String $name, CollectionInterface $principals)
+    protected function createGroup(Strng $name, CollectionInterface $principals)
     {
 
         // initialize the group

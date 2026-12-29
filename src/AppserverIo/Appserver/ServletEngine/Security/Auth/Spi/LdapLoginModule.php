@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Spi;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Collections\MapInterface;
@@ -228,14 +228,14 @@ class LdapLoginmodule extends UsernamePasswordLoginModule
         // initialize the flag to use START TLS or not
         if ($params->exists(ParamKeys::START_TLS)) {
             $this->ldapStartTls = Boolean::valueOf(
-                new String($params->get(ParamKeys::START_TLS))
+                new Strng($params->get(ParamKeys::START_TLS))
             )->booleanValue();
         }
 
         // initialize the flag to allow empty passwords or not
         if ($params->exists(ParamKeys::ALLOW_EMPTY_PASSWORDS)) {
             $this->allowEmptyPasswords = Boolean::valueOf(
-                new String($params->get(ParamKeys::ALLOW_EMPTY_PASSWORDS))
+                new Strng($params->get(ParamKeys::ALLOW_EMPTY_PASSWORDS))
             )->booleanValue();
         }
 
@@ -279,7 +279,7 @@ class LdapLoginmodule extends UsernamePasswordLoginModule
         if ($this->identity === null) {
             try {
                 $this->identity = $this->createIdentity($this->username);
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 throw new LoginException(
                     sprintf('Failed to create principal: %s', $e->getMessage())
                 );
@@ -363,7 +363,7 @@ class LdapLoginmodule extends UsernamePasswordLoginModule
 
         // query whether or not, the group already exists
         if ($this->setsMap->exists($groupName) === false) {
-            $group = new SimpleGroup(new String($groupName));
+            $group = new SimpleGroup(new Strng($groupName));
             $this->setsMap->add($groupName, $group);
         } else {
             $group = $this->setsMap->get($groupName);
@@ -371,9 +371,9 @@ class LdapLoginmodule extends UsernamePasswordLoginModule
 
         try {
             // finally add the identity to the group
-            $group->addMember($this->createIdentity(new String($name)));
+            $group->addMember($this->createIdentity(new Strng($name)));
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $application->getNamingDirectory()
                         ->search(NamingDirectoryKeys::SYSTEM_LOGGER)
                         ->error($e->__toString());

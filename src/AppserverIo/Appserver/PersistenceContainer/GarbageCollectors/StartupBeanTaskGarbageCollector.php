@@ -143,7 +143,7 @@ class StartupBeanTaskGarbageCollector extends AbstractDaemonThread
 
         // profile the size of the sessions
         /** @var \Psr\Log\LoggerInterface $this->profileLogger */
-        if ($this->profileLogger) {
+        if (isset($this->profileLogger)) {
             $this->profileLogger->debug(
                 sprintf('Processed startup been task garbage collector, handling "%d" startup bean tasks', sizeof($startupBeanTasks))
             );

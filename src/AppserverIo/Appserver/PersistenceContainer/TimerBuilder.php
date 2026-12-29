@@ -188,7 +188,7 @@ class TimerBuilder
      *
      * @return \AppserverIo\Appserver\PersistenceContainer\TimerBuilder The instance itself
      */
-    public function setInfo(\Serializable $info = null)
+    public function setInfo(?\Serializable $info = null)
     {
         $this->info = $info;
         return $this;

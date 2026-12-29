@@ -45,7 +45,7 @@ class AbstractContextThreadTest extends AbstractTest
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->contextThread = new MockContextThread($this->getMockInitialContext());
     }

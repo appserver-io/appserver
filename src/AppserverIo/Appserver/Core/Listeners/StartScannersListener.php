@@ -64,7 +64,7 @@ class StartScannersListener extends AbstractSystemListener
                 $factoryClass::visit($applicationServer, $scannerNode);
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

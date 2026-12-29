@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Spi;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Collections\MapInterface;
@@ -113,25 +113,25 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
         parent::initialize($subject, $callbackHandler, $sharedState, $params);
 
         // check to see if password hashing has been enabled, if an algorithm is set, check for a format and charset
-        $this->hashAlgorithm = new String($params->get(ParamKeys::HASH_ALGORITHM));
+        $this->hashAlgorithm = new Strng($params->get(ParamKeys::HASH_ALGORITHM));
 
         // query whether or not a hash algorithm has been specified
         if ($this->hashAlgorithm != null) {
             // initialize the hash encoding to use
             if ($params->exists(ParamKeys::HASH_ENCODING)) {
-                $this->hashEncoding = new String($params->get(ParamKeys::HASH_ENCODING));
+                $this->hashEncoding = new Strng($params->get(ParamKeys::HASH_ENCODING));
             } else {
-                $this->hashEncoding = new String(Util::BASE64_ENCODING);
+                $this->hashEncoding = new Strng(Util::BASE64_ENCODING);
             }
             // initialize the hash charset if specified
             if ($params->exists(ParamKeys::HASH_CHARSET)) {
-                $this->hashCharset = new String($params->get(ParamKeys::HASH_CHARSET));
+                $this->hashCharset = new Strng($params->get(ParamKeys::HASH_CHARSET));
             }
         }
 
         // query whether or not we should ignor case when comparing passwords
         if ($params->exists(ParamKeys::IGNORE_PASSWORD_CASE)) {
-            $flag = new String($params->get(ParamKeys::IGNORE_PASSWORD_CASE));
+            $flag = new Strng($params->get(ParamKeys::IGNORE_PASSWORD_CASE));
             $this->ignorePasswordCase = Boolean::valueOf($flag)->booleanValue();
         } else {
             $this->ignorePasswordCase = false;
@@ -141,7 +141,7 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
     /**
      * Returns the password for the user from the sharedMap data.
      *
-     * @return \AppserverIo\Lang\String The user's password
+     * @return \AppserverIo\Lang\Strng The user's password
      * @throws \AppserverIo\Psr\Security\Auth\Login\LoginException Is thrown if password can't be loaded
      */
     abstract protected function getUsersPassword();
@@ -158,15 +158,15 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
         // invoke the parent method
         if (parent::login()) {
             // if login has been successfully, setup our view of the user
-            $name = new String($this->sharedState->get(SharedStateKeys::LOGIN_NAME));
+            $name = new Strng($this->sharedState->get(SharedStateKeys::LOGIN_NAME));
             // query whether or not we alredy hava a principal
             if ($name instanceof PrincipalInterface) {
-                $this->identity = name;
+                $this->identity = $name;
             } else {
                 $name = $name->__toString();
                 try {
                     $this->identity = $this->createIdentity($name);
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     throw new LoginException(sprintf('Failed to create principal: %s', $e->getMessage()));
                 }
             }
@@ -188,7 +188,7 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
         if ($this->identity == null) {
             try {
                 $this->identity = $this->createIdentity($name);
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 throw new LoginException(sprintf('Failed to create principal: %s', $e->getMessage()));
             }
 
@@ -236,13 +236,13 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
      * It will return null if the hash fails for any reason, which will in turn
      * cause validatePassword() to fail.
      *
-     * @param \AppserverIo\Lang\String $name     Ignored in default version
-     * @param \AppserverIo\Lang\String $password The password string to be hashed
+     * @param \AppserverIo\Lang\Strng $name     Ignored in default version
+     * @param \AppserverIo\Lang\Strng $password The password string to be hashed
      *
-     * @return \AppserverIo\Lang\String The hashed password
+     * @return \AppserverIo\Lang\Strng The hashed password
      * @throws \AppserverIo\Psr\Security\SecurityException Is thrown if there is a failure to load the digestCallback
      */
-    protected function createPasswordHash(String $name, String $password)
+    protected function createPasswordHash(Strng $name, Strng $password)
     {
 
         // initialize the callback
@@ -261,7 +261,7 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
                 $tmp->add(SharedStateKeys::LOGIN_PASSWORD, $password);
                 $callback->init($tmp);
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 throw new SecurityException("Failed to load DigestCallback");
             }
         }
@@ -276,12 +276,12 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
      * neither inputPassword or expectedPassword are null that that
      * inputPassword.equals(expectedPassword) is true;
      *
-     * @param \AppserverIo\Lang\String $inputPassword    The specified password
-     * @param \AppserverIo\Lang\String $expectedPassword The expected password
+     * @param \AppserverIo\Lang\Strng $inputPassword    The specified password
+     * @param \AppserverIo\Lang\Strng $expectedPassword The expected password
      *
      * @return boolean TRUE if the inputPassword is valid, FALSE otherwise
      */
-    protected function validatePassword(String $inputPassword, String $expectedPassword)
+    protected function validatePassword(Strng $inputPassword, Strng $expectedPassword)
     {
 
         // if username or password is NULL, return immediately
@@ -316,7 +316,7 @@ abstract class UsernamePasswordLoginModule extends AbstractLoginModule
     /**
      * Return's the principal's username.
      *
-     * @return \AppserverIo\Lang\String The username
+     * @return \AppserverIo\Lang\Strng The username
      */
     protected function getUsername()
     {

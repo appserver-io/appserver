@@ -35,6 +35,13 @@ class DigestCallback
 {
 
     /**
+     * The params.
+     *
+     * @var mixed
+     */
+    protected $params;
+
+    /**
      * Initializes the callback with the configuration params.
      *
      * @param \AppserverIo\Collections\HashMap $params The configuration params

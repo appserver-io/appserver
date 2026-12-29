@@ -44,7 +44,7 @@ class AbstractFileOperationServiceTest extends AbstractServicesTest
     /**
      * The abstract service instance to test.
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\AbstractFileOperationService $service
+     * @var \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\AbstractFileOperationService $service
      */
     protected $service;
 
@@ -53,13 +53,13 @@ class AbstractFileOperationServiceTest extends AbstractServicesTest
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 
         // create a basic mock for our abstract service class
         $service = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\AbstractFileOperationService')
-            ->setMethods(array('findAll', 'load'))
+            ->onlyMethods(array('findAll', 'load'))
             ->setConstructorArgs(array(new MockInitialContext($this->getAppserverNode())))
             ->getMockForAbstractClass();
         $service->expects($this->any())
@@ -75,7 +75,7 @@ class AbstractFileOperationServiceTest extends AbstractServicesTest
     /**
      * Will create a mock service instance specifically stubbed & mocked for tests of the createDirectory() method
      *
-     * @return \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\AbstractFileOperationService
+     * @return \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\AbstractFileOperationService
      */
     protected function getCreateDirectoryMockService()
     {
@@ -291,12 +291,12 @@ class AbstractFileOperationServiceTest extends AbstractServicesTest
      * @param array $methodsToMock The methods we want to mock besides 'findAll' and 'load'
      *
      * @param array $methodsToMock
-     * @return \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\AbstractFileOperationService
+     * @return \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\AbstractFileOperationService
      */
     protected function getPartialServiceMock(array $methodsToMock)
     {
         $service = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\AbstractFileOperationService')
-            ->setMethods(array_merge(array('findAll', 'load'), $methodsToMock))
+            ->onlyMethods(array_merge(array('findAll', 'load'), $methodsToMock))
             ->setConstructorArgs(array($this->getMockInitialContext()))
             ->getMockForAbstractClass();
         $service->expects($this->any())

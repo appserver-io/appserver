@@ -103,7 +103,7 @@ class CronJob extends \Thread
                 throw new \Exception(sprintf('Can\t find a script configured in job', $this->jobNode->getName()));
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // restore the old directory
             chdir($actualDir);
             // log the exception

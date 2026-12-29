@@ -438,7 +438,7 @@ class QueueWorker extends AbstractDaemonThread
                         }
 
                         // catch all exceptions
-                    } catch (\Exception $e) {
+                    } catch (\Throwable $e) {
                         $application->getInitialContext()->getSystemLogger()->critical($e->__toString());
                     }
 
@@ -450,7 +450,7 @@ class QueueWorker extends AbstractDaemonThread
                 $this->iterate($this->getDefaultTimeout());
 
                 // profile the size of the session pool
-                if ($this->profileLogger) {
+                if (isset($this->profileLogger)) {
                     $this->profileLogger->debug(
                         sprintf(
                             'Processed queue worker with priority %s, size of queue size is: %d',
@@ -469,7 +469,7 @@ class QueueWorker extends AbstractDaemonThread
                 $self->state = EnumState::get(EnumState::SHUTDOWN);
             }, $this);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \error($e->__toString());
         }
     }

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Spi;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use Doctrine\DBAL\DriverManager;
 use AppserverIo\Collections\MapInterface;
 use AppserverIo\Appserver\ServletEngine\RequestHandler;
@@ -47,21 +47,21 @@ class DatabasePDOLoginModule extends UsernamePasswordLoginModule
     /**
      * The datasource name used to lookup in the naming directory.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $lookupName;
 
     /**
      * The database query used to load the user's roles.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $rolesQuery;
 
     /**
      * The database query used to load the user.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $principalsQuery;
 
@@ -90,15 +90,15 @@ class DatabasePDOLoginModule extends UsernamePasswordLoginModule
         parent::initialize($subject, $callbackHandler, $sharedState, $params);
 
         // load the parameters from the map
-        $this->lookupName = new String($params->get(ParamKeys::LOOKUP_NAME));
-        $this->rolesQuery = new String($params->get(ParamKeys::ROLES_QUERY));
-        $this->principalsQuery = new String($params->get(ParamKeys::PRINCIPALS_QUERY));
+        $this->lookupName = new Strng($params->get(ParamKeys::LOOKUP_NAME));
+        $this->rolesQuery = new Strng($params->get(ParamKeys::ROLES_QUERY));
+        $this->principalsQuery = new Strng($params->get(ParamKeys::PRINCIPALS_QUERY));
     }
 
     /**
      * Returns the password for the user from the sharedMap data.
      *
-     * @return \AppserverIo\Lang\String The user's password
+     * @return \AppserverIo\Lang\Strng The user's password
      * @throws \AppserverIo\Psr\Security\Auth\Login\LoginException Is thrown if password can't be loaded
      */
     protected function getUsersPassword()
@@ -114,15 +114,13 @@ class DatabasePDOLoginModule extends UsernamePasswordLoginModule
         $connection = DriverManager::getConnection(ConnectionUtil::get($application)->fromDatabaseNode($databaseNode));
 
         // try to load the principal's credential from the database
-        $statement = $connection->prepare($this->principalsQuery);
-        $statement->bindParam(1, $this->getUsername());
-        $statement->execute();
+        $row = $connection->executeQuery((string) $this->principalsQuery, array((string) $this->getUsername()))->fetchNumeric();
 
         // close the PDO connection
         if ($connection != null) {
             try {
                 $connection->close();
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $application
                     ->getNamingDirectory()
                     ->search(NamingDirectoryKeys::SYSTEM_LOGGER)
@@ -131,8 +129,8 @@ class DatabasePDOLoginModule extends UsernamePasswordLoginModule
         }
 
         // query whether or not we've a password found or not
-        if ($row = $statement->fetch(\PDO::FETCH_NUM)) {
-            return new String($row[0]);
+        if ($row) {
+            return new Strng($row[0]);
         } else {
             throw new LoginException('No matching username found in principals');
         }
@@ -146,6 +144,6 @@ class DatabasePDOLoginModule extends UsernamePasswordLoginModule
      */
     protected function getRoleSets()
     {
-        return Util::getRoleSets($this->getUsername(), new String($this->lookupName), new String($this->rolesQuery), $this);
+        return Util::getRoleSets($this->getUsername(), new Strng($this->lookupName), new Strng($this->rolesQuery), $this);
     }
 }

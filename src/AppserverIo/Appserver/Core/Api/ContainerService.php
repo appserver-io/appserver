@@ -87,17 +87,22 @@ class ContainerService extends AbstractFileOperationService
             "emailAddress" => "info@appserver.io"
         );
 
-        // check the operating system
-        switch ($this->getOsIdentifier()) {
+        // initialize the configuration file, if we deliver one
+        $configFile = array('DAR' => '/ssl/openssl.cnf', 'WIN' => '/php/extras/ssl/openssl.cnf');
+        $osIdentifier = $this->getOsIdentifier();
+        $configFile = isset($configFile[$osIdentifier]) ? $this->getBaseDirectory($configFile[$osIdentifier]) : null;
+
+        // check the operating system, but use the standard configuration if there is no configuration file
+        switch ($configFile !== null && is_file($configFile) ? $osIdentifier : null) {
 
             case 'DAR': // on Mac OS X use the system default configuration
 
-                $configargs = array('config' => $this->getBaseDirectory('/ssl/openssl.cnf'));
+                $configargs = array('config' => $configFile);
                 break;
 
             case 'WIN': // on Windows use the system configuration we deliver
 
-                $configargs = array('config' => $this->getBaseDirectory('/php/extras/ssl/openssl.cnf'));
+                $configargs = array('config' => $configFile);
                 break;
 
             default: // on all other use a standard configuration

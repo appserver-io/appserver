@@ -212,11 +212,11 @@ abstract class AbstractServletEngine implements HttpModuleInterface
      * Helper method that writes debug system exceptions to the system
      * logger if configured.
      *
-     * @param \Exception $e The exception to be logged
+     * @param \Throwable $e The exception to be logged
      *
      * @return void
      */
-    public function logDebugException(\Exception $e)
+    public function logDebugException(\Throwable $e)
     {
         if ($this->getServerContext()->hasLogger(LoggerUtils::SYSTEM)) {
             $this->getServerContext()->getLogger(LoggerUtils::SYSTEM)->debug($e->__toString());
@@ -227,11 +227,11 @@ abstract class AbstractServletEngine implements HttpModuleInterface
      * Helper method that writes system exceptions to the system
      * logger if configured.
      *
-     * @param \Exception $e The exception to be logged
+     * @param \Throwable $e The exception to be logged
      *
      * @return void
      */
-    public function logErrorException(\Exception $e)
+    public function logErrorException(\Throwable $e)
     {
         if ($this->getServerContext()->hasLogger(LoggerUtils::SYSTEM)) {
             $this->getServerContext()->getLogger(LoggerUtils::SYSTEM)->error($e->__toString());
@@ -242,11 +242,11 @@ abstract class AbstractServletEngine implements HttpModuleInterface
      * Helper method that writes critical system exceptions to the system
      * logger if configured.
      *
-     * @param \Exception $e The exception to be logged
+     * @param \Throwable $e The exception to be logged
      *
      * @return void
      */
-    public function logCriticalException(\Exception $e)
+    public function logCriticalException(\Throwable $e)
     {
         if ($this->getServerContext()->hasLogger(LoggerUtils::SYSTEM)) {
             $this->getServerContext()->getLogger(LoggerUtils::SYSTEM)->critical($e->__toString());

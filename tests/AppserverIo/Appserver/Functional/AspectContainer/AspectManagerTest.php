@@ -35,13 +35,13 @@ use AppserverIo\Doppelgaenger\AspectRegister;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io/
  */
-class AspectManagerTest  extends \PHPUnit_Framework_TestCase
+class AspectManagerTest  extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * The test class instance to test
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\AspectContainer\AspectManager $testClass
+     * @var \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\AspectContainer\AspectManager $testClass
      */
     protected $testClass;
 
@@ -50,7 +50,7 @@ class AspectManagerTest  extends \PHPUnit_Framework_TestCase
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->testClass = new AspectManager();
         $this->testClass->injectAspectRegister(new AspectRegister());
@@ -73,15 +73,15 @@ class AspectManagerTest  extends \PHPUnit_Framework_TestCase
      *
      * @param string $configPath Path to the specific configuration file
      *
-     * @return \AppserverIo\Psr\Application\ApplicationInterface|\PHPUnit_Framework_MockObject_MockObject
+     * @return \AppserverIo\Psr\Application\ApplicationInterface|\PHPUnit\Framework\MockObject\MockObject
      */
     public function getSpecificConfigMockApplication($configPath)
     {
         // create a mock service so we can influence the glob dir
-        $classToMock = '\AppserverIo\Appserver\Core\Api\ServiceInterface';
+        $classToMock = '\AppserverIo\Appserver\Core\Api\ConfigurationService';
         $mockInitialContext = new MockInitialContext(new AppserverNode());
         $mockService = $this->getMockBuilder($classToMock)
-            ->setMethods(array_merge(get_class_methods($classToMock), array('globDir', 'validateFile')))
+            ->onlyMethods(array('globDir', 'validateFile'))
             ->setConstructorArgs(array($mockInitialContext))
             ->getMock();
         $mockService->expects($this->once())
@@ -91,7 +91,8 @@ class AspectManagerTest  extends \PHPUnit_Framework_TestCase
         // create an application mock we can work with
         $classToMock = '\AppserverIo\Psr\Application\ApplicationInterface';
         $mockApplication = $this->getMockBuilder($classToMock)
-            ->setMethods(array_merge(get_class_methods($classToMock), array('newService')))
+            ->onlyMethods(get_class_methods($classToMock))
+            ->addMethods(array('newService'))
             ->getMock();
         $mockApplication->expects($this->atLeastOnce())
             ->method('getWebappPath')
@@ -114,7 +115,8 @@ class AspectManagerTest  extends \PHPUnit_Framework_TestCase
         $classToMock = '\AppserverIo\Psr\Application\ApplicationInterface';
         $mockInitialContext = new MockInitialContext(new AppserverNode());
         $mockApplication = $this->getMockBuilder($classToMock)
-            ->setMethods(array_merge(get_class_methods($classToMock), array('newService')))
+            ->onlyMethods(get_class_methods($classToMock))
+            ->addMethods(array('newService'))
             ->getMock();
         $mockApplication->expects($this->atLeastOnce())
             ->method('getWebappPath')
@@ -141,7 +143,6 @@ class AspectManagerTest  extends \PHPUnit_Framework_TestCase
      */
     public function testXmlAllowsForMultiAdviceOfDifferentAspect()
     {
-        $this->markTestSkipped('Strange behaviour related to \Stackable usage. Skipped until an alternative has been found.');
 
         $configPath = $this->getMockWebappPath()  . DIRECTORY_SEPARATOR . 'WEB-INF' . DIRECTORY_SEPARATOR .'pointcuts.xml';
         $mockApplication = $this->getSpecificConfigMockApplication($configPath);
@@ -163,7 +164,6 @@ class AspectManagerTest  extends \PHPUnit_Framework_TestCase
      */
     public function testXmlAllowsForMultiAdviceOfSameAspect()
     {
-        $this->markTestSkipped('Strange behaviour related to \Stackable usage. Skipped until an alternative has been found.');
 
         $configPath = $this->getMockWebappPath()  . DIRECTORY_SEPARATOR . 'common' . DIRECTORY_SEPARATOR .'pointcuts.xml';
         $mockApplication = $this->getSpecificConfigMockApplication($configPath);
@@ -185,7 +185,6 @@ class AspectManagerTest  extends \PHPUnit_Framework_TestCase
      */
     public function testXmlAllowsForMultiPointcut()
     {
-        $this->markTestSkipped('Strange behaviour related to \Stackable usage. Skipped until an alternative has been found.');
 
         $configPath = $this->getMockWebappPath()  . DIRECTORY_SEPARATOR . 'META-INF' . DIRECTORY_SEPARATOR .'pointcuts.xml';
         $mockApplication = $this->getSpecificConfigMockApplication($configPath);

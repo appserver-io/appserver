@@ -39,6 +39,13 @@ class InitialContext implements ContextInterface
 {
 
     /**
+     * The loggers.
+     *
+     * @var mixed
+     */
+    protected $loggers;
+
+    /**
      * The storage instance
      *
      * @var \AppserverIo\Storage\StorageInterface
@@ -194,7 +201,7 @@ class InitialContext implements ContextInterface
     {
         // create and return a new instance
         $reflectionClass = $this->newReflectionClass($className);
-        return $reflectionClass->newInstanceArgs($args);
+        return $reflectionClass->newInstanceArgs(array_values($args));
     }
 
     /**

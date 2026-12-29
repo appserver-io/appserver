@@ -76,7 +76,7 @@ class ShutdownApplicationsListener extends AbstractSystemListener
                 }
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $applicationServer->getSystemLogger()->error($e->__toString());
         }
     }

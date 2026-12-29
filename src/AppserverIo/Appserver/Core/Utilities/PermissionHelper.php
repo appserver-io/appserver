@@ -44,18 +44,18 @@ class PermissionHelper
     {
         // don't do anything under Windows
         if (FileSystem::getOsIdentifier() === FileSystem::OS_IDENTIFIER_WIN) {
-            return call_user_func_array($callable, $arguments);
+            return call_user_func_array($callable, array_values($arguments));
         }
 
         // get the current user user pair (super user and effective user)
-        $currentUserId = (integer) posix_geteuid();
-        $superUserId = (integer) posix_getuid();
+        $currentUserId = (int) posix_geteuid();
+        $superUserId = (int) posix_getuid();
 
         // temporarily switch to the super user
         posix_seteuid($superUserId);
 
         // execute the callable
-        $result = call_user_func_array($callable, $arguments);
+        $result = call_user_func_array($callable, array_values($arguments));
 
         // switch back to the effective user
         posix_seteuid($currentUserId);

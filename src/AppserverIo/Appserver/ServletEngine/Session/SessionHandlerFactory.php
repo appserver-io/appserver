@@ -54,7 +54,7 @@ class SessionHandlerFactory
         $reflectionClass = new ReflectionClass($sessionHandlerNode->getType());
 
         // create and initialize the session handler instance
-        $sessionHandler = $reflectionClass->newInstanceArgs($sessionHandlerNode->getParamsAsArray());
+        $sessionHandler = $reflectionClass->newInstanceArgs(array_values($sessionHandlerNode->getParamsAsArray()));
         $sessionHandler->injectSessionSettings($sessionSettings);
 
         // return the initialzed instance

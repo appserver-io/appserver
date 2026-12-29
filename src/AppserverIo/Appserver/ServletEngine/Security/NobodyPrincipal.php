@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Psr\Security\PrincipalInterface;
 
 /**
@@ -41,7 +41,7 @@ class NobodyPrincipal implements PrincipalInterface
     /**
      * The principal name.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     const NOBODY = '<NOBODY>';
 
@@ -70,10 +70,10 @@ class NobodyPrincipal implements PrincipalInterface
     /**
      * Return's the principals name as String.
      *
-     * @return \AppserverIo\Lang\String The principal's name
+     * @return \AppserverIo\Lang\Strng The principal's name
      */
     public function getName()
     {
-        return new String(NobodyPrincipal::NOBODY);
+        return new Strng(NobodyPrincipal::NOBODY);
     }
 }

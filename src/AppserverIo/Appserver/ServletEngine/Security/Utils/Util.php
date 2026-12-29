@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Utils;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use Doctrine\DBAL\DriverManager;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Appserver\ServletEngine\RequestHandler;
@@ -64,13 +64,13 @@ class Util
      * @param string                   $hashAlgorithm The hash algorithm to use
      * @param string                   $hashEncoding  The hash encoding to use
      * @param string                   $hashCharset   The hash charset to use
-     * @param \AppserverIo\Lang\String $name          The login name
-     * @param \AppserverIo\Lang\String $password      The password credential
+     * @param \AppserverIo\Lang\Strng $name          The login name
+     * @param \AppserverIo\Lang\Strng $password      The password credential
      * @param mixed                    $callback      The callback providing some additional hashing functionality
      *
-     * @return \AppserverIo\Lang\String The hashed password
+     * @return \AppserverIo\Lang\Strng The hashed password
      */
-    public static function createPasswordHash($hashAlgorithm, $hashEncoding, $hashCharset, String $name, String $password, $callback)
+    public static function createPasswordHash($hashAlgorithm, $hashEncoding, $hashCharset, Strng $name, Strng $password, $callback)
     {
         $newPassword = clone $password;
         return $newPassword->md5();
@@ -79,15 +79,15 @@ class Util
     /**
      * Execute the rolesQuery against the dsJndiName to obtain the roles for the authenticated user.
      *
-     * @param \AppserverIo\Lang\String                                $username   The username to load the roles for
-     * @param \AppserverIo\Lang\String                                $lookupName The lookup name for the datasource
-     * @param \AppserverIo\Lang\String                                $rolesQuery The query to load the roles
+     * @param \AppserverIo\Lang\Strng                                $username   The username to load the roles for
+     * @param \AppserverIo\Lang\Strng                                $lookupName The lookup name for the datasource
+     * @param \AppserverIo\Lang\Strng                                $rolesQuery The query to load the roles
      * @param \AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface $aslm       The login module to add the roles to
      *
      * @return array An array of groups containing the sets of roles
      * @throws \AppserverIo\Psr\Security\Auth\Login\LoginException Is thrown if an error during login occured
      */
-    public static function getRoleSets(String $username, String $lookupName, String $rolesQuery, LoginModuleInterface $aslm)
+    public static function getRoleSets(Strng $username, Strng $lookupName, Strng $rolesQuery, LoginModuleInterface $aslm)
     {
 
         try {
@@ -104,12 +104,10 @@ class Util
             $connection = DriverManager::getConnection(ConnectionUtil::get($application)->fromDatabaseNode($databaseNode));
 
             // try to load the principal's roles from the database
-            $statement = $connection->prepare($rolesQuery);
-            $statement->bindParam(1, $username);
-            $statement->execute();
+            $result = $connection->executeQuery((string) $rolesQuery, array((string) $username));
 
             // query whether or not we've a password found or not
-            $row = $statement->fetch(\PDO::FETCH_NUM);
+            $row = $result->fetchNumeric();
 
             // query whether or not we've found at least one role
             if ($row == false) {
@@ -134,7 +132,7 @@ class Util
 
                 // query whether or not the group already exists in the set
                 if ($setsMap->exists($groupName) === false) {
-                    $group = new SimpleGroup(new String($groupName));
+                    $group = new SimpleGroup(new Strng($groupName));
                     $setsMap->add($groupName, $group);
                 } else {
                     $group = $setsMap->get($groupName);
@@ -142,13 +140,13 @@ class Util
 
                 try {
                     // add the user to the group
-                    $group->addMember($aslm->createIdentity(new String($name)));
+                    $group->addMember($aslm->createIdentity(new Strng($name)));
                     // log a message
                     $application
                         ->getNamingDirectory()
                         ->search(NamingDirectoryKeys::SYSTEM_LOGGER)
                         ->debug(sprintf('Assign user to role: %s', $name));
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     $application
                         ->getNamingDirectory()
                         ->search(NamingDirectoryKeys::SYSTEM_LOGGER)
@@ -156,19 +154,21 @@ class Util
                 }
 
             // load one group after another
-            } while ($row = $statement->fetch(\PDO::FETCH_OBJ));
+            } while ($row = $result->fetchNumeric());
 
         } catch (NamingException $ne) {
             throw new LoginException($ne->__toString());
         } catch (\PDOException $pdoe) {
             throw new LoginException($pdoe->__toString());
+        } catch (\Doctrine\DBAL\Exception $dbale) {
+            throw new LoginException($dbale->__toString());
         }
 
-        // close the prepared statement
-        if ($statement != null) {
+        // free the result
+        if ($result != null) {
             try {
-                $statement->closeCursor();
-            } catch (\Exception $e) {
+                $result->free();
+            } catch (\Throwable $e) {
                 $application
                     ->getNamingDirectory()
                     ->search(NamingDirectoryKeys::SYSTEM_LOGGER)
@@ -180,7 +180,7 @@ class Util
         if ($connection != null) {
             try {
                 $connection->close();
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $application
                     ->getNamingDirectory()
                     ->search(NamingDirectoryKeys::SYSTEM_LOGGER)

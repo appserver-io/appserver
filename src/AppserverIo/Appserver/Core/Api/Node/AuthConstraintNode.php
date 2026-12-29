@@ -59,7 +59,7 @@ class AuthConstraintNode extends AbstractNode implements AuthConstraintNodeInter
      * @param array                                                    $roleNames   The array with the role names
      */
     public function __construct(
-        NodeValueInterface $description = null,
+        ?NodeValueInterface $description = null,
         array $roleNames = array()
     ) {
         $this->roleNames = $roleNames;

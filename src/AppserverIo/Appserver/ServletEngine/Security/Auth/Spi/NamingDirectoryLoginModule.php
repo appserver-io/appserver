@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Spi;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\MapInterface;
 use AppserverIo\Psr\Naming\NamingException;
 use AppserverIo\Psr\Security\Auth\Subject;
@@ -86,7 +86,7 @@ class NamingDirectoryLoginModule extends UsernamePasswordLoginModule
     /**
      * Returns the password for the user from the naming directory.
      *
-     * @return \AppserverIo\Lang\String The user's password
+     * @return \AppserverIo\Lang\Strng The user's password
      * @throws \AppserverIo\Psr\Security\Auth\Login\LoginException Is thrown if password can't be loaded
      */
     protected function getUsersPassword()
@@ -97,9 +97,9 @@ class NamingDirectoryLoginModule extends UsernamePasswordLoginModule
             $application = RequestHandler::getApplicationContext();
 
             // load and return the user's password or throw an exception
-            return new String($application->search(sprintf('%s/%s', $this->userPathPrefix, $this->getUsername())));
+            return new Strng($application->search(sprintf('%s/%s', $this->userPathPrefix, $this->getUsername())));
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             throw new LoginException('No matching username found in naming directory');
         }
     }

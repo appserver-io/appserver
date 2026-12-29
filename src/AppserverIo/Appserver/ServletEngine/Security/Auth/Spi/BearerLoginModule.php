@@ -21,7 +21,7 @@
 namespace AppserverIo\Appserver\ServletEngine\Security\Auth\Spi;
 
 use GuzzleHttp\Client;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Collections\MapInterface;
 use AppserverIo\Psr\HttpMessage\Protocol;
@@ -192,7 +192,7 @@ class BearerLoginModule extends AbstractLoginModule
             try {
                 // initialize the user principal
                 $this->identity = $this->createIdentity($name);
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 throw new LoginException(sprintf('Failed to create principal: %s', $e->getMessage()));
             }
         }
@@ -214,12 +214,12 @@ class BearerLoginModule extends AbstractLoginModule
      * specified. If principalClassName was not specified, a SimplePrincipal
      * is created.
      *
-     * @param \AppserverIo\Lang\String $name The name of the principal
+     * @param \AppserverIo\Lang\Strng $name The name of the principal
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface The principal instance
      * @throws \Exception Is thrown if the custom principal type cannot be created
      */
-    public function createIdentity(String $name)
+    public function createIdentity(Strng $name)
     {
 
         // initialize the user principal
@@ -292,7 +292,7 @@ class BearerLoginModule extends AbstractLoginModule
 
         // query whether or not, the group already exists
         if ($this->setsMap->exists($groupName) === false) {
-            $group = new SimpleGroup(new String($groupName));
+            $group = new SimpleGroup(new Strng($groupName));
             $this->setsMap->add($groupName, $group);
         } else {
             $group = $this->setsMap->get($groupName);
@@ -300,8 +300,8 @@ class BearerLoginModule extends AbstractLoginModule
 
         try {
             // finally add the identity to the group
-            $group->addMember(parent::createIdentity(new String($name)));
-        } catch (\Exception $e) {
+            $group->addMember(parent::createIdentity(new Strng($name)));
+        } catch (\Throwable $e) {
             \error($e);
         }
     }

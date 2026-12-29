@@ -153,7 +153,7 @@ class EntityManagerFactory
 
             // initialize and return the bound LDAP entity manager
             return new EntityManager($ldapClient, $application, $persistenceUnitNode);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             error_log($e->__toString());
         }
     }

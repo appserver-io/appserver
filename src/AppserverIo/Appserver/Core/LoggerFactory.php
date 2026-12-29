@@ -47,7 +47,7 @@ class LoggerFactory
         /** @var \AppserverIo\Appserver\Core\Api\Node\ProcessorNode $processorNode */
         foreach ($loggerNode->getProcessors() as $processorNode) {
             $reflectionClass = new \ReflectionClass($processorNode->getType());
-            $processors[] = $reflectionClass->newInstanceArgs($processorNode->getParamsAsArray());
+            $processors[] = $reflectionClass->newInstanceArgs(array_values($processorNode->getParamsAsArray()));
         }
 
         // initialize the handlers
@@ -56,12 +56,12 @@ class LoggerFactory
         foreach ($loggerNode->getHandlers() as $handlerNode) {
             // initialize the handler node
             $reflectionClass = new \ReflectionClass($handlerNode->getType());
-            $handler = $reflectionClass->newInstanceArgs($handlerNode->getParamsAsArray());
+            $handler = $reflectionClass->newInstanceArgs(array_values($handlerNode->getParamsAsArray()));
 
             // if we've a formatter, initialize the formatter also
             if ($formatterNode = $handlerNode->getFormatter()) {
                 $reflectionClass = new \ReflectionClass($formatterNode->getType());
-                $handler->setFormatter($reflectionClass->newInstanceArgs($formatterNode->getParamsAsArray()));
+                $handler->setFormatter($reflectionClass->newInstanceArgs(array_values($formatterNode->getParamsAsArray())));
             }
 
             // add the handler
@@ -74,7 +74,7 @@ class LoggerFactory
 
         // initialize the logger instance itself
         $reflectionClass = new \ReflectionClass($loggerNode->getType());
-        $loggerInstance = $reflectionClass->newInstanceArgs($loggerParams);
+        $loggerInstance = $reflectionClass->newInstanceArgs(array_values($loggerParams));
 
         // return the instance
         return $loggerInstance;

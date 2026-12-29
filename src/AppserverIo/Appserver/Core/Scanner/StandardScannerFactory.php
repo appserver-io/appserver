@@ -58,6 +58,6 @@ class StandardScannerFactory implements ScannerFactoryInterface
         $scannerParams = array_merge($scannerParams, $scannerNode->getParamsAsArray());
 
         // register and start the scanner as daemon
-        $server->bindService(ApplicationServerInterface::DAEMON, $reflectionClass->newInstanceArgs($scannerParams));
+        $server->bindService(ApplicationServerInterface::DAEMON, $reflectionClass->newInstanceArgs(array_values($scannerParams)));
     }
 }

@@ -123,7 +123,7 @@ class Callback extends \Thread
                 call_user_func(array($initialContext->lookup($lookupName), $methodName), $message);
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \error($e->__toString());
         }
     }

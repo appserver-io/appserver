@@ -43,7 +43,7 @@ class InitialContextTest extends AbstractTest
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->initialContext = $this->getMockInitialContext();
     }

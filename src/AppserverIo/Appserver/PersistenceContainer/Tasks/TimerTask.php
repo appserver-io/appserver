@@ -136,7 +136,7 @@ class TimerTask extends \Thread
             // persist changes
             $timer->getTimerService()->persistTimer($timer, false);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $application->getInitialContext()->getSystemLogger()->error($e->__toString());
         }
 

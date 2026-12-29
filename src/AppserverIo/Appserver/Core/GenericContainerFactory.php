@@ -58,6 +58,6 @@ class GenericContainerFactory implements ContainerFactoryInterface
         $params = array($applicationServer->getInitialContext(), $applicationServer->getNamingDirectory(), $configuration, $applicationServer->runlevelToString($runlevel));
 
         // create, initialize and return the container instance
-        return $reflectionClass->newInstanceArgs($params);
+        return $reflectionClass->newInstanceArgs(array_values($params));
     }
 }

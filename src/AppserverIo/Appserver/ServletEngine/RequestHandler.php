@@ -185,7 +185,7 @@ class RequestHandler extends \Thread
                 $profileLogger->debug($servletRequest->getUri());
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->addError(ErrorUtil::singleton()->fromException($e));
         }
 

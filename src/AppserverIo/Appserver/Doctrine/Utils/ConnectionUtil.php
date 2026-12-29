@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Appserver\Doctrine\Utils;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Psr\Application\ApplicationInterface;
 use AppserverIo\Psr\ApplicationServer\Configuration\DatabaseConfigurationInterface;
@@ -106,7 +106,7 @@ class ConnectionUtil
         if ($pathNode = $databaseNode->getPath()) {
             $connectionParameters['path'] = $pathNode->getNodeValue()->__toString();
         } elseif ($memoryNode = $databaseNode->getMemory()) {
-            $connectionParameters['memory'] = Boolean::valueOf(new String($memoryNode->getNodeValue()->__toString()))->booleanValue();
+            $connectionParameters['memory'] = Boolean::valueOf(new Strng($memoryNode->getNodeValue()->__toString()))->booleanValue();
         } else {
             // do nothing here, because there is NO option
         }

@@ -35,7 +35,7 @@ class DeploymentServiceTest extends AbstractServicesTest
     /**
      * The app service instance to test.
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\DeploymentService
+     * @var \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\DeploymentService
      */
     protected $service;
 
@@ -44,7 +44,7 @@ class DeploymentServiceTest extends AbstractServicesTest
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 

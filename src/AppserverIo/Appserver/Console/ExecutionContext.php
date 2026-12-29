@@ -127,7 +127,7 @@ class ExecutionContext extends \Thread
             // update the output instance
             $this->output = $output;
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log the exception
             \error($e->__toString());
         }

@@ -72,7 +72,7 @@ class PersistenceContainerValve implements ValveInterface
             // serialize the remote method and write it to the socket
             $servletResponse->appendBodyStream(RemoteMethodProtocol::pack($response));
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // catch the exception and append it to the body stream
             $servletResponse->appendBodyStream(RemoteMethodProtocol::pack(RemoteExceptionWrapper::factory($e)));
         }

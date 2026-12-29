@@ -30,7 +30,7 @@ use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
 use AppserverIo\Psr\Auth\RealmInterface;
 use AppserverIo\Psr\Auth\MappingInterface;
 use AppserverIo\Psr\Security\SecurityException;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Collections\MapInterface;
 use AppserverIo\Storage\StorageInterface;
@@ -123,7 +123,7 @@ class StandardAuthenticationManager extends AbstractManager implements Authentic
      */
     public function addAuthenticator(AuthenticatorInterface $authenticator)
     {
-        $this->authenticators->set($authenticator->getConfigData()->getRealmName(), $authenticator);
+        $this->authenticators->set((string) $authenticator->getConfigData()->getRealmName(), $authenticator);
     }
 
     /**
@@ -134,13 +134,13 @@ class StandardAuthenticationManager extends AbstractManager implements Authentic
      * @return \AppserverIo\Storage\StorageInterface The storage with the authentication types
      * @throws \AppserverIo\Http\Authentication\AuthenticationException Is thrown if the authenticator with the passed key is not available
      */
-    public function getAuthenticator(MappingInterface $mapping = null)
+    public function getAuthenticator(?MappingInterface $mapping = null)
     {
 
         // query whether or not a mapping has been passed
         if ($mapping instanceof MappingInterface) {
             // query whether or not we've an authentication manager for the mappings realm name
-            if (isset($this->authenticators[$realmName = $mapping->getRealmName()])) {
+            if (isset($this->authenticators[$realmName = (string) $mapping->getRealmName()])) {
                 return $this->authenticators[$realmName];
             }
             // throw an exception if not
@@ -251,7 +251,7 @@ class StandardAuthenticationManager extends AbstractManager implements Authentic
 
                         // query whether or not the user has at least one of the requested roles
                         foreach ($mapping->getRoleNames() as $role) {
-                            if ($servletRequest->isUserInRole(new String($role))) {
+                            if ($servletRequest->isUserInRole(new Strng($role))) {
                                 $inRole = true;
                                 break;
                             }

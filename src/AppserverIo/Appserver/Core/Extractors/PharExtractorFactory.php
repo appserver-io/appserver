@@ -52,6 +52,6 @@ class PharExtractorFactory implements ExtractorFactoryInterface
         $params = array($applicationServer->getInitialContext(), $configuration);
 
         // create and append the thread instance to the internal array
-        return $reflectionClass->newInstanceArgs($params);
+        return $reflectionClass->newInstanceArgs(array_values($params));
     }
 }

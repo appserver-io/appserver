@@ -191,7 +191,7 @@ class StandardGarbageCollector extends AbstractDaemonThread implements GarbageCo
                         );
                     }
 
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     if ($systemLogger) {
                         $systemLogger->error($e->__toString());
                     }

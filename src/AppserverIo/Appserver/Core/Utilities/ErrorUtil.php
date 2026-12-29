@@ -81,11 +81,11 @@ class ErrorUtil
     /**
      * Create's a new error instance from the passed exception.
      *
-     * @param \Exception $e The exception to create the error instance from
+     * @param \Throwable $e The exception to create the error instance from
      *
      * @return \AppserverIo\Appserver\Core\Utilities\ErrorInterface The error instance
      */
-    public function fromException(\Exception $e)
+    public function fromException(\Throwable $e)
     {
         return new Error(E_EXCEPTION, $e->__toString(), $e->getFile(), $e->getLine(), $e->getCode());
     }
@@ -179,9 +179,6 @@ class ErrorUtil
                 $wrapped = 'Notice';
                 break;
 
-            case E_STRICT:
-                $wrapped = 'Strict';
-                break;
 
             case E_DEPRECATED:
             case E_USER_DEPRECATED:

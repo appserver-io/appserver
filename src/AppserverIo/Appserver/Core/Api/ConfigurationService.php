@@ -38,6 +38,13 @@ class ConfigurationService extends AbstractService
 {
 
     /**
+     * The errors.
+     *
+     * @var mixed
+     */
+    protected $errors;
+
+    /**
      * The default schema to validate against if no specific one is found.
      * Path is relative to installation directory
      *

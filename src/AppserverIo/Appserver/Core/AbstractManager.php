@@ -280,7 +280,7 @@ abstract class AbstractManager extends GenericStackable implements ManagerInterf
      *
      * @return mixed Entry.
      */
-    public function get($id)
+    public function get(string $id)
     {
         return $this->getApplication()->search(ProviderInterface::IDENTIFIER)->get($id);
     }
@@ -296,7 +296,7 @@ abstract class AbstractManager extends GenericStackable implements ManagerInterf
      *
      * @return boolean TRUE if an entroy for the given identifier exists, else FALSE
      */
-    public function has($id)
+    public function has(string $id): bool
     {
         return $this->getApplication()->search(ProviderInterface::IDENTIFIER)->has($id);
     }

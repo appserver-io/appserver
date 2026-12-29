@@ -35,7 +35,7 @@ class ContainerServiceTest extends AbstractServicesTest
     /**
      * The abstract service instance to test.
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\ContainerService
+     * @var \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\ContainerService
      */
     protected $service;
 
@@ -44,7 +44,7 @@ class ContainerServiceTest extends AbstractServicesTest
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 
@@ -157,7 +157,7 @@ class ContainerServiceTest extends AbstractServicesTest
         // mock an \SplFileInfo object to test if we reached any file operation (which we should not)
         $certPath = $this->getTmpDir() . DIRECTORY_SEPARATOR . md5(__FUNCTION__);
         $splFileMock = $this->getMockBuilder('\SplFileInfo')
-            ->setMethods(array('isFile'))
+            ->onlyMethods(array('isFile'))
             ->setConstructorArgs(array($certPath))
             ->getMock();
         $splFileMock->expects($this->never())
@@ -171,10 +171,10 @@ class ContainerServiceTest extends AbstractServicesTest
      *
      * @return null
      *
-     * @expectedException \Exception
      */
     public function testCreateSslCertificateWhichCannotBeWritten()
     {
+        $this->expectException(\Exception::class);
         // temporarily mock the isOpenSslAvailable() method to test for specific logic flow
         $service = $this->getPartialServiceMock(array('isOpenSslAvailable'));
         $service->expects($this->once())
@@ -186,7 +186,7 @@ class ContainerServiceTest extends AbstractServicesTest
         $existingCertPath = $this->getTmpDir() . DIRECTORY_SEPARATOR . md5(__METHOD__);
         touch($existingCertPath);
         $splFileMock = $this->getMockBuilder('\SplFileObject')
-            ->setMethods(array('fwrite'))
+            ->onlyMethods(array('fwrite'))
             ->setConstructorArgs(array($existingCertPath))
             ->getMock();
         $splFileMock->expects($this->once())
@@ -195,7 +195,7 @@ class ContainerServiceTest extends AbstractServicesTest
 
         // mock an \SplFileInfo mock which only opens a readonly file
         $splInfoMock = $this->getMockBuilder('\SplFileInfo')
-            ->setMethods(array('openFile'))
+            ->onlyMethods(array('openFile'))
             ->setConstructorArgs(array($certPath))
             ->getMock();
         $splInfoMock->expects($this->once())
@@ -213,13 +213,13 @@ class ContainerServiceTest extends AbstractServicesTest
     public function testCreateSslCertificateLogThatAnOpenSslErrorOccured()
     {
         $mockSystemLogger = $this->getMockBuilder('\AppserverIo\Appserver\Core\Mock\InitialContext\MockSystemLogger')
-            ->setMethods(array_merge(array('debug')))
+            ->onlyMethods(array_merge(array('debug')))
             ->getMock();
         $mockSystemLogger->expects($this->once())
             ->method('debug');
 
         $mockInitialContext = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\Mock\MockInitialContext')
-            ->setMethods(array_merge(array('getSystemLogger')))
+            ->onlyMethods(array_merge(array('getSystemLogger')))
             ->setConstructorArgs(array($this->getAppserverNode()))
             ->getMock();
         $mockInitialContext->expects($this->atLeastOnce())
@@ -228,7 +228,7 @@ class ContainerServiceTest extends AbstractServicesTest
 
         // temporarily mock the isOpenSslAvailable() method to test for specific logic flow
         $service = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\ContainerService')
-            ->setMethods(array_merge(array('findAll', 'load', 'isOpenSslAvailable')))
+            ->onlyMethods(array_merge(array('findAll', 'load', 'isOpenSslAvailable')))
             ->setConstructorArgs(array($mockInitialContext))
             ->getMockForAbstractClass();
         $service->expects($this->any())
@@ -283,12 +283,12 @@ class ContainerServiceTest extends AbstractServicesTest
      * @param array $methodsToMock The methods we want to mock besides 'findAll' and 'load'
      *
      * @param array $methodsToMock
-     * @return \PHPUnit_Framework_MockObject_MockObject|\AppserverIo\Appserver\Core\Api\ContainerService
+     * @return \PHPUnit\Framework\MockObject\MockObject|\AppserverIo\Appserver\Core\Api\ContainerService
      */
     protected function getPartialServiceMock(array $methodsToMock)
     {
         $service = $this->getMockBuilder('\AppserverIo\Appserver\Core\Api\ContainerService')
-            ->setMethods(array_merge(array('findAll', 'load'), $methodsToMock))
+            ->onlyMethods(array_merge(array('findAll', 'load'), $methodsToMock))
             ->setConstructorArgs(array($this->getMockInitialContext()))
             ->getMockForAbstractClass();
         $service->expects($this->any())
