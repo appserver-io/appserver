@@ -3,8 +3,8 @@
 Version 2.0.0 runs on PHP 8 (ZTS) with the extension `fhreads` instead of `pthreads`. The extension `appserver` is not needed
 anymore. It has been tested with PHP 8.6, on Linux (amd64 and arm64) and macOS (arm64).
 
-There are no packages for operating systems anymore. The server comes as Docker image `ghcr.io/appserver-io/appserver`, see the
-[README](README.md), or runs from the sources.
+There are no packages for operating systems anymore. The server runs in a Docker image, see the [README](README.md), or from
+the sources.
 
 ## Check your virtual hosts
 

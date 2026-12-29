@@ -17,14 +17,16 @@ of the PHP engine.
 ## Try it
 
 ```sh
-docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 ghcr.io/appserver-io/appserver
+docker build -t appserver https://github.com/appserver-io/appserver.git#2.0.0
+docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 appserver
 ```
 
 Open <http://127.0.0.1:9080/example/> and log in as `appserver` with the password `appserver.i0`. The
 [example application](https://github.com/appserver-io-apps/example) shows most of what the server can do. Ctrl+C stops the server.
 
-The image is there for amd64 and arm64. The passwords and the TLS certificate in it are known to everybody, so change them before you open the
-ports to others.
+The first command builds the image, on amd64 and arm64. Members of this organisation can take the finished `ghcr.io/appserver-io/appserver:2.0.0`
+instead, after `docker login ghcr.io`. The passwords and the TLS certificate in the image are known to everybody, so change them before you open
+the ports to others.
 
 ## What is in it
 
@@ -108,7 +110,7 @@ class Counter extends \Stackable
 Start the server with it:
 
 ```sh
-docker run --rm -it --init -p 127.0.0.1:9080:9080 -v "$PWD/hello:/opt/appserver/webapps/hello" ghcr.io/appserver-io/appserver
+docker run --rm -it --init -p 127.0.0.1:9080:9080 -v "$PWD/hello:/opt/appserver/webapps/hello" appserver
 ```
 
 ```console
@@ -149,7 +151,7 @@ tools/setup.sh          # dependencies, directories, example application
 tools/server.sh start   # http://127.0.0.1:9080/example/
 ```
 
-On Linux, or if you do not want to build PHP: `docker build -t appserver .`
+On Linux, or if you do not want to build PHP, build the image from your copy: `docker build -t appserver .`
 
 The tests are described in the [upgrade notes](UPGRADE-2.0.0.md#tests). GitHub runs them for each change on amd64 and arm64: unit tests, and
 smoke tests that check a running server from outside, with and without the JIT.

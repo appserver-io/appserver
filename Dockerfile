@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # appserver.io with PHP 8.6, the extension fhreads and the example application
-#   docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 ghcr.io/appserver-io/appserver
+#   docker build -t appserver . && docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 appserver
 
 FROM scratch AS example
 ARG EXAMPLE_VERSION=3.0.0
