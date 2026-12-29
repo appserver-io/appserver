@@ -5,7 +5,7 @@ The appserver.io source is hosted on [Github](https://github.com/appserver-io/ap
 for any new features you add, in order to avoid any misunderstandings or dissatisfaction.
 
 We want to provide the best open source quality you can get and therefore apply strict quality standards.
-Therefor any code must pass the `build` [ant](https://ant.apache.org/) target provided by our [build meta package](https://github.com/appserver-io/build).
+Therefore any code must pass the `build` [ant](https://ant.apache.org/) target provided by our [build meta package](https://github.com/appserver-io/build).
 
 # Report it to the team
 
