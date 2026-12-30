@@ -1,3 +1,15 @@
+# Version 2.0.2
+
+## Bugfixes
+
+* Session beans do not hold a copy of the code of their classes any more, about 1.5 MB for each session: OPcache is switched on in
+  `tools/php.ini`
+* Memory of finished requests goes back to the system on Linux, with version 1.0.2 of fhreads
+
+## Features
+
+* The smoke tests check that the memory of the server does not grow with the number of its requests
+
 # Version 2.0.1
 
 ## Bugfixes

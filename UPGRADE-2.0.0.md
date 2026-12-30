@@ -28,7 +28,8 @@ not build the extension `ldap`, that the login against LDAP needs.
 Cron jobs, the rotation of logs and the automatic deployment of new archives are the work of a second process, `server.php -w`. The
 Docker image starts it, `tools/server.sh` does not.
 
-OPcache and the JIT can be used, see `tools/php.ini`.
+OPcache is switched on in `tools/php.ini`. Leave it on: without it each session bean holds a copy of the code of its classes until it
+expires. The JIT is optional.
 
 ## Tests
 

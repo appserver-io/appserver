@@ -2,7 +2,7 @@
 # Starts a copy of the server in a temporary directory, checks it from outside and stops it again.
 # The ports of etc/appserver/appserver.xml have to be free, and 8585, 9010 and 9088.
 # Needs the example application (https://github.com/appserver-io-apps/example) next to this repository or in $EXAMPLE.
-# usage: tests/smoke/run.sh [ini settings...]     e.g. tests/smoke/run.sh -d opcache.enable_cli=1
+# usage: tests/smoke/run.sh [ini settings...]     e.g. tests/smoke/run.sh -d opcache.jit=tracing
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); root=$(cd "$here/../.." && pwd)
 export PHP=${PHP:-$(cd "$root/../php-appserver/bin" && pwd)/php} INI="$*"
@@ -15,6 +15,7 @@ rsync -a "$here/hello/" "$dir/webapps/hello/"
 "$PHP" -n "$here/configure.php" "$dir/etc/appserver/appserver.xml" || exit 1
 "$dir/tools/server.sh" start || { tail -20 "$dir/var/log/server.out"; "$dir/tools/server.sh" stop || kill -9 "$(cat "$dir/var/run/server.pid")"; exit 1; }
 failed=0
+"$PHP" -n -d extension=fhreads "$here/memory.php" "$(cat "$dir/var/run/server.pid")" || failed=1
 "$PHP" -n -d extension=fhreads "$here/check.php" || failed=1
 "$PHP" -n -d extension=fhreads "$here/modules.php" || failed=1
 "$PHP" -c "$dir/tools/php.ini" "$here/remote.php" "$dir" || failed=1

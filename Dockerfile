@@ -7,7 +7,7 @@ ARG EXAMPLE_VERSION=3.1.0
 ADD https://github.com/appserver-io-apps/example.git#${EXAMPLE_VERSION} /
 
 FROM scratch AS fhreads
-ARG FHREADS_VERSION=1.0.1
+ARG FHREADS_VERSION=c8084faaf5d444a5d211b4d3b581728790e74f50
 ADD https://github.com/appserver-io-php/fhreads.git#${FHREADS_VERSION} /
 
 FROM php:8.6-zts AS build
@@ -31,7 +31,7 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 WORKDIR /opt/appserver
 COPY . .
 COPY --from=example / /usr/src/example
-ARG APPSERVER_VERSION=2.0.1
+ARG APPSERVER_VERSION=2.0.2
 RUN cp tools/php.ini /usr/local/etc/php/php.ini \
     && printf '%s' "$APPSERVER_VERSION" > etc/appserver/.release-version \
     && PHP=/usr/local/bin/php EXAMPLE=/usr/src/example COMPOSER_OPTIONS="--no-dev --optimize-autoloader --no-interaction" tools/setup.sh \
