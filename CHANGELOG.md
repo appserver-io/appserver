@@ -5,6 +5,8 @@
 * Session beans do not hold a copy of the code of their classes any more, about 1.5 MB for each session: OPcache is switched on in
   `tools/php.ini`
 * Memory of finished requests goes back to the system on Linux, with version 1.0.2 of fhreads
+* The memory stays constant when sessions expire and new ones start: four heaps instead of up to eight for each CPU on Linux,
+  see `MALLOC_ARENA_MAX` in `docker/appserver` and `tools/server.sh`
 
 ## Features
 

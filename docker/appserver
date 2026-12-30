@@ -7,6 +7,9 @@ set -u
 cd /opt/appserver || exit 1
 mkdir -p var/log var/run var/tmp tmp deploy webapps
 rm -f var/run/restart
+# glibc gives threads heaps of their own, up to eight for each CPU. Sessions that expire leave gaps in all of them, with four
+# heaps they are used again. The throughput is the same.
+export MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-4}
 
 PHP_FCGI_CHILDREN=${PHP_FCGI_CHILDREN:-4} PHP_FCGI_MAX_REQUESTS=${PHP_FCGI_MAX_REQUESTS:-500} \
 	php-cgi -d display_errors=0 -d memory_limit=256M -b 127.0.0.1:9010 &

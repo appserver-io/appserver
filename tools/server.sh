@@ -3,6 +3,9 @@
 # environment: PHP (interpreter), INI (more settings, e.g. INI="-d opcache.enable_cli=1")
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root" || exit 1
 php=${PHP:-$root/../php-appserver/bin/php}; pid=var/run/server.pid; out=var/log/server.out
+# glibc gives threads heaps of their own, up to eight for each CPU. Sessions that expire leave gaps in all of them, with four
+# heaps they are used again. The throughput is the same.
+export MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-4}
 running() { [ -f $pid ] && kill -0 "$(cat $pid)" 2>/dev/null; }
 case $1 in
 	start)
