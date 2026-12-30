@@ -7,7 +7,7 @@ ARG EXAMPLE_VERSION=3.1.0
 ADD https://github.com/appserver-io-apps/example.git#${EXAMPLE_VERSION} /
 
 FROM scratch AS fhreads
-ARG FHREADS_VERSION=c8084faaf5d444a5d211b4d3b581728790e74f50
+ARG FHREADS_VERSION=1.0.2
 ADD https://github.com/appserver-io-php/fhreads.git#${FHREADS_VERSION} /
 
 FROM php:8.6-zts AS build
