@@ -17,7 +17,7 @@ of the PHP engine.
 ## Try it
 
 ```sh
-docker build -t appserver https://github.com/appserver-io/appserver.git#2.0.1
+docker build -t appserver https://github.com/appserver-io/appserver.git#2.0.2
 docker run --rm -it --init -p 127.0.0.1:9080:9080 -p 127.0.0.1:9443:9443 appserver
 ```
 
@@ -25,7 +25,7 @@ Open <http://127.0.0.1:9080/example/> and log in under "Account" as `appserver` 
 [example application](https://github.com/appserver-io-apps/example) shows most of what the server can do. Ctrl+C stops the server. To keep it in
 the background, replace `--rm -it` by `-d --name appserver`.
 
-The first command builds the image, on amd64 and arm64. Members of this organisation can take the finished `ghcr.io/appserver-io/appserver:2.0.1`
+The first command builds the image, on amd64 and arm64. Members of this organisation can take the finished `ghcr.io/appserver-io/appserver:2.0.2`
 instead, after `docker login ghcr.io`. The passwords and the TLS certificate in the image are known to everybody, so change them before you open
 the ports to others.
 
