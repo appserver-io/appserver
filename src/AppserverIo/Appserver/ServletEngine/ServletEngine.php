@@ -29,6 +29,7 @@ use AppserverIo\Server\Interfaces\RequestContextInterface;
 use AppserverIo\Server\Interfaces\ServerContextInterface;
 use AppserverIo\Server\Exceptions\ModuleException;
 use AppserverIo\Appserver\ServletEngine\Http\Request;
+use AppserverIo\Appserver\ServletEngine\Http\ChunkedStreamWrapper;
 use AppserverIo\Appserver\ServletEngine\Http\Response;
 use AppserverIo\Psr\HttpMessage\Protocol;
 
@@ -66,6 +67,27 @@ class ServletEngine extends AbstractServletEngine
      * @var integer
      */
     const REQUEST_HANDLER_WAIT_TIMEOUT = 1000000;
+
+    /**
+     * Number of parts of a streamed response that wait for a slow client, before the servlet has to wait
+     *
+     * @var integer
+     */
+    const STREAM_CAPACITY = 16;
+
+    /**
+     * Time to wait for a servlet, before checking that its thread is still running: 1 s
+     *
+     * @var integer
+     */
+    const STREAM_WAIT_TIMEOUT = 1000000;
+
+    /**
+     * The request handler that is still streaming its response.
+     *
+     * @var \AppserverIo\Appserver\ServletEngine\RequestHandler|null
+     */
+    protected $streaming;
 
     /**
      * Returns the module name.
@@ -120,6 +142,14 @@ class ServletEngine extends AbstractServletEngine
         $hook
     ) {
 
+        // the response has been sent or the client is gone, so wait until the servlet has finished
+        if (ModuleHooks::RESPONSE_POST === $hook && $this->streaming) {
+            $this->streaming->channel->close();
+            $this->streaming->join();
+            $this->streaming = null;
+            return;
+        }
+
         // if false hook is coming do nothing
         if (ModuleHooks::REQUEST_POST !== $hook) {
             return;
@@ -153,17 +183,46 @@ class ServletEngine extends AbstractServletEngine
         $servletResponse = new Response();
         $servletResponse->init();
 
+        // HTTP/1.0 does not know the transfer coding, that is necessary to stream a response
+        $channel = new \Fhreads\Queue(ServletEngine::STREAM_CAPACITY);
+        if ($request->getVersion() === Protocol::VERSION_1_1) {
+            $servletResponse->injectChannel($channel);
+        }
+
         // initialize the request handler instance
         $requestHandler = new RequestHandler();
         $requestHandler->injectValves($valves);
         $requestHandler->injectApplication($application);
         $requestHandler->injectRequest($servletRequest);
         $requestHandler->injectResponse($servletResponse);
+        $requestHandler->injectChannel($channel);
         $requestHandler->start(PTHREADS_INHERIT_NONE|PTHREADS_INHERIT_CONSTANTS);
-        $requestHandler->join();
 
-        // copy values to the HTTP response
-        $requestHandler->copyToHttpResponse($response);
+        // wait until the servlet has finished or sends the first part of its response
+        do {
+            $running = $requestHandler->isRunning();
+            $head = $channel->take(ServletEngine::STREAM_WAIT_TIMEOUT);
+        } while ($head === null && $running);
+
+        if (is_array($head)) {
+            // the servlet is still running, the web server sends the parts of the body as they come
+            list ($statusCode, $reasonPhrase, $version, $headers, $cookies) = $head;
+            $response->setStatusCode($statusCode);
+            $response->setStatusReasonPhrase($reasonPhrase);
+            $response->setVersion($version);
+            foreach ($headers as $headerName => $headerValue) {
+                $response->addHeader($headerName, $headerValue);
+            }
+            $response->setCookies($cookies);
+            $response->removeHeader(Protocol::HEADER_CONTENT_LENGTH);
+            $response->addHeader('Transfer-Encoding', 'chunked');
+            $response->setBodyStream(ChunkedStreamWrapper::open($channel));
+            $this->streaming = $requestHandler;
+        } else {
+            $requestHandler->join();
+            // copy values to the HTTP response
+            $requestHandler->copyToHttpResponse($response);
+        }
 
         // append the servlet engine's signature
         $response->addHeader(Protocol::HEADER_X_POWERED_BY, get_class($this), true);

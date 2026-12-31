@@ -112,6 +112,74 @@ class Response implements HttpServletResponseInterface
     protected $headers;
 
     /**
+     * The channel to the thread of the web server, that has the connection to the client.
+     *
+     * @var \Fhreads\Queue
+     */
+    protected $channel;
+
+    /**
+     * TRUE as soon as the status and the headers have been sent.
+     *
+     * @var boolean
+     */
+    protected $committed = false;
+
+    /**
+     * Injects the channel to the thread of the web server. Without it flush() has no effect.
+     *
+     * @param \Fhreads\Queue $channel The channel
+     *
+     * @return void
+     */
+    public function injectChannel(\Fhreads\Queue $channel)
+    {
+        $this->channel = $channel;
+    }
+
+    /**
+     * Sends what has been appended to the body so far, the first time together with status, headers and cookies. Changing
+     * these has no effect afterwards. It takes one or more calls until a client, that has closed the connection, is noticed.
+     *
+     * @return boolean FALSE if the client has closed the connection, the servlet should stop then
+     */
+    public function flush()
+    {
+        // the response can not be streamed, so it will be sent as soon as the servlet has finished
+        if ($this->channel === null) {
+            return true;
+        }
+
+        try {
+            if ($this->committed === false) {
+                $this->committed = true;
+                $this->channel->put(
+                    array($this->statusCode, $this->statusReasonPhrase, $this->version, $this->headers, $this->cookies)
+                );
+            }
+            if ($this->bodyStream !== '') {
+                $this->channel->put($this->bodyStream);
+                $this->bodyStream = '';
+            }
+            return true;
+        } catch (\RuntimeException $e) {
+            // the web server has closed the channel, because the client is gone
+            $this->bodyStream = '';
+            return false;
+        }
+    }
+
+    /**
+     * Queries whether the status and the headers have already been sent.
+     *
+     * @return boolean TRUE if they have been sent, else FALSE
+     */
+    public function isCommitted()
+    {
+        return $this->committed;
+    }
+
+    /**
      * Initialises the response object to default properties.
      *
      * @return void

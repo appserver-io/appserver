@@ -18,6 +18,7 @@ failed=0
 "$PHP" -n -d extension=fhreads "$here/memory.php" "$(cat "$dir/var/run/server.pid")" || failed=1
 "$PHP" -n -d extension=fhreads "$here/check.php" || failed=1
 "$PHP" -n -d extension=fhreads "$here/modules.php" || failed=1
+"$PHP" -n -d extension=fhreads "$here/stream.php" || failed=1
 "$PHP" -c "$dir/tools/php.ini" "$here/remote.php" "$dir" || failed=1
 "$dir/tools/server.sh" stop || { kill -9 "$(cat "$dir/var/run/server.pid")"; failed=1; }
 if [ $failed = 1 ]; then

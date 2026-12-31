@@ -123,6 +123,21 @@ Hello, visitor number 2
 
 No database, no cache, no file: the number is a property of an object. It is gone when the server stops.
 
+A servlet that takes longer can send its response piece by piece, for example as server-sent events. `flush()` sends the headers and
+what has been appended so far, and returns `false` when the client is gone:
+
+```php
+$response->addHeader('Content-Type', 'text/event-stream');
+foreach ($steps as $step) {
+    $response->appendBodyStream(sprintf("data: %s\n\n", $step->run()));
+    if ($response->flush() === false) {
+        return;
+    }
+}
+```
+
+Such a request occupies one of the threads of the web server until it ends, see `workerNumber` in `appserver.xml`.
+
 The server reads the classes when it starts, so restart it after a change. A running server takes new applications as PHAR archive: copy
 `hello.phar` into the directory `deploy`, create an empty file `hello.phar.dodeploy` next to it, and the server deploys the archive and
 restarts itself. [More about that](deploy/README.md).
