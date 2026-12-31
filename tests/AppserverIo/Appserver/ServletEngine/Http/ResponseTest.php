@@ -74,4 +74,60 @@ class ResponseTest extends \PHPUnit\Framework\TestCase
         $this->assertSame($url, $this->response->getHeader(HttpProtocol::HEADER_LOCATION));
         $this->assertSame($code, $this->response->getStatusCode());
     }
+
+    /**
+     * Tests that the headers are sent with the first part of the body only.
+     *
+     * @return void
+     */
+    public function testFlush()
+    {
+        $this->response->init();
+        $this->response->injectChannel($channel = new \Fhreads\Queue());
+        $this->response->setStatusCode(201);
+        $this->response->addHeader('Content-Type', 'text/event-stream');
+        $this->assertFalse($this->response->isCommitted());
+
+        $this->response->appendBodyStream('one');
+        $this->assertTrue($this->response->flush());
+        $this->assertTrue($this->response->isCommitted());
+        $this->response->appendBodyStream('two');
+        $this->assertTrue($this->response->flush());
+
+        list ($statusCode, , , $headers) = $channel->take(0);
+        $this->assertSame(201, $statusCode);
+        $this->assertSame('text/event-stream', $headers['Content-Type']);
+        $this->assertSame('one', $channel->take(0));
+        $this->assertSame('two', $channel->take(0));
+        $this->assertNull($channel->take(0));
+        $this->assertSame('', $this->response->getBodyContent());
+    }
+
+    /**
+     * Tests that the servlet gets to know that the client is gone.
+     *
+     * @return void
+     */
+    public function testFlushWithoutClient()
+    {
+        $this->response->init();
+        $this->response->injectChannel($channel = new \Fhreads\Queue());
+        $channel->close();
+        $this->response->appendBodyStream('one');
+        $this->assertFalse($this->response->flush());
+    }
+
+    /**
+     * Tests that the body is kept if the response can not be streamed.
+     *
+     * @return void
+     */
+    public function testFlushWithoutChannel()
+    {
+        $this->response->init();
+        $this->response->appendBodyStream('one');
+        $this->assertTrue($this->response->flush());
+        $this->assertFalse($this->response->isCommitted());
+        $this->assertSame('one', $this->response->getBodyContent());
+    }
 }

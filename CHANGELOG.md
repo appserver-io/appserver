@@ -1,3 +1,14 @@
+# Version 2.1.0
+
+## Bugfixes
+
+* None
+
+## Features
+
+* Servlets can send their response piece by piece with `$response->flush()`, e. g. as server-sent events. Until now it was sent
+  when the servlet had finished
+
 # Version 2.0.2
 
 ## Bugfixes

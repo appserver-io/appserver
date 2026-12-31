@@ -47,6 +47,7 @@ use AppserverIo\Appserver\Core\Utilities\ErrorInterface;
  * @property \AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface  $servletRequest  The actual request instance
  * @property \AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface $servletResponse The actual response instance
  * @property \AppserverIo\Storage\GenericStackable                      $valves          The valves to process
+ * @property \Fhreads\Queue                                             $channel         The channel to the thread of the web server
  */
 class RequestHandler extends \Thread
 {
@@ -114,6 +115,18 @@ class RequestHandler extends \Thread
     }
 
     /**
+     * Injects the channel to the thread of the web server, that has the connection to the client.
+     *
+     * @param \Fhreads\Queue $channel The channel
+     *
+     * @return void
+     */
+    public function injectChannel(\Fhreads\Queue $channel)
+    {
+        $this->channel = $channel;
+    }
+
+    /**
      * The main method that handles the thread in a separate context.
      *
      * @return void
@@ -174,6 +187,11 @@ class RequestHandler extends \Thread
                 if ($servletRequest->isDispatched() === true) {
                     break;
                 }
+            }
+
+            // send the rest of a streamed response
+            if ($servletResponse->isCommitted()) {
+                $servletResponse->flush();
             }
 
             // flush the session manager
@@ -277,12 +295,22 @@ class RequestHandler extends \Thread
             $servletRequest = RequestHandler::$requestContext;
         }
 
-        // handle the errors if necessary
-        ErrorUtil::singleton()->handleErrors($this, $servletRequest, $servletResponse);
+        try {
+            // handle the errors if necessary
+            ErrorUtil::singleton()->handleErrors($this, $servletRequest, $servletResponse);
 
-        // copy request/response back to the thread context
-        $this->servletRequest = $servletRequest;
-        $this->servletResponse = $servletResponse;
+            // copy request/response back to the thread context
+            $this->servletRequest = $servletRequest;
+            $this->servletResponse = $servletResponse;
+
+        } finally {
+            // tell the web server that nothing more will come
+            try {
+                $this->channel->put(false);
+            } catch (\RuntimeException $e) {
+                // the client is gone, nobody waits any more
+            }
+        }
     }
 
     /**
