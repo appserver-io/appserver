@@ -1,7 +1,7 @@
 <?php
 
 /**
- * AppserverIo\Appserver\ServletEngine\Http\ChunkedStream
+ * AppserverIo\Appserver\ServletEngine\Http\ChunkedStreamWrapper
  *
  * NOTICE OF LICENSE
  *
@@ -19,14 +19,19 @@
 namespace AppserverIo\Appserver\ServletEngine\Http;
 
 /**
- * A stream to read the parts of a body from, that a servlet sends with flush(). Each part becomes a chunk of the transfer
- * coding "chunked". Reading waits for the next part, so the web server can send the stream like every other body.
+ * A stream wrapper to read the parts of a body from, that a servlet sends with flush(). Each part becomes a chunk of the
+ * transfer coding "chunked". Reading waits for the next part, so the web server can send the stream like every other body.
+ *
+ * Use open() to get a stream. PHP itself creates the instance when the stream is opened, and calls the stream_*() methods
+ * by their names, for example stream_read() for fread(). The names are therefore given by PHP, which has neither an
+ * interface nor a base class for stream wrappers.
  *
  * @license   http://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
+ * @see       https://www.php.net/manual/en/class.streamwrapper.php
  */
-class ChunkedStream
+class ChunkedStreamWrapper
 {
 
     /**
@@ -74,12 +79,12 @@ class ChunkedStream
     public static function open(\Fhreads\Queue $channel)
     {
         // every thread has stream wrappers of its own
-        if (in_array(ChunkedStream::SCHEME, stream_get_wrappers()) === false) {
-            stream_wrapper_register(ChunkedStream::SCHEME, ChunkedStream::class);
+        if (in_array(ChunkedStreamWrapper::SCHEME, stream_get_wrappers()) === false) {
+            stream_wrapper_register(ChunkedStreamWrapper::SCHEME, ChunkedStreamWrapper::class);
         }
 
-        $context = stream_context_create(array(ChunkedStream::SCHEME => array('channel' => $channel)));
-        return fopen(ChunkedStream::SCHEME . '://', 'r', false, $context);
+        $context = stream_context_create(array(ChunkedStreamWrapper::SCHEME => array('channel' => $channel)));
+        return fopen(ChunkedStreamWrapper::SCHEME . '://', 'r', false, $context);
     }
 
     // phpcs:disable PSR1.Methods.CamelCapsMethodName -- PHP defines the names of these methods
@@ -96,7 +101,7 @@ class ChunkedStream
      */
     public function stream_open($path, $mode, $options, &$openedPath)
     {
-        $this->channel = stream_context_get_options($this->context)[ChunkedStream::SCHEME]['channel'];
+        $this->channel = stream_context_get_options($this->context)[ChunkedStreamWrapper::SCHEME]['channel'];
         return true;
     }
 

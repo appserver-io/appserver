@@ -1,7 +1,7 @@
 <?php
 
 /**
- * AppserverIo\Appserver\ServletEngine\Http\ChunkedStreamTest
+ * AppserverIo\Appserver\ServletEngine\Http\ChunkedStreamWrapperTest
  *
  * NOTICE OF LICENSE
  *
@@ -25,7 +25,7 @@ namespace AppserverIo\Appserver\ServletEngine\Http;
  * @link      https://github.com/appserver-io/appserver
  * @link      http://www.appserver.io
  */
-class ChunkedStreamTest extends \PHPUnit\Framework\TestCase
+class ChunkedStreamWrapperTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -36,7 +36,7 @@ class ChunkedStreamTest extends \PHPUnit\Framework\TestCase
     public function testReadsPartsAsTheyCome()
     {
         $channel = new \Fhreads\Queue();
-        $stream = ChunkedStream::open($channel);
+        $stream = ChunkedStreamWrapper::open($channel);
 
         $channel->put('hello');
         $this->assertSame("5\r\nhello\r\n", fread($stream, 4096));
@@ -60,6 +60,6 @@ class ChunkedStreamTest extends \PHPUnit\Framework\TestCase
         $channel = new \Fhreads\Queue();
         $channel->put($part);
         $channel->close();
-        $this->assertSame(sprintf("%x\r\n%s\r\n0\r\n\r\n", 100000, $part), stream_get_contents(ChunkedStream::open($channel)));
+        $this->assertSame(sprintf("%x\r\n%s\r\n0\r\n\r\n", 100000, $part), stream_get_contents(ChunkedStreamWrapper::open($channel)));
     }
 }

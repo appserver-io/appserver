@@ -29,7 +29,7 @@ use AppserverIo\Server\Interfaces\RequestContextInterface;
 use AppserverIo\Server\Interfaces\ServerContextInterface;
 use AppserverIo\Server\Exceptions\ModuleException;
 use AppserverIo\Appserver\ServletEngine\Http\Request;
-use AppserverIo\Appserver\ServletEngine\Http\ChunkedStream;
+use AppserverIo\Appserver\ServletEngine\Http\ChunkedStreamWrapper;
 use AppserverIo\Appserver\ServletEngine\Http\Response;
 use AppserverIo\Psr\HttpMessage\Protocol;
 
@@ -216,7 +216,7 @@ class ServletEngine extends AbstractServletEngine
             $response->setCookies($cookies);
             $response->removeHeader(Protocol::HEADER_CONTENT_LENGTH);
             $response->addHeader('Transfer-Encoding', 'chunked');
-            $response->setBodyStream(ChunkedStream::open($channel));
+            $response->setBodyStream(ChunkedStreamWrapper::open($channel));
             $this->streaming = $requestHandler;
         } else {
             $requestHandler->join();
