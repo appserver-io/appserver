@@ -6,7 +6,7 @@
 
 So far, in context of appserver.io, running Doctrine in production mode requires manually proxy generation by using the doctrine commandline tool. Up with version 1.1.3, it is possible to configure auto generation for proxy classes, which makes thinks more easy to use. To enable proxy autogeneration, simple set the param `autoGenerateProxyClasses` in your application's `META-INF/persistence.xml` file.
 
-Additionally it's possible to specify the namespace for the generated proxy classes. Therefor pass a valid namespace as value for the parameter `proxyNamespace`.
+Additionally it's possible to specify the namespace for the generated proxy classes. Therefore pass a valid namespace as value for the parameter `proxyNamespace`.
 
 ### Use variables for path concatenation
 
